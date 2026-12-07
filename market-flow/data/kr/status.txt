@@ -5,8 +5,8 @@
   · KOSDAQ 시세 750일 (2023-11-08 ~ 2026-12-07)
   ✓ flows_KOSDAQ: 새로 3일 · 전체 784일 (2023-09-14 ~ 2026-12-07)
   ✓ index_KOSDAQ: 종가 784일 · 거래대금 35일치
-  ✓ sectors: 79개 업종 · breadth_ALL: 34일치 (최근 상승 2307 / 하락 1837)
+  ✓ sectors: 79개 업종 · breadth_ALL: 34일치 (최근 상승 2322 / 하락 1826)
   ✓ 분야별 수급: 10개 분야 · 43종목 · 130거래일
-  ✓ valuation_KOSPI: PER 6.66 · PBR 1.42 · 추정PER 5.05 · 배당 2.58% · 160종목 · 30일치
-  ✓ valuation_KOSDAQ: PER 20.35 · PBR 3.49 · 추정PER 19.77 · 배당 0.71% · 150종목 · 30일치
+  ✓ valuation_KOSPI: PER 6.66 · PBR 1.42 · 추정PER 5.04 · 배당 2.58% · 160종목 · 30일치
+  ✓ valuation_KOSDAQ: PER 20.35 · PBR 3.49 · 추정PER 19.76 · 배당 0.71% · 150종목 · 30일치
   · VKOSPI: 네이버 증권에 해당 지수 없음 (시도: VKOSPI, VKOSPI200, KPI200VIX, KOSPI200VIX, KVIX, V-KOSPI200) → 앱은 코스피 실제 변동성으로 대신 보여줘요
