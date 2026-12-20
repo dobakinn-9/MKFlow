@@ -7,6 +7,9 @@
 - 모델 두 개를 평균(앙상블)
     1) 로지스틱 회귀  — 단순하고 해석이 쉬움
     2) 그래디언트 부스팅 — 비선형 관계를 잡음
+- 최근 데이터에 더 큰 가중치(반감기 약 1년): 시장 국면이 바뀌면 모델도 빨리 따라가요.
+  (2026년 11~12월 하락장에서 '늘 상승' 쪽으로 치우쳤던 문제를 줄이려는 보강)
+- 시장 환경 특성: 위험선호/회피 게이지, 연준 순유동성 3개월 변화
 - 워크포워드 검증: 과거 시점에 '그때까지의 데이터'로만 학습하고 그 뒤를 예측해
   실제로 맞혔는지 기록해요. 미래 정보를 쓰지 않아서 성적표가 정직해요.
 
@@ -37,7 +40,52 @@ FEATURE_NAMES = {
     "credit_ch": "하이일드÷국채 1개월 변화",
     "cg_ch": "구리÷금 1개월 변화",
     "score": "흐름 점수",
+    "risk": "위험선호 게이지",
+    "risk_ch": "위험선호 게이지 1개월 변화",
+    "liq_ch": "연준 순유동성 3개월 변화",
 }
+
+HALF_LIFE = 250  # 최근 가중치 반감기(거래일). 1년 전 데이터는 오늘 데이터의 절반만큼 반영해요.
+
+
+def recency_weights(n: int, half_life: int = HALF_LIFE) -> np.ndarray:
+    return 0.5 ** ((n - 1 - np.arange(n)) / half_life)
+
+
+_CTX: dict = {}
+
+
+def market_context(prices: pd.DataFrame) -> pd.DataFrame:
+    """모든 예측에 공통으로 쓰는 시장 환경: 위험선호 게이지(0~1)와 그 변화, 연준 순유동성 3개월 변화."""
+    key = (id(prices), len(prices), str(prices.index[-1]))
+    if key in _CTX:
+        return _CTX[key]
+    ctx = pd.DataFrame(index=prices.index)
+    try:
+        from views import riskgauge as rg
+        comp = {}
+        for nm, how, _ in rg.COMPONENTS:
+            r = rg._raw(prices, how)
+            if r is not None and r.notna().sum() > 150:
+                comp[nm] = an.rolling_pct(r.dropna(), 252)
+        if comp:
+            g = pd.DataFrame(comp).mean(axis=1).ewm(span=3).mean().reindex(prices.index).ffill() / 100
+            ctx["risk"], ctx["risk_ch"] = g, g - g.shift(20)
+    except Exception:
+        pass
+    try:
+        import data as dt
+        parts = [dt.load_us_cache(k)[0] for k in ("WALCL_B", "TGA_B", "RRP_B")]
+        if all(x is not None and len(x) for x in parts):
+            idx = prices.index
+            al = [x.reindex(x.index.union(idx)).sort_index().ffill().reindex(idx) for x in parts]
+            nl = al[0] - al[1] - al[2]
+            ctx["liq_ch"] = nl / nl.shift(63) - 1
+    except Exception:
+        pass
+    _CTX.clear()
+    _CTX[key] = ctx
+    return ctx
 
 
 def _pct(s: pd.Series, n: int) -> pd.Series:
@@ -71,6 +119,9 @@ def build_features(prices: pd.DataFrame, target: str, score: pd.Series) -> pd.Da
     if {"HG=F", "GC=F"} <= set(prices.columns):
         f["cg_ch"] = _pct(prices["HG=F"] / prices["GC=F"], 20)
     f["score"] = score / 10
+    ctx = market_context(prices)
+    for c in ctx.columns:
+        f[c] = ctx[c]
     # 데이터가 거의 없는 열(불러오기 실패)은 빼요.
     keep = [c for c in f.columns if f[c].notna().mean() > 0.6]
     return f[keep].replace([np.inf, -np.inf], np.nan)
@@ -88,11 +139,14 @@ def _models():
     return lr, gb
 
 
-def _fit_predict(X_tr, y_tr, X_te, w_lr: float = 0.5):
-    """두 모델을 학습하고 가중 평균 확률을 돌려줘요. (앙상블 확률, 로지스틱 모델, 로지스틱 확률, 부스팅 확률)"""
+def _fit_predict(X_tr, y_tr, X_te, w_lr: float = 0.5, sw=None):
+    """두 모델을 학습하고 가중 평균 확률을 돌려줘요. (앙상블 확률, 로지스틱 모델, 로지스틱 확률, 부스팅 확률)
+    sw: 표본 가중치(최근일수록 크게). 없으면 시간 순서대로 최근 가중치를 줘요."""
     lr, gb = _models()
-    lr.fit(X_tr, y_tr)
-    gb.fit(X_tr, y_tr)
+    if sw is None:
+        sw = recency_weights(len(y_tr))
+    lr.fit(X_tr, y_tr, logisticregression__sample_weight=sw)
+    gb.fit(X_tr, y_tr, sample_weight=sw)
     p_lr, p_gb = lr.predict_proba(X_te)[:, 1], gb.predict_proba(X_te)[:, 1]
     return w_lr * p_lr + (1 - w_lr) * p_gb, lr, p_lr, p_gb
 

@@ -37,11 +37,18 @@ jobs:
         working-directory: market-flow
         run: python tracker.py
 
+      - name: 대장주 예측·채점
+        if: always()
+        continue-on-error: true
+        working-directory: market-flow
+        run: python leaders.py
+
       - name: 결과를 저장소에 저장
         run: |
           git config user.name "mkflow-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add market-flow/data/predictions.csv market-flow/data/outlook_log.csv
+          git add market-flow/data/leaders_latest.csv market-flow/data/leaders_pred.csv market-flow/data/leaders_model.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "바뀐 내용이 없어요."
           else

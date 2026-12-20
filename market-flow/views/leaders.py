@@ -1,0 +1,278 @@
+"""분야별 대장주: AI 예측 + 추세 + 수급 + 업종 순환 + 뉴스 → 매수 우위 / 유지 / 매도 우위 참고 신호."""
+from __future__ import annotations
+
+import json
+
+import numpy as np
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+import common as cm
+import data as dt
+from config import KR_LEADERS, US_LEADERS
+
+EOK = 1e8
+BUY, HOLD, SELL = "🟢 매수 우위", "🟡 유지", "🔴 매도 우위"
+TH = 3.0  # 합계 점수 ±3 이상이면 매수·매도 우위
+
+
+# ── 자료 ────────────────────────────────────────────────
+@st.cache_data(ttl=1800)
+def load_latest() -> pd.DataFrame | None:
+    f = dt.DATA_DIR / "leaders_latest.csv"
+    return pd.read_csv(f, dtype={"code": str}) if f.exists() else None
+
+
+@st.cache_data(ttl=1800)
+def load_views() -> dict:
+    f = dt.DATA_DIR / "leader_views.json"
+    try:
+        return json.loads(f.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+@st.cache_data(ttl=1800)
+def stock_flow_stats() -> pd.DataFrame:
+    """종목별 외국인·기관 순매수(억 원) 5·20일 합계, 외국인 연속 매수/매도 일수, 외국인 보유율 변화."""
+    f = dt.DATA_DIR / "kr" / "stock_flows.csv"
+    if not f.exists():
+        return pd.DataFrame()
+    df = pd.read_csv(f, parse_dates=["date"], dtype={"code": str}).sort_values(["code", "date"])
+    rows = []
+    for code, g in df.groupby("code"):
+        fo, ins = g["외국인"] / EOK, g["기관"] / EOK
+        sg = np.sign(fo.values)
+        streak = 0
+        for v in sg[::-1]:
+            if v == 0 or (streak and np.sign(streak) != v):
+                break
+            streak += int(v)
+        hold = g["f_hold"].dropna()
+        rows.append({"code": code, "f5": fo.tail(5).sum(), "i5": ins.tail(5).sum(), "f20": fo.tail(20).sum(),
+                     "i20": ins.tail(20).sum(), "f_streak": streak, "flow_date": g["date"].max(),
+                     "hold_ch": float(hold.iloc[-1] - hold.iloc[-21]) if len(hold) > 21 else np.nan})
+    return pd.DataFrame(rows).set_index("code")
+
+
+def sector_quadrants() -> dict[str, str]:
+    try:
+        from views import flowmap as fm
+        data, _, _ = fm.kr_rrg()
+        return {nm: fm.quad_of(d["x"].iloc[-1], d["y"].iloc[-1])[0] for nm, d in (data or {}).items()}
+    except Exception:
+        return {}
+
+
+def risk_level() -> float | None:
+    try:
+        from views import riskgauge as rg
+        sm = rg.summary(cm.prices())
+        return sm["now"] if sm else None
+    except Exception:
+        return None
+
+
+# ── 신호 계산 ────────────────────────────────────────────
+def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict | None, risk: float | None) -> dict:
+    parts: list[tuple[str, float, str]] = []  # (항목, 점수, 이유)
+    p20, p5 = r.get("p20"), r.get("p5")
+    if pd.notna(p20):
+        pts = 2 if p20 >= 0.62 else 1 if p20 >= 0.55 else -2 if p20 <= 0.38 else -1 if p20 <= 0.45 else 0
+        parts.append(("AI 예측", pts, f"20거래일 뒤 오를 확률 {p20 * 100:.0f}% (5거래일 {p5 * 100:.0f}%)"))
+    up = r["ma20_gap"] > 0 and r["ma60_gap"] > 0 and r["ma_cross"] > 0
+    dn = r["ma20_gap"] < 0 and r["ma60_gap"] < 0 and r["ma_cross"] < 0
+    parts.append(("추세", 1 if up else -1 if dn else 0,
+                  "20·60일 평균선 위, 상승 추세" if up else "20·60일 평균선 아래, 하락 추세" if dn else
+                  f"혼조 (20일선 {r['ma20_gap']:+.1f}% · 60일선 {r['ma60_gap']:+.1f}%)"))
+    if r["rsi"] >= 75:
+        parts.append(("과열", -1, f"RSI {r['rsi']:.0f} — 단기 과열, 차익 실현이 나오기 쉬운 구간"))
+    elif r["rsi"] <= 25:
+        parts.append(("과매도", 1, f"RSI {r['rsi']:.0f} — 단기 과매도, 기술적 반등이 나오기 쉬운 구간"))
+    if fl is not None and pd.notna(fl.get("f20")):
+        s20, s5 = fl["f20"] + fl["i20"], fl["f5"] + fl["i5"]
+        pts = 1 if (s20 > 50 and s5 > 0) else -1 if (s20 < -50 and s5 < 0) else 0
+        st_txt = f" · 외국인 {abs(int(fl['f_streak']))}일 연속 {'순매수' if fl['f_streak'] > 0 else '순매도'}" if abs(fl["f_streak"]) >= 3 else ""
+        parts.append(("수급", pts, f"외국인 {fl['f20']:+,.0f}억 · 기관 {fl['i20']:+,.0f}억 (20일), 최근 5일 합 {s5:+,.0f}억{st_txt}"))
+    if quad:
+        pts = {"주도": 1, "살아남": 0.5, "약해짐": -0.5, "소외": -1}.get(quad, 0)
+        parts.append(("업종 순환", pts, f"분야가 '{quad}' 칸에 있어요"))
+    if news and pd.notna(news.get("tone")):
+        t = float(np.clip(news["tone"], -2, 2))
+        parts.append(("뉴스", t, news.get("note") or news.get("summary") or ""))
+    if risk is not None and (risk < 25 or risk > 75):
+        parts.append(("시장 환경", -1 if risk < 25 else 1, f"위험선호 게이지 {risk:.0f} — {'강한 위험회피' if risk < 25 else '강한 위험선호'}"))
+    total = sum(p for _, p, _ in parts)
+    sig = BUY if total >= TH else SELL if total <= -TH else HOLD
+    return {"signal": sig, "total": total, "parts": parts}
+
+
+def build_table(latest: pd.DataFrame, market: str) -> pd.DataFrame:
+    views = load_views()
+    flows = stock_flow_stats() if market == "KR" else pd.DataFrame()
+    quads = sector_quadrants() if market == "KR" else {}
+    risk = risk_level()
+    sec_views = views.get("kr_sectors" if market == "KR" else "us_sectors", {})
+    stk_views = views.get("stocks", {})
+    out = []
+    for _, r in latest[latest["market"] == market].iterrows():
+        fl = flows.loc[r["code"]] if r["code"] in flows.index else None
+        news = stk_views.get(r["code"]) or sec_views.get(r["sector"])
+        sc = score_stock(r, fl, quads.get(r["sector"]), news, risk)
+        out.append({**r.to_dict(), **sc, "quad": quads.get(r["sector"]),
+                    "f20": None if fl is None else fl["f20"], "i20": None if fl is None else fl["i20"]})
+    return pd.DataFrame(out)
+
+
+# ── 화면 ────────────────────────────────────────────────
+def _trend_txt(r):
+    return "▲ 상승" if r["ma20_gap"] > 0 and r["ma60_gap"] > 0 else "▼ 하락" if r["ma20_gap"] < 0 and r["ma60_gap"] < 0 else "↔ 혼조"
+
+
+def _table(df: pd.DataFrame, market: str):
+    show = pd.DataFrame({
+        "종목": df["name"], "신호": df["signal"], "점수": df["total"], "현재가": df["price"],
+        "1일(%)": df["chg1"], "1개월(%)": df["chg20"], "5일 상승확률": df["p5"] * 100, "20일 상승확률": df["p20"] * 100,
+        "추세": df.apply(_trend_txt, axis=1)})
+    cfg = {"점수": st.column_config.NumberColumn(format="%+.1f"),
+           "현재가": st.column_config.NumberColumn(format="%,.0f" if market == "KR" else "%,.2f"),
+           "1일(%)": st.column_config.NumberColumn(format="%+.2f"), "1개월(%)": st.column_config.NumberColumn(format="%+.1f"),
+           "5일 상승확률": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100),
+           "20일 상승확률": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)}
+    if market == "KR":
+        show["외국인 20일(억)"], show["기관 20일(억)"] = df["f20"], df["i20"]
+        cfg["외국인 20일(억)"] = st.column_config.NumberColumn(format="%+,.0f")
+        cfg["기관 20일(억)"] = st.column_config.NumberColumn(format="%+,.0f")
+    st.dataframe(show, hide_index=True, use_container_width=True, column_config=cfg)
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _one_price(code: str) -> pd.Series:
+    lp, _ = dt.load_leader_prices("1y", [code])
+    return lp[code].dropna() if code in lp else pd.Series(dtype=float)
+
+
+def _detail(df: pd.DataFrame, market: str):
+    st.subheader("종목 자세히 보기")
+    pick = st.selectbox("종목", df["code"].tolist(), key=f"ld_pick_{market}",
+                        format_func=lambda c: f"{df.set_index('code').loc[c, 'name']} ({df.set_index('code').loc[c, 'sector']})")
+    r = df.set_index("code").loc[pick]
+    with st.container(border=True):
+        st.markdown(f"### {r['name']} — {r['signal']} (점수 {r['total']:+.1f})")
+        st.markdown("\n".join(f"- **{nm}** {'+' if p > 0 else ''}{p:g}점: {why}" for nm, p, why in r["parts"]))
+        st.caption(f"합계 +{TH:g} 이상이면 매수 우위, −{TH:g} 이하면 매도 우위, 그 사이는 유지예요. 기준일 {r['asof']}.")
+        v = load_views().get("stocks", {}).get(pick)
+        if v and str(v.get("url", "")).startswith("https://"):
+            st.markdown(f"[관련 뉴스 보기 →]({v['url']})")
+    s = _one_price(pick)
+    if len(s) > 60:
+        s = s.tail(180)
+        fig = go.Figure()
+        fig.add_trace(go.Scatter(x=s.index, y=s, name="종가", line=dict(color=cm.BLUE, width=2)))
+        for n, c in ((20, cm.ORANGE), (60, cm.PURPLE)):
+            ma = _one_price(pick).rolling(n).mean().reindex(s.index)
+            fig.add_trace(go.Scatter(x=s.index, y=ma, name=f"{n}일 평균", line=dict(color=c, width=1.2, dash="dot")))
+        cm.show(fig, 320)
+    if market == "KR":
+        f = dt.DATA_DIR / "kr" / "stock_flows.csv"
+        if f.exists():
+            g = pd.read_csv(f, parse_dates=["date"], dtype={"code": str})
+            g = g[g["code"] == pick].sort_values("date").tail(60)
+            if len(g):
+                fig = go.Figure()
+                for k, c in (("외국인", cm.BLUE), ("기관", cm.ORANGE)):
+                    fig.add_trace(go.Bar(x=g["date"], y=g[k] / EOK, name=k, marker_color=c))
+                fig.update_layout(barmode="group")
+                fig.update_yaxes(title="억 원")
+                st.markdown("**최근 60거래일 외국인·기관 순매수**")
+                cm.show(fig, 260)
+
+
+def _model_record(market: str):
+    with st.expander("AI 예측 성적표 (얼마나 믿을 만한가)"):
+        f = dt.DATA_DIR / "leaders_model.json"
+        if f.exists():
+            info = json.loads(f.read_text(encoding="utf-8")).get(market, {})
+            rows = []
+            for h in (5, 20):
+                m = info.get(f"h{h}") or {}
+                if "hit" in m:
+                    rows.append({"기간": f"{h}거래일 뒤", "검증 시작": m["from"], "적중률(%)": m["hit"], "늘 한쪽으로 찍기(%)": m["naive"],
+                                 "AUC": m["auc"], "확률 상위 20% 실제 상승(%)": m["top20_up"], "확률 하위 20% 실제 상승(%)": m["bottom20_up"]})
+            if rows:
+                st.markdown("**최근 1년 떼어 놓고 맞혀 보기** — 그 전 데이터로만 학습해 최근 1년을 예측한 결과예요.")
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
+                             column_config={c: st.column_config.NumberColumn(format="%.1f") for c in
+                                            ("적중률(%)", "늘 한쪽으로 찍기(%)", "확률 상위 20% 실제 상승(%)", "확률 하위 20% 실제 상승(%)")} |
+                             {"AUC": st.column_config.NumberColumn(format="%.3f")})
+                st.caption("AUC 0.5 = 동전 던지기, 0.55 이상이면 약간의 예측력. '상위 20%'가 '하위 20%'보다 실제 상승 비율이 높을수록 종목 고르기에 쓸모 있어요.")
+        f = dt.DATA_DIR / "leaders_pred.csv"
+        if f.exists():
+            log = pd.read_csv(f, dtype={"code": str})
+            g = log[(log["market"] == market) & log["actual_up"].notna()]
+            if len(g):
+                tb = g.groupby("horizon").agg(채점=("hit", "size"), 적중률=("hit", "mean"), 실제상승=("actual_up", "mean"))
+                tb[["적중률", "실제상승"]] *= 100
+                st.markdown("**실전 기록** (매일 기록한 예측을 만기에 채점)")
+                st.dataframe(tb.reset_index().rename(columns={"horizon": "기간(거래일)", "적중률": "적중률(%)", "실제상승": "실제 상승 비율(%)"}),
+                             hide_index=True, use_container_width=True)
+            else:
+                st.caption(f"실전 기록: {len(log[log['market'] == market])}건 기록 중, 5거래일 뒤부터 채점이 시작돼요.")
+
+
+def page():
+    st.title("대장주 예측·신호")
+    cm.explain(f"""
+- 분야별 **대장주**마다 AI가 **5거래일·20거래일 뒤 오를 확률**을 계산하고, 여기에 **추세·수급·업종 순환·뉴스·시장 환경**을 점수로 더해 **{BUY} / {HOLD} / {SELL}** 신호를 붙여요.
+- 점수: AI 예측 −2~+2 · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환 −1~+1 · 뉴스(Claude) −2~+2 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
+- AI는 대장주들을 시장별로 함께 학습하고 **최근 데이터에 더 큰 비중**을 둬요. 매일 예측을 기록하고 만기에 채점해 성적이 쌓여요.
+- 뉴스 점수는 매일 아침 Claude가 분야·종목 소식을 읽고 매겨요.
+- ⚠️ **규칙과 모델이 계산한 참고 신호예요. 투자 권유가 아니고, 저는 금융 자문가가 아니에요.** 개별 종목은 지수보다 훨씬 예측하기 어렵고, 실적 발표·공시 하루에 크게 바뀔 수 있어요.
+""")
+    latest = load_latest()
+    if latest is None or latest.empty:
+        st.info("대장주 예측 파일이 아직 없어요. GitHub 자동 작업(매일 AI 예측 기록·채점)이 한 번 돌면 생겨요.")
+        return
+    views = load_views()
+    risk = risk_level()
+    if risk is not None:
+        from views import riskgauge as rg
+        st.caption(f"시장 환경: 위험선호 게이지 {risk:.0f} ({rg.label(risk)[0]}) · 예측 기준일 {latest['asof'].max()}"
+                   + (f" · 뉴스 점수 {views.get('asof')}" if views.get("asof") else " · 뉴스 점수 없음"))
+    tabs = st.tabs(["🇰🇷 한국 분야 대장주", "🇺🇸 미국 대장주"])
+    for tab, market, groups in ((tabs[0], "KR", KR_LEADERS), (tabs[1], "US", US_LEADERS)):
+        with tab:
+            df = build_table(latest, market)
+            if df.empty:
+                st.info("이 시장의 예측이 아직 없어요.")
+                continue
+            cnt = df["signal"].value_counts()
+            c1, c2, c3 = st.columns(3)
+            c1.metric(BUY, f"{cnt.get(BUY, 0)}종목")
+            c2.metric(HOLD, f"{cnt.get(HOLD, 0)}종목")
+            c3.metric(SELL, f"{cnt.get(SELL, 0)}종목")
+            top = df.sort_values("total", ascending=False)
+            st.markdown("**점수 상위**: " + " · ".join(f"{r['name']}({r['total']:+.1f})" for _, r in top.head(5).iterrows())
+                        + "  \n**점수 하위**: " + " · ".join(f"{r['name']}({r['total']:+.1f})" for _, r in top.tail(5)[::-1].iterrows()))
+            sv = views.get("kr_sectors" if market == "KR" else "us_sectors", {})
+            order = sorted(groups, key=lambda s: -df[df["sector"] == s]["total"].mean() if (df["sector"] == s).any() else 0)
+            for sec in order:
+                g = df[df["sector"] == sec].sort_values("total", ascending=False)
+                if g.empty:
+                    continue
+                head = f"{sec} · 평균 점수 {g['total'].mean():+.1f}"
+                if market == "KR" and g["quad"].notna().any():
+                    head += f" · 업종 순환 '{g['quad'].iloc[0]}'"
+                with st.expander(head, expanded=False):
+                    v = sv.get(sec)
+                    if v:
+                        tone = {2: "매우 긍정", 1: "긍정", 0: "중립", -1: "부정", -2: "매우 부정"}.get(int(v.get("tone", 0)), "")
+                        st.markdown(f"📰 **뉴스 ({tone})**: {v.get('summary', '')}")
+                        src = [s for s in v.get("sources", []) if str(s.get("url", "")).startswith("https://")]
+                        if src:
+                            st.caption(" · ".join(f"[{s['title']}]({s['url']})" for s in src[:3]))
+                    _table(g, market)
+            _detail(df, market)
+            _model_record(market)
+    cm.source("AI 예측·지표: GitHub 자동 계산(야후 파이낸스 수정주가) · 수급: 네이버 증권 · 뉴스 점수: Claude (data/leader_views.json)")

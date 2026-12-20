@@ -1,0 +1,39 @@
+{
+  "asof": "2026-12-21",
+  "author": "Claude (12/14~12/18 뉴스·수급 기준)",
+  "scale": "tone: -2 매우 부정 · -1 부정 · 0 중립 · +1 긍정 · +2 매우 긍정 (앞으로 1~4주 주가에 주는 영향 기준)",
+  "kr_sectors": {
+    "반도체": {"tone": -1, "summary": "외국인이 12/1~16에 삼성전자·SK하이닉스에서만 약 6.7조 원을 빼며 11거래일 연속 순매도. 마이크론이 실적은 예상을 넘었지만 매출 증가율 둔화 우려로 급락해 '메모리 정점론'이 다시 나왔고, 외국인 매도를 받아내던 SK하이닉스 20조 원 자사주 매입도 끝났어요.",
+             "sources": [{"title": "코스피 등진 외국인, 11거래일 '팔자'…하이닉스 자사주 매입도 종료 (네이트 뉴스)", "url": "https://m.news.nate.com/view/20261218n24283"},
+                         {"title": "반도체 6.7조 던진 외국인…12월 '이 종목'은 쓸어담았다 (한국경제)", "url": "https://www.hankyung.com/article/202612189298i"}]},
+    "2차전지": {"tone": 1, "summary": "11월 급락 뒤 12월 반등이 뚜렷해요(이번 주 LG에너지솔루션 +6.8%, 삼성SDI +3.6%). 하나증권은 ESS 수주 지연 우려가 풀리고 있다며 업종 '비중확대'를 냈지만, 내년 이익 기대는 낮춰야 한다고 봤어요. 외국인은 삼성SDI를 집중 매수했어요.",
+             "sources": [{"title": "하나증권, 2차전지 비중확대 의견 제시 (한국면세뉴스)", "url": "https://www.kdfnews.com/news/articleView.html?idxno=192521"}]},
+    "자동차": {"tone": 1, "summary": "외국인이 반도체를 팔면서 현대차는 집중 매수했고, 12/18 현대차는 +2.83%로 대형주 중 강했어요.",
+             "sources": [{"title": "코스피, 외국인 팔자세에 결국 하락마감 (파이낸셜뉴스)", "url": "https://www.fnnews.com/news/202612181559232585"}]},
+    "바이오": {"tone": 1, "summary": "실적 개선과 주주환원 확대 기대로 외국인 주요 매수 대상에 올랐다는 분석이 나왔어요. 다만 12/18에는 삼성바이오로직스 −1.99%, 셀트리온 −0.94%로 약했어요.",
+             "sources": [{"title": "오늘의 프리미엄9 콘텐츠 다이제스트 12/18 (한국경제)", "url": "https://www.hankyung.com/article/202612189298i"}]},
+    "금융": {"tone": -1, "summary": "12/10~16 코스피 업종 중 은행 −12.6%, 보험 −9.9%로 낙폭이 가장 컸어요. 배당 매력이 높은 손해보험주만 외국인이 사들였어요.",
+             "sources": [{"title": "[주간증시전망] 외국인 7.9조 매도에도 5000선 지킨 코스피 (이투데이)", "url": "https://www.etoday.co.kr/news/view/2662881"}]},
+    "조선": {"tone": 0, "summary": "올해 코스피200 중공업지수가 −35.7%로 업종 최하위였지만, 수주 호조 속에 반등 가능성을 짚는 분석이 나오기 시작했어요. 아직 뚜렷한 계기는 없어요.",
+             "sources": [{"title": "주가 추락한 K조선 '깜짝 전망' (한국경제 다이제스트)", "url": "https://www.hankyung.com/article/202612189298i"}]},
+    "에너지·전력": {"tone": 0, "summary": "외국인이 반도체 차익을 배터리·전력 인프라로 옮기는 흐름이 있지만, 12/10~16 에너지 업종은 −8.1%로 약했어요. 전력기기와 정유가 엇갈려요.",
+             "sources": [{"title": "[주간증시전망] (이투데이)", "url": "https://www.etoday.co.kr/news/view/2662881"}]}
+  },
+  "us_sectors": {
+    "AI·반도체": {"tone": 1, "summary": "12/17 상무장관 상원 청문회에서 새 반도체 규제가 나오지 않자 엔비디아 +11.8%, AMD +11.6%로 급반등했고, 엔비디아는 주간 +10.7%. 다만 마이크론은 호실적에도 전망 실망으로 −6~8%였고, 엔비디아는 10월 고점보다 약 41% 아래예요.",
+                 "sources": [{"title": "Weekly Market Review: Chips Rip Back, SPY Under 200-Day", "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026"},
+                             {"title": "Stock Market Today: December 18, 2026 (TheStreet)", "url": "https://pro.thestreet.com/stock-market-today/2026-12-18#update-wp:40707"}]},
+    "빅테크": {"tone": 1, "summary": "S&P 500이 3일 연속 1% 넘게 올라 2025년 4월 이후 최고의 3일을 기록(주간 +3.3%). 애플은 12/18 대량 거래 속 +2.75%. 다만 S&P 500(SPY)은 여전히 200일 평균선 약간 아래예요.",
+              "sources": [{"title": "Friday, December 18, 2026 (Closing Look)", "url": "https://closinglook.substack.com/p/friday-december-18-2026"}]},
+    "전기차": {"tone": 0, "summary": "12/18 테슬라 +4.6%로 반등했지만 업종 고유 뉴스보다 시장 전체 반등 영향이 커요.", "sources": []}
+  },
+  "stocks": {
+    "005930": {"tone": -1, "note": "외국인이 12/10~16에만 2.78조 원 순매도. 12/18 −0.50% (17만8,100원)", "url": "https://www.etoday.co.kr/news/view/2662881"},
+    "000660": {"tone": -1, "note": "외국인 매도를 받아주던 20조 원 자사주 매입이 끝났고, 외국인은 12/10~16 2.54조 원 순매도. 마이크론 전망 실망도 부담", "url": "https://m.news.nate.com/view/20261218n24283"},
+    "373220": {"tone": 1, "note": "생산시설 재가동 공시 뒤 반등, 이번 주 +6.8%. ESS 수주 지연 우려 완화", "url": "https://www.kdfnews.com/news/articleView.html?idxno=192521"},
+    "006400": {"tone": 1, "note": "외국인이 12월 집중 매수. 10월 제시한 연내 60GWh 추가 수주 목표를 이미 넘은 것으로 파악(하나증권)", "url": "https://www.kdfnews.com/news/articleView.html?idxno=192521"},
+    "005380": {"tone": 1, "note": "외국인 집중 매수 종목, 12/18 +2.83%", "url": "https://www.fnnews.com/news/202612181559232585"},
+    "NVDA": {"tone": 1, "note": "새 반도체 규제 없다는 안도에 12/17 +11.8%, 주간 +10.7%. 다만 10월 고점 대비 약 −41%", "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026"},
+    "AVGO": {"tone": 0, "note": "1,250억 달러 매출 전망은 긍정적이지만 AI 칩 사업 관련 불확실성(스페이스X 부인 보도)으로 등락, 12/18 +0.51%", "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-broadcom-stock-shrugs-off-elon-musk-s-spacex-denial-and-micron-s-earnings-sell-off/"}
+  }
+}

@@ -122,6 +122,52 @@ def load_prices(period: str = "6y") -> tuple[pd.DataFrame, pd.DataFrame, str]:
         return p, _synthetic_volume(p), f"실제 데이터를 불러오지 못해 샘플 데이터를 표시해요 ({e})"
 
 
+# ── 대장주 시세 ─────────────────────────────────────────
+def leader_universe() -> list[dict]:
+    """[{market, sector, code, name, yf}] — 한국은 코스피(.KS)·코스닥(.KQ) 둘 다 시도해요."""
+    from config import KR_LEADERS, US_LEADERS
+    out = []
+    for sec, d in KR_LEADERS.items():
+        for code, nm in d.items():
+            out.append({"market": "KR", "sector": sec, "code": code, "name": nm, "yf": [f"{code}.KS", f"{code}.KQ"]})
+    for sec, d in US_LEADERS.items():
+        for t, nm in d.items():
+            out.append({"market": "US", "sector": sec, "code": t, "name": nm, "yf": [t]})
+    return out
+
+
+def load_leader_prices(period: str = "6y", codes: list[str] | None = None) -> tuple[pd.DataFrame, str]:
+    """대장주 종가 표 (열 = 종목코드/티커)."""
+    uni = [u for u in leader_universe() if codes is None or u["code"] in codes]
+    if demo_mode():
+        rng = np.random.default_rng(5)
+        idx = _bdays(252 * 6)
+        common = rng.normal(0.0003, 0.011, len(idx))
+        return pd.DataFrame({u["code"]: 100 * np.exp(np.cumsum(1.1 * common + rng.normal(0.0001, 0.015, len(idx))))
+                             for u in uni}, index=idx), SAMPLE
+    try:
+        import yfinance as yf
+        tick = [t for u in uni for t in u["yf"]]
+        raw = yf.download(tick, period=period, interval="1d", auto_adjust=True, progress=False, threads=True)
+        close = raw["Close"] if isinstance(raw.columns, pd.MultiIndex) else raw[["Close"]].rename(columns={"Close": tick[0]})
+        close.index = pd.to_datetime(close.index).tz_localize(None)
+        out, miss = {}, []
+        for u in uni:
+            best = None
+            for t in u["yf"]:
+                if t in close and close[t].notna().sum() > (0 if best is None else best.notna().sum()):
+                    best = close[t]
+            if best is None or best.dropna().empty:
+                miss.append(u["name"])
+            else:
+                out[u["code"]] = best
+        df = pd.DataFrame(out)
+        df = df[df.index.dayofweek < 5].dropna(how="all")
+        return df, "야후 파이낸스 (수정주가)" + (f" · 못 받은 종목: {', '.join(miss)}" if miss else "")
+    except Exception as e:
+        return pd.DataFrame(), f"대장주 시세를 불러오지 못했어요 ({e})"
+
+
 # ── 한국: 투자자별 순매수 ────────────────────────────────
 def load_investor_flows(market: str = "KOSPI", days: int = 60):
     """투자자별 순매수 금액(원). 열: 외국인, 기관, 개인."""
