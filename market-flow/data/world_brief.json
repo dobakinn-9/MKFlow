@@ -1,33 +1,33 @@
 {
-  "asof": "2026-11-07",
-  "summary": "11/6(금) 아시아가 'AI 매도' 충격을 뒤늦게 받아 코스피가 −6.02%(5,059.69)로 서킷브레이커가 걸리고 닛케이는 약 6% 빠져 약세장에 들어갔어요. 밤사이 뉴욕은 반도체 반등으로 S&P 500 +0.31%·나스닥 +1.09%로 숨을 돌렸고, 10월 고용 +16.5만 명으로 경기는 탄탄했지만 12월 인상 확률은 65% 이상으로 높아요. 주말 사이 이란은 카타르 중재안을 검토 중이고 유가는 브렌트 98달러대에서 멈췄어요. 다음 주 11/10 미국 CPI가 핵심이에요.",
+  "asof": "2026-12-21",
+  "summary": "지난주(12/14~18) 세계 시장은 '공포 뒤 반등'이었어요. 미국 반도체지수가 주간 +11.20%로 되살아나 S&P 500은 7,301.33(+3.33%)·VIX 17.39로 마쳤지만, 연준(12/9, 4.00~4.25%)·ECB(12/17, 예금금리 2.75%)·일본은행(12/18, 1.50%)이 모두 금리를 올려 '세계 동시 긴축'이 이어졌어요. 이란은 12/17 하루 유조선 8척을 공격해 브렌트가 90.02달러(주간 +5.5%)로 올랐고, 주말엔 기상 악화로 호르무즈 통행을 일시 금지했어요. 중국 11월 지표는 모두 예상보다 약했고, 금은 11월 말 3,500달러 밑까지 빠졌다가 3,670달러대로 회복했어요.",
   "items": [
     {
       "id": "mideast",
       "region": "중동·원유",
       "icon": "🛢️",
       "tone": "부정",
-      "title": "이란, 카타르 '이틀짜리 다리 합의안' 검토…트럼프 '합의냐 공습이냐 곧 결정'",
+      "title": "이란, 하루 유조선 8척 공격·주말 호르무즈 통행 일시 금지…트럼프, 새해 작전 재개 검토",
       "points": [
-        "AP에 따르면 이란은 11/6 카타르가 낸 중재안을 검토하고 있어요. 첫날 미국이 해상봉쇄를 풀고 동결 자금 일부를 풀며 이란은 IAEA 사찰을 허용하고, 둘째 날 이란·오만 방식으로 호르무즈를 다시 여는 '다리 합의'가 거론됐어요(양측 공식 확인은 없음).",
-        "트럼프 대통령은 11/5 '합의할지, 남은 것을 파괴할 새 공습을 할지 세계가 곧 알게 될 것'이라고 했고, 11/6 카타르 국왕과 통화했어요. 이란은 봉쇄 해제·제재 해제·자산 동결 해제 등 조건이 먼저라는 입장이에요.",
-        "혁명수비대는 11/6 유조선 2척이 해협 안팎에서 기뢰에 부딪혔다고 주장했어요(해사 당국 미확인). 영국 해군 기관 집계로 10월 상선 공격은 최소 30건으로 월간 최다였어요.",
-        "이란은 인도·중국·이라크·카타르 선박은 통행을 허용하고 있다고 밝혔지만, 미국의 이란 항만 봉쇄는 그대로예요. 유가는 11/6 브렌트 98달러대·WTI 90달러대에서 거의 보합이었어요."
+        "이란은 12/17 하루에만 유조선 최소 8척을 공격해 2월 말 개전 이후 하루 최다를 기록했어요. 이라크 바스라 인근에서 선적 중이던 유조선 2척도 맞았고, 공격이 해상 환적 거점(푸자이라 등)까지 넓어졌어요.",
+        "브렌트는 12/18 90.02달러(+0.40%)·WTI 81.25달러로 주간 5% 넘게 올랐어요. 12/11에는 평화 기대에 브렌트가 84.77달러(−6%)까지 내렸었어요.",
+        "이란은 12/19 오후~12/20 아침 기상 악화(풍속 약 60km/h)를 이유로 호르무즈 통행을 금지했고, 혁명수비대는 같은 날 환적 중이던 유조선 2척이 추가로 불탔다고 주장했어요(로이터 미확인).",
+        "트럼프 대통령은 새해 대규모 군사작전 재개를 검토 중이고, 12/22(화) 마러라고에서 아이젠코트 이스라엘 총리와 첫 회담을 해요. 루비오 국무장관은 '분쟁 종식에 더 가까워지지 않았다'고 했어요."
       ],
-      "hidden": "선거 뒤 '전쟁을 빨리 끝내라'는 미국 내 압력(밴스 부통령도 합의 촉구)이 커져 협상 쪽 힘이 실리고 있어요. 다만 이란의 선결 조건이 많아 합의가 늦어지면 공습 재개 위험이 다시 커지는 '양갈래' 국면이에요.",
-      "korea": "합의가 나오면 유가 하락으로 한국 물가·무역수지에 큰 호재예요. 반대로 공습이 재개되면 원/달러(11/6 1,356.6원) 상승과 외국인 매도가 겹칠 수 있어요.",
+      "hidden": "공격은 늘었지만 실제 원유 공급 차질은 아직 크지 않아(줄리어스 베어 '의미 있는 공급 교란 없음') 유가가 90달러 안팎에서 묶여 있어요. 12/22 회담에서 '공습 재개'로 기울면 유가 급등, '협상 압박'이면 다시 80달러대 하락이라는 양갈래예요.",
+      "korea": "유가가 90달러대에 머물면 한국 물가·무역수지에 부담이고, 공습 재개 시 원/달러(12/18 1,338.1원)가 다시 1,350원 위로 오를 수 있어요. 반대로 긴장 완화는 정유·항공·화학에 숨통이에요.",
       "sources": [
         {
-          "title": "Iran is reviewing proposals focusing on Tehran's nuclear program, officials say (AP/CP24)",
-          "url": "https://www.cp24.com/news/world/2026/11/06/iran-is-reviewing-proposals-focusing-on-tehrans-nuclear-program-officials-say/"
+          "title": "Oil prices on pace for 5 per cent weekly gain as Iran escalates Hormuz attacks (The National)",
+          "url": "https://www.thenationalnews.com/business/energy/2026/12/18/oil-prices-on-pace-for-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/"
         },
         {
-          "title": "Iran War Updates: Trump touts imminent decision on new U.S. strikes (CBS News)",
-          "url": "https://www.cbsnews.com/live-updates/iran-war-trump-us-strait-hormuz-persian-gulf/"
+          "title": "Iran bans vessel traffic in Strait of Hormuz due to severe weather (Iran International)",
+          "url": "https://www.iranintl.com/en/202612207717"
         },
         {
-          "title": "Why is Iran exempting India, China, Qatar, Iraq from Hormuz restrictions? (Al Jazeera)",
-          "url": "https://www.aljazeera.com/news/2026/11/6/why-is-iran-exempting-india-china-qatar-iraq-from-hormuz-restrictions"
+          "title": "Brent crude climbs as Iran escalates ship attacks, but a crash is still possible (Invezz)",
+          "url": "https://invezz.com/news/2026/12/20/brent-crude-climbs-as-iran-escalates-ship-attacks-but-a-crash-is-still-possible/"
         }
       ]
     },
@@ -35,28 +35,28 @@
       "id": "ai-debt",
       "region": "미국·AI 투자",
       "icon": "🤖",
-      "tone": "부정",
-      "title": "'AI 매도' 아시아로 번져 코스피 −6.02%·서킷브레이커…뉴욕은 하루 만에 반도체 반등",
+      "tone": "중립",
+      "title": "반도체지수 주간 +11%로 반등…마이크론은 가이던스 실망, 오라클 채권 부담은 여전",
       "points": [
-        "11/6 코스피는 5,059.69(−6.02%)로 이틀간 −10.98% 빠졌어요. SK하이닉스 113만 2,000원(−10.44%), 삼성전자 18만 8,700원(−6.35%)이었고 외국인은 SK하이닉스만 1조 9,205억 원어치 팔았어요.",
-        "마이크로소프트가 네오클라우드(외부 AI 클라우드) 계약을 재검토한다는 보도도 투자심리를 더 나쁘게 했어요.",
-        "같은 날 밤 뉴욕은 AMD +11.04%, 인텔 +7.71%, 엔비디아 +2.78%로 반등했고 나스닥은 24,579.42(+1.09%)였어요. 제프리스는 목요일 급락을 '반사적 매도'로 봤고, 트럼프 대통령은 AI 인프라 확대를 전폭 지지한다고 밝혔어요.",
-        "그래도 한 주 동안 나스닥 −3.4%, 기술 업종(XLK) 약 −7%였고, 골드만삭스는 계획된 미국 데이터센터 용량의 약 45%가 규제 위험에 놓였다고 추정했어요."
+        "S&P 500은 12/15 6,893.46까지 밀렸다가 사흘 연속 올라 12/18 7,301.33(주간 +3.33%)으로 마쳤어요. 반도체지수는 10,194.41로 주간 +11.20%, 엔비디아 +10.73%, AMD +22.02%였어요.",
+        "마이크론은 1분기(9~11월) 매출 636.1억 달러·조정 EPS 39.93달러로 예상을 넘었지만, 다음 분기 전망(매출 약 680억 달러)이 기대에 못 미쳐 12/18 −6.22%였어요.",
+        "오라클은 실적 발표 뒤 12/15 +9.86% 올랐지만, 12/2 로이터 분석에서 오라클 채권 가산금리는 3개월 새 1.78%p, 코어위브 무담보채는 5.57%p 넓어져 AI 투자 '빚' 부담이 남아 있어요.",
+        "베선트 재무장관은 H200보다 앞선 AI 칩의 중국 수출은 승인하지 않겠다고 했고, 상무장관 상원 청문회에선 새 반도체 규제가 나오지 않았어요."
       ],
-      "hidden": "미국 칩주는 금요일 목요일 낙폭의 3분의 1 정도만 되찾았어요. 규제 '공포'에서 실제 법안·발주 축소로 넘어가는지가 반등 지속 여부를 가를 거예요.",
-      "korea": "한국은 금요일 미국 반등 전에 장이 끝나 충격만 반영됐어요. 월요일엔 미국 반등이 완충이 될 수 있지만, 외국인이 6거래일 연속 반도체를 팔고 있어 수급 회복이 먼저 확인돼야 해요.",
+      "hidden": "주가는 '규제 공포'에서 벗어나 반등했지만, AI 투자를 빚으로 메우는 회사(오라클·코어위브)의 자금 조달 비용은 아직 내려오지 않았어요. 금리가 5% 가까이 머무는 한 '빚으로 짓는 데이터센터'는 계속 시장의 약한 고리예요.",
+      "korea": "미국 칩 반등에도 12/18 SK하이닉스 122만 5,000원(+0.08%)·삼성전자 17만 8,100원(−0.50%)으로 반응이 약했어요. 외국인이 지난주 반도체 분야를 3.4조 원 순매도해 한국 반도체는 '미국 반등을 따라가지 못하는' 구도예요.",
       "sources": [
         {
-          "title": "Stock market today: Nasdaq and S&P 500 rebound, Dow slips to cap bruising week for AI stocks (Yahoo Finance)",
-          "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-november-6-dow-sp-500-nasdaq-jobs-report-earnings-135953863.html"
+          "title": "Market Close — Friday, December 18, 2026 (News Daily About Equities)",
+          "url": "https://ndaq.com/market-close-friday-december-18-2026/"
         },
         {
-          "title": "Chip Stocks Bounce Back in the Stock Market Today Live, November 6, 2026 (StockTitan)",
-          "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-6-2026"
+          "title": "Weekly Market Review: Chips Rip Back, SPY Under 200-Day (The Glass Desk)",
+          "url": "https://theglassdesk.substack.com/p/weekly-market-review-dec-18-2026"
         },
         {
-          "title": "외국인 2조7690억원 매도에 코스피 6.02% 하락…반도체주 동반 급락 (한국면세뉴스)",
-          "url": "https://www.kdfnews.com/news/articleView.html?idxno=190574"
+          "title": "Oracle Stock AI Debt: 178 bps Spreads & Financing Costs (BYDFi)",
+          "url": "https://www.bydfi.com/market-intelligence/article/oracle-orcl-stock-ai-debt-financing-costs-december-2026-1-2234"
         }
       ]
     },
@@ -65,27 +65,23 @@
       "region": "중국",
       "icon": "🇨🇳",
       "tone": "부정",
-      "title": "10월 제조업 PMI 49.3으로 위축…그래도 한국의 대중국 수출은 +133.6%",
+      "title": "중국 11월 지표 모두 예상 하회…소매판매 +0.5%, 부동산 투자 −22.1%",
       "points": [
-        "중국 국가통계국이 10/31 발표한 10월 제조업 PMI는 49.3으로 9월(50.1)보다 0.8 내려 기준선(50) 아래로 돌아갔어요. 시장 예상은 50.0이었어요.",
-        "신규주문 지수는 49.4로 1.1 떨어졌지만, 첨단 제조업 PMI는 51.3으로 확장을 유지했어요.",
-        "11/1 발표된 한국의 10월 대중국 수출은 269.8억 달러로 1년 전보다 133.6% 늘어, 반도체 중심 수요는 아직 꺾이지 않았어요.",
-        "11/2~6 전인대 상무위원회가 열리지만 의제에 재정·국채 한도 변경은 없어 대규모 부양 기대는 낮아요."
+        "12/15 발표된 11월 산업생산은 전년비 +4.6%(예상 5.0%, 10월 4.8%), 소매판매는 +0.5%(예상 0.7%)로 모두 예상보다 약했어요.",
+        "1~11월 고정자산투자는 −8.9%(예상 −8.3%), 부동산 개발 투자는 −22.1%로 감소 폭이 더 커졌어요. 도시 실업률은 5.1%로 그대로였어요.",
+        "반면 11월 수출은 위안화 기준 +23.4%로 강해, '밖은 강하고 안은 약한' 구도가 이어졌어요.",
+        "중앙경제공작회의는 2027년 내수 확대·고용을 최우선으로 꼽았지만 큰 새 부양책은 내놓지 않았어요."
       ],
-      "hidden": "공장 경기는 식었지만 AI·반도체 관련 수입은 강해요. 중국 경기 둔화가 한국에 미치는 타격은 반도체보다 석유화학·철강 같은 전통 업종에 먼저 나타날 가능성이 커요.",
-      "korea": "중국은 한국의 최대 수출 시장이에요. 신규주문 위축은 석유화학·철강·소재 수출에 부담이고, 반도체 외 업종의 수출 둔화로 이어질 수 있어요.",
+      "hidden": "수출이 성장을 떠받치는 동안 내수·부동산은 계속 가라앉고 있어요. 큰 부양책이 없다는 건 중국 수요 회복을 기대한 업종(철강·화학·소비재)의 반등이 늦어질 수 있다는 뜻이에요.",
+      "korea": "중국 내수 부진은 석유화학·철강·화장품 수출에 부담이에요. 다만 중국의 강한 수출(AI·전자)은 한국 반도체·부품 수요를 받쳐 줘요.",
       "sources": [
         {
-          "title": "Economic Watch: China's manufacturing PMI softens, high-tech sector maintains expansion (Xinhua)",
-          "url": "https://english.news.cn/20261031/d98d1f3fa92a45d6a26f234849bd4957/c.html"
+          "title": "National Economy in November 2026 (National Bureau of Statistics of China)",
+          "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html"
         },
         {
-          "title": "사상 첫 '수출 1조 달러' 눈앞…10월에도 1100억 달러 넘어 (ZDNet Korea)",
-          "url": "https://zdnet.co.kr/view/?no=20261101235028"
-        },
-        {
-          "title": "Week In Focus 2nd-6th November 2026 (Newsquawk)",
-          "url": "https://www.newsquawk.com/headlines/week-in-focus-2nd-6th-november-2026-highlights-include-us-midterm-election-nfp-ism-pmis-rba-boe-and-ez-cpi-"
+          "title": "China's November data misses across the board as property investment slumps 22% (investingLive)",
+          "url": "https://investinglive.com/news/china-s-november-data-misses-across-the-board-as-property-investment-slumps-22/"
         }
       ]
     },
@@ -93,28 +89,24 @@
       "id": "europe",
       "region": "유럽",
       "icon": "🇪🇺",
-      "tone": "부정",
-      "title": "영란은행 2023년 이후 첫 인상(4.00%)…유로존 물가 4.0%로 ECB 12월 인상 압력",
+      "tone": "중립",
+      "title": "ECB, 예금금리 2.75%로 올해 세 번째 인상…'이번이 마지막일 수도'",
       "points": [
-        "11/4 발표된 유로존 10월 물가 속보치는 4.0%로 9월(3.8%)보다 올랐어요. 에너지가 +20.8%로 물가를 끌어올렸고, 서비스는 3.3%였어요.",
-        "근원 물가(에너지·식품 제외)는 2.5%로 9월과 같아, 물가 상승은 대부분 에너지 충격에서 나오고 있어요.",
-        "ECB는 10/29 예금금리를 2.50%로 동결했고, 시장은 앞으로 1년간 2~3번 더 올릴 가능성을 반영하고 있어요. 라가르드 총재는 2027년 2월 7일 조기 퇴임해요.",
-        "영란은행은 11/5 기준금리를 3.75%에서 4.00%로 올렸어요(8대 1, 맨 위원은 4.25%로 더 큰 인상 주장). 2023년 8월 이후 첫 인상이고, 베일리 총재는 중동 분쟁이 풀리지 않으면 추가 인상 가능성이 크다는 뜻을 밝혔어요."
+        "ECB는 12/17 예금금리를 2.50%에서 2.75%로 올렸어요(12/23 적용). 6월·9월에 이은 올해 세 번째 인상이에요.",
+        "유로존 11월 물가는 3.7%로 10월(4.0%)보다 내려왔고, 근원 물가는 2.4%(10월 2.6%)였어요. 에너지는 여전히 +17.9%예요.",
+        "ECB 직원 전망은 물가 2026·2027년 3.1%, 2028년 2.3%이고 성장률은 2026년 1.1%예요. 성명은 '3월에 시작된 에너지 충격이 더 오래가고 있다'면서도 미리 정한 금리 경로는 없다고 했어요.",
+        "S&P글로벌은 '이번이 이번 사이클 마지막 인상일 수 있다'고 봤고, 영란은행은 같은 주 4.00%로 동결했어요. 라가르드 총재 후임 에르난데스 데 코스는 2월에 취임해요."
       ],
-      "hidden": "근원 물가가 그대로인 만큼 유가가 유럽 금리의 열쇠예요. 영란은행이 '에너지 물가'를 이유로 먼저 올리면서, ECB도 12월에 같은 길을 갈 가능성이 커졌어요.",
-      "korea": "유럽은 한국 자동차·배터리·선박의 주요 시장이에요. 높은 물가와 금리가 그쪽 소비·투자를 식히면 수출 기업에 부담이 될 수 있어요.",
+      "hidden": "물가가 정점을 지나는 신호가 보이면서 유럽은 '인상 끝물'로 가고 있어요. 미국이 2027년 추가 인상을 시사한 것과 엇갈려 달러 강세(달러지수 106대)를 부추기는 요인이에요.",
+      "korea": "유럽 긴축이 멈추면 세계 금리 부담은 조금 덜지만, 미국만 더 올리면 달러 강세로 원화에 부담이 될 수 있어요.",
       "sources": [
         {
-          "title": "Euro area annual inflation up to 4.0% (Eurostat)",
-          "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-04112026-ap"
+          "title": "ECB raises interest rates for third time in 2026 as energy shock keeps inflation high (Euronews)",
+          "url": "https://euronews.com/2026/12/17/ecb-raises-interest-rates-for-third-time-in-2026-as-energy-shock-keeps-inflation-high"
         },
         {
-          "title": "Euro zone inflation hits 4% for first time in three years (CNBC)",
-          "url": "https://www.cnbc.com/2026/11/04/euro-zone-cpi-inflation-october-ecb-rate-hike.html"
-        },
-        {
-          "title": "Bank of England rate rise November 2026 (Sovereign Magazine)",
-          "url": "https://www.sovereignmagazine.com/article/bank-of-england-rate-rise-november-2026-mortgage"
+          "title": "ECB raises deposit rate to 2.75%, signals possible end to tightening cycle (ROIC)",
+          "url": "https://www.roic.ai/news/ecb-raises-deposit-rate-to-275-signals-possible-end-to-tightening-cycle-12-17-2026"
         }
       ]
     },
@@ -123,27 +115,19 @@
       "region": "일본",
       "icon": "🇯🇵",
       "tone": "부정",
-      "title": "닛케이 약 6% 급락해 약세장 진입…일본은행 12월 인상 여부가 다음 변수",
+      "title": "일본은행 1.50%로 인상(1995년 이후 최고)…그래도 엔/달러 161엔대",
       "points": [
-        "11/6 닛케이225는 약 6% 떨어진 57,435 부근에서 마감해 고점 대비 20% 넘게 빠지며 약세장에 들어갔어요. 미국 AI 반도체 급락이 일본 반도체·장비주로 번졌어요.",
-        "일본은행은 10/30 정책금리를 1.25%로 동결했지만(8대 1) 기조 물가가 2%에 도달했다고 판단해 12월 인상 여지를 남겼어요.",
-        "11/10 일본은행 10월 회의 '의견 요약'이 나와요. 위원들이 얼마나 빨리 올리려 하는지 확인할 수 있어요.",
-        "주가 급락 속에 안전자산 선호로 달러 매수가 늘었다는 보도가 나왔어요."
+        "일본은행은 12/18 정책금리를 1.25%에서 1.50%로 올렸어요(12/21 적용). 6월·9월에 이은 올해 세 번째 인상이고, 7대 2로 아사다·사토 위원은 동결을 주장했어요.",
+        "우에다 총재는 인상 속도를 정해 두지 않았고 회의마다 판단하겠다며, 봄 임금협상과 엔화 움직임을 주요 변수로 꼽았어요. 11월 근원 물가는 2.6%였어요.",
+        "인상이 이미 반영돼 엔화는 잠깐 160.92엔까지 올랐다가 다시 161엔대로 약해졌어요. 시장에선 161엔 부근을 개입 경계선으로 봐요.",
+        "로이터 조사로는 2027년 3월 말까지 1.75%, 2028년 전 2%가 예상돼요."
       ],
-      "hidden": "주가가 이렇게 빠지면 일본은행이 12월 인상을 미룰 명분이 생겨요. 반대로 엔 약세가 이어지면 물가 때문에 올려야 하는 압력도 커서 판단이 더 어려워졌어요.",
-      "korea": "한국과 일본이 같은 날 함께 급락해 아시아 반도체 공급망 전체가 매도 대상이 됐어요. 일본은행 인상 시 엔 캐리 청산은 외국인 자금 흐름에 추가 부담이에요.",
+      "hidden": "금리를 올려도 미국 금리(4.00~4.25%)와의 차이가 커서 엔 약세가 멈추지 않고 있어요. 일본 당국의 시장 개입이 나오면 엔이 급반등하며 엔 캐리 자금이 한꺼번에 움직일 수 있어요.",
+      "korea": "엔 약세는 자동차·조선 등에서 일본과 경쟁하는 한국 수출에 부담이에요. 개입으로 엔이 급등하면 아시아 증시가 함께 흔들릴 수 있어요.",
       "sources": [
         {
-          "title": "Nikkei 225 crash today: why Japan stocks are plunging on November 6 (Invezz)",
-          "url": "https://invezz.com/news/2026/11/06/nikkei-225-crash-november-6-2026/"
-        },
-        {
-          "title": "Wall Street's AI Crash Just Hit Asia: Korea Halted, Japan in a Bear Market (24/7 Wall St.)",
-          "url": "https://247wallst.com/investing/2026/11/06/wall-streets-ai-crash-just-hit-asia-korea-halted-japan-in-a-bear-market/"
-        },
-        {
-          "title": "Newsquawk Week Ahead 9-13th November 2026 (Global-View)",
-          "url": "https://global-view.com/newsquawk-week-ahead-in-focus-9-13th-november-2026/"
+          "title": "BOJ Hiked to 1.50% as Expected, But Ueda Stays Mum on Further Tightening (Babypips)",
+          "url": "https://www.babypips.com/news/headline-boj-hiked-150-ueda-mum-future-tightening-2026-12-18"
         }
       ]
     },
@@ -152,27 +136,27 @@
       "region": "중앙은행·금",
       "icon": "🥇",
       "tone": "중립",
-      "title": "금 4,050달러 안팎에서 숨 고르기…강한 고용에 밀렸다가 기대 인플레이션 하락에 반등",
+      "title": "금, 11월 말 3,500달러 밑까지 빠졌다 3,670달러대 회복…중국 인민은행 25개월 연속 매수",
       "points": [
-        "11/6 금 현물은 온스당 4,047.71달러(−0.96%) 부근에서 거래됐어요. 고용보고서(+16.5만 명) 직후 저점을 찍은 뒤 일부 되찾았어요.",
-        "미시간대 11월 소비자심리 예비치는 51.0(10월 48.0)으로 올랐고, 1년 기대 인플레이션은 4.3%(10월 4.7%)로 8월 이후 가장 낮았어요.",
-        "강한 고용에 10년물이 4.859%로 오르고 12월 연준 인상 확률이 65% 이상으로 유지돼 이자 없는 금에는 부담이에요.",
-        "세계금협회에 따르면 2026년 2분기 중앙은행 등 공공기관은 금을 289톤 순매수해 2분기 기준 사상 최대였어요."
+        "금 선물은 12/18 온스당 약 3,669~3,678달러(−1.5~−1.8%)였어요. 11/6(약 4,050달러)보다 낮고, 11월 말엔 3,500달러 아래까지 빠졌다가 회복했어요.",
+        "연준이 12/9 금리를 4.00~4.25%로 올리고 2027년 추가 인상을 시사해 이자 없는 금에는 부담이에요. 발표 당일 금 선물은 3,776.10달러로 마쳤어요.",
+        "중국 인민은행은 11월에도 약 20톤을 사들여 25개월 연속 매수했어요(올해 누적 149톤, 공식 보유 2,455톤). 세계금협회 집계로 10월 중앙은행 순매수는 40톤이었어요.",
+        "가격이 내리자 인도 실물 수요와 ETF 유입이 늘었어요."
       ],
-      "hidden": "주식이 크게 빠진 주에도 금이 4,000달러대에 머문 건 중앙은행 매수가 바닥을 받치고 있다는 뜻이에요. 다만 금리 인상 기대가 커지면 단기 상승은 제한될 수 있어요.",
-      "korea": "한국은행의 금 보유 비중은 낮아 직접 영향은 작지만, 위험 회피가 커지면 원화 약세(11/6 1,356.6원)와 함께 나타나는 경우가 많아요.",
+      "hidden": "금리 인상 국면에서 금값이 빠졌지만 중앙은행 매수는 끊기지 않아 바닥을 받치고 있어요. 금리 정점 신호가 나오면 금이 먼저 반응할 가능성이 커요.",
+      "korea": "한국은행의 금 비중은 낮아 직접 영향은 작아요. 다만 금값 약세는 '달러·금리 강세' 신호라 원화와 신흥국 자산에 부담 쪽이에요.",
       "sources": [
         {
-          "title": "Gold price trades near $4,050/oz after preliminary Consumer Sentiment rises to 51 (Kitco)",
-          "url": "https://www.kitco.com/news/article/2026-11-06/gold-price-trades-near-4050oz-after-preliminary-consumer-sentiment-rises-51"
+          "title": "China extends gold-buying streak to 25 months as central bank demand remains strong (Kitco)",
+          "url": "https://kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
         },
         {
-          "title": "UMich Sentiment November 2026: 51.0 Beat, Inflation Expectations Fall (Verified Investing)",
-          "url": "https://verifiedinvesting.com/blogs/us-economic-metrics/umich-sentiment-november-2026"
+          "title": "Gold Focus December 2026 (World Gold Council)",
+          "url": "https://www.gold.org/goldhub/gold-focus/2026/12"
         },
         {
-          "title": "Stock Market Today, Nov. 4: Dow Surges 3% (Motley Fool)",
-          "url": "https://www.fool.com/coverage/stock-market-today/2026/11/04/stock-market-today-nov-4-dow-surges-3-in-biggest-post-midterm-rally-in-44-years/"
+          "title": "FOMC December 2026: Fed Hikes Rates, 2 More in 2027 (Journal Arta)",
+          "url": "https://journalarta.com/en/2026/12/10/fomc-december-2026-fed-rate-hike-dot-plot/"
         }
       ]
     }
