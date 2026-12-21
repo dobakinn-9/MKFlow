@@ -91,7 +91,7 @@ def risk_level() -> float | None:
 
 # ── 신호 계산 ────────────────────────────────────────────
 def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict | None, risk: float | None,
-                trust: float = 1.0) -> dict:
+                trust: float = 1.0, valuation: dict | None = None) -> dict:
     parts: list[tuple[str, float, str]] = []  # (항목, 점수, 이유)
     p20, p5 = r.get("p20"), r.get("p5")
     if pd.notna(p20):
@@ -125,6 +125,10 @@ def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict
     if news and pd.notna(news.get("tone")):
         t = float(np.clip(news["tone"], -2, 2))
         parts.append(("뉴스", t, news.get("note") or news.get("summary") or ""))
+    if valuation:
+        v = valuation
+        pts = 1 if v["verdict"].endswith("저평가") else -1 if v["verdict"].endswith("고평가") else 0
+        parts.append(("가치", pts, f"재무 기준 {v['verdict'][2:]} (PER {v['per']:.1f}배)" if v.get("per") else f"재무 기준 {v['verdict'][2:]}"))
     if risk is not None and (risk < 25 or risk > 75):
         parts.append(("시장 환경", -1 if risk < 25 else 1, f"위험선호 게이지 {risk:.0f} — {'강한 위험회피' if risk < 25 else '강한 위험선호'}"))
     total = sum(p for _, p, _ in parts)
@@ -138,13 +142,20 @@ def build_table(latest: pd.DataFrame, market: str) -> pd.DataFrame:
     quads = sector_quadrants() if market == "KR" else {}
     risk = risk_level()
     trust = model_trust().get(market, {}).get("w", 1.0)
+    vals = {}
+    try:
+        from views import fundamentals as fd
+        d = fd.load()
+        vals = {c: fd.assess(c, d) for c in d if not c.startswith("_")}
+    except Exception:
+        pass
     sec_views = views.get("kr_sectors" if market == "KR" else "us_sectors", {})
     stk_views = views.get("stocks", {})
     out = []
     for _, r in latest[latest["market"] == market].iterrows():
         fl = flows.loc[r["code"]] if r["code"] in flows.index else None
         news = stk_views.get(r["code"]) or sec_views.get(r["sector"])
-        sc = score_stock(r, fl, quads.get(r["sector"]), news, risk, trust)
+        sc = score_stock(r, fl, quads.get(r["sector"]), news, risk, trust, vals.get(r["code"]))
         out.append({**r.to_dict(), **sc, "quad": quads.get(r["sector"]),
                     "f20": None if fl is None else fl["f20"], "i20": None if fl is None else fl["i20"]})
     return pd.DataFrame(out)
@@ -246,7 +257,7 @@ def page():
     st.title("대장주 예측·신호")
     cm.explain(f"""
 - 분야별 **대장주**마다 AI가 **5거래일·20거래일 뒤 오를 확률**을 계산하고, 여기에 **추세·수급·업종 순환·뉴스·시장 환경**을 점수로 더해 **{BUY} / {HOLD} / {SELL}** 신호를 붙여요.
-- 점수: AI 예측 −2~+2(검증 성적이 낮으면 0) · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환(한국)·S&P 500 대비 상대강도(미국) −1~+1 · 뉴스(Claude) −2~+2 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
+- 점수: AI 예측 −2~+2(검증 성적이 낮으면 0) · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환(한국)·S&P 500 대비 상대강도(미국) −1~+1 · 뉴스(Claude) −2~+2 · 가치(저평가/고평가) ±1 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
 - AI는 대장주들을 시장별로 함께 학습하고 **최근 데이터에 더 큰 비중**을 둬요. 매일 예측을 기록하고 만기에 채점해 성적이 쌓여요.
 - 뉴스 점수는 매일 아침 Claude가 분야·종목 소식을 읽고 매겨요.
 - ⚠️ **규칙과 모델이 계산한 참고 신호예요. 투자 권유가 아니고, 저는 금융 자문가가 아니에요.** 개별 종목은 지수보다 훨씬 예측하기 어렵고, 실적 발표·공시 하루에 크게 바뀔 수 있어요.

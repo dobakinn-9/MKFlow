@@ -65,7 +65,9 @@ def naver_annual(code: str) -> list[dict]:
     out = {k: {"year": ttl, "estimate": est} for k, ttl, est in years}
     for row in rows:
         title = str(row.get("title", "")).strip()
-        key = next((v for k, v in NAVER_ROWS.items() if title.startswith(k)), None)
+        clean = re.sub(r"\s|\(.*?\)", "", title)
+        key = NAVER_ROWS.get(clean) or next((v for k, v in sorted(NAVER_ROWS.items(), key=lambda kv: -len(kv[0]))
+                                             if clean.startswith(k)), None)
         if not key:
             continue
         cols = row.get("columns") or {}
@@ -95,7 +97,9 @@ def yahoo(tick: str) -> tuple[dict, list[dict]]:
            if info.get("dividendYield") else None,
            "op_margin": (info.get("operatingMargins") or 0) * 100 if info.get("operatingMargins") is not None else None,
            "rev_growth": (info.get("revenueGrowth") or 0) * 100 if info.get("revenueGrowth") is not None else None,
-           "mcap": info.get("marketCap"), "currency": info.get("currency")}
+           "mcap": info.get("marketCap"), "currency": info.get("currency"),
+           "fx_mismatch": bool(info.get("financialCurrency") and info.get("currency")
+                               and info.get("financialCurrency") != info.get("currency"))}
     inc, bal = t.income_stmt, t.balance_sheet
     ann = []
     scale = 1e8 if (info.get("currency") == "KRW") else 1e6  # 한국 억 원, 미국 백만 달러

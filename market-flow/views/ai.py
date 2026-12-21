@@ -88,7 +88,7 @@ def model():
         st.error(f"⚠️ 실전 성적 경고: 최근 채점된 {live['n_graded']}건의 실제 적중률 {live['hit']:.0f}%가 "
                  f"'늘 같은 쪽 찍기'({live['naive']:.0f}%)보다 낮아요. 지금은 이 모델을 믿지 마세요.")
     st.caption(f"모델 가중치(실전 성적 반영): 로지스틱 회귀 {res['w_lr']:.0%} · 그래디언트 부스팅 {1 - res['w_lr']:.0%} "
-               f"— 로지스틱 {res['p_lr']:.0%}, 부스팅 {res['p_gb']:.0%} · 자세한 내용은 'AI 성장 기록' 메뉴")
+               f"— 로지스틱 {res['p_lr']:.0%}, 부스팅 {res['p_gb']:.0%} · 자세한 내용은 '지수 예측 → 성장 기록'")
 
     st.subheader("오늘 예측에 영향을 준 요인")
     top = res["contrib"].head(8)

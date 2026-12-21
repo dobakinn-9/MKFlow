@@ -42,7 +42,7 @@ def today():
         now = float(sc.dropna().iloc[-1])
         prev = float(sc.dropna().iloc[-6]) if len(sc.dropna()) > 6 else now
         col.metric(f"{nm} 흐름 점수", f"{now:+.1f} · {an.regime(now)}", f"{now - prev:+.1f} (1주 전 대비)")
-    st.caption("흐름 점수: 추세·모멘텀·변동성·금리·유가·환율·반도체를 합친 −10(강한 약세) ~ +10(강한 강세). 자세한 내용은 '흐름 점수·전망' 메뉴.")
+    st.caption("흐름 점수: 추세·모멘텀·변동성·금리·유가·환율·반도체를 합친 −10(강한 약세) ~ +10(강한 강세). 자세한 내용은 '전망 → 흐름 점수'.")
 
     # 아침 5분 체크리스트
     st.subheader("아침 5분 체크")
