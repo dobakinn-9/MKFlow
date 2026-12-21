@@ -1,0 +1,6003 @@
+{
+ "005930": {
+  "name": "삼성전자",
+  "market": "KR",
+  "sector": "반도체",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 5.85,
+   "pbr": 2.0,
+   "fper": 4.11,
+   "eps": 31809.0,
+   "feps": 45308.0,
+   "bps": 92903.0,
+   "div_yield": 3.32,
+   "mcap_text": "1,088조 5,771억",
+   "roe": 10.85,
+   "op_margin": 0.0003917796417869108
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 2589355.0,
+    "op_income": 2.54,
+    "net_income": 154871.0,
+    "net_margin": 5.98,
+    "roe": 4.15,
+    "debt_ratio": 25.36,
+    "eps": 2131.0,
+    "per": 36.84,
+    "bps": 52002.0,
+    "pbr": 1.51,
+    "dps": 1444.0,
+    "op_margin": 9.809392686595696e-05
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 3008709.0,
+    "op_income": 10.88,
+    "net_income": 344514.0,
+    "net_margin": 11.45,
+    "roe": 9.03,
+    "debt_ratio": 27.93,
+    "eps": 4950.0,
+    "per": 10.75,
+    "bps": 57981.0,
+    "pbr": 0.92,
+    "dps": 1446.0,
+    "op_margin": 0.0003616168928267905
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 3336059.0,
+    "op_income": 13.07,
+    "net_income": 452068.0,
+    "net_margin": 13.55,
+    "roe": 10.85,
+    "debt_ratio": 29.94,
+    "eps": 6564.0,
+    "per": 18.27,
+    "bps": 63997.0,
+    "pbr": 1.87,
+    "dps": 1668.0,
+    "op_margin": 0.0003917796417869108
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 7195552.0,
+    "op_income": 53.03,
+    "net_income": 3055931.0,
+    "net_margin": 42.47,
+    "roe": 53.84,
+    "debt_ratio": null,
+    "eps": 45308.0,
+    "per": 3.93,
+    "bps": 107255.0,
+    "pbr": 1.66,
+    "dps": 10098.0,
+    "op_margin": 0.0007369830695407385
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 78500.0,
+    "per": 36.83716564992961,
+    "pbr": 1.50955732471828
+   },
+   {
+    "year": 2024,
+    "price": 53200.0,
+    "per": 10.747474747474747,
+    "pbr": 0.9175419533985271
+   },
+   {
+    "year": 2025,
+    "price": 119900.0,
+    "per": 18.26630103595369,
+    "pbr": 1.8735253214994454
+   }
+  ]
+ },
+ "000660": {
+  "name": "SK하이닉스",
+  "market": "KR",
+  "sector": "반도체",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 4.77,
+   "pbr": 2.87,
+   "fper": 3.52,
+   "eps": 261625.0,
+   "feps": 354185.0,
+   "bps": 433826.0,
+   "div_yield": 1.85,
+   "mcap_text": "881조 3,785억",
+   "roe": 44.15,
+   "op_margin": 0.005001713902788258
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 327657.0,
+    "op_income": -23.59,
+    "net_income": -91375.0,
+    "net_margin": -27.89,
+    "roe": -15.61,
+    "debt_ratio": 87.52,
+    "eps": -12517.0,
+    "per": -11.3,
+    "bps": 77752.0,
+    "pbr": 1.82,
+    "dps": 1200.0,
+    "op_margin": -0.007199602022847062
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 661930.0,
+    "op_income": 35.45,
+    "net_income": 197969.0,
+    "net_margin": 29.91,
+    "roe": 31.06,
+    "debt_ratio": 62.15,
+    "eps": 27182.0,
+    "per": 6.4,
+    "bps": 107256.0,
+    "pbr": 1.62,
+    "dps": 2204.0,
+    "op_margin": 0.005355551191213573
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 971467.0,
+    "op_income": 48.59,
+    "net_income": 429479.0,
+    "net_margin": 44.21,
+    "roe": 44.15,
+    "debt_ratio": 45.95,
+    "eps": 58955.0,
+    "per": 11.04,
+    "bps": 171751.0,
+    "pbr": 3.79,
+    "dps": 3000.0,
+    "op_margin": 0.005001713902788258
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 3642360.0,
+    "op_income": 78.18,
+    "net_income": 2549948.0,
+    "net_margin": 70.01,
+    "roe": 100.0,
+    "debt_ratio": null,
+    "eps": 354185.0,
+    "per": 3.46,
+    "bps": 564432.0,
+    "pbr": 2.17,
+    "dps": 33397.0,
+    "op_margin": 0.002146410568971766
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 141500.0,
+    "per": null,
+    "pbr": 1.8198888774565285
+   },
+   {
+    "year": 2024,
+    "price": 173900.0,
+    "per": 6.3976160694577295,
+    "pbr": 1.6213545162974565
+   },
+   {
+    "year": 2025,
+    "price": 651000.0,
+    "per": 11.04232041387499,
+    "pbr": 3.790370943982859
+   }
+  ]
+ },
+ "042700": {
+  "name": "한미반도체",
+  "market": "KR",
+  "sector": "반도체",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 89.49,
+   "pbr": 21.8,
+   "fper": null,
+   "eps": 2007.0,
+   "feps": null,
+   "bps": 8240.0,
+   "div_yield": 0.45,
+   "mcap_text": "17조 1,181억",
+   "roe": 34.76,
+   "op_margin": 0.7558522628749784
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 1590.0,
+    "op_income": 21.74,
+    "net_income": 2672.0,
+    "net_margin": 168.02,
+    "roe": 55.54,
+    "debt_ratio": 26.57,
+    "eps": 2745.0,
+    "per": 22.48,
+    "bps": 5907.0,
+    "pbr": 10.45,
+    "dps": 420.0,
+    "op_margin": 1.3672955974842766
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 5589.0,
+    "op_income": 45.69,
+    "net_income": 1526.0,
+    "net_margin": 27.3,
+    "roe": 27.43,
+    "debt_ratio": 31.43,
+    "eps": 1573.0,
+    "per": 52.46,
+    "bps": 5698.0,
+    "pbr": 14.48,
+    "dps": 720.0,
+    "op_margin": 0.8174986580783682
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 5767.0,
+    "op_income": 43.59,
+    "net_income": 2140.0,
+    "net_margin": 37.11,
+    "roe": 34.76,
+    "debt_ratio": 17.82,
+    "eps": 2233.0,
+    "per": 57.05,
+    "bps": 7278.0,
+    "pbr": 17.51,
+    "dps": 800.0,
+    "op_margin": 0.7558522628749784
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 7062.0,
+    "op_income": 45.17,
+    "net_income": 2632.0,
+    "net_margin": 37.27,
+    "roe": 33.3,
+    "debt_ratio": null,
+    "eps": 2761.0,
+    "per": 64.39,
+    "bps": 9390.0,
+    "pbr": 18.94,
+    "dps": 810.0,
+    "op_margin": 0.6396205041064854
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 61700.0,
+    "per": 22.477231329690348,
+    "pbr": 10.445234467580836
+   },
+   {
+    "year": 2024,
+    "price": 82500.0,
+    "per": 52.44755244755245,
+    "pbr": 14.478764478764479
+   },
+   {
+    "year": 2025,
+    "price": 127400.0,
+    "per": 57.05329153605015,
+    "pbr": 17.504809013465238
+   }
+  ]
+ },
+ "403870": {
+  "name": "HPSP",
+  "market": "KR",
+  "sector": "반도체",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 41.54,
+   "pbr": 10.99,
+   "fper": 31.84,
+   "eps": 1070.0,
+   "feps": 1396.0,
+   "bps": 4045.0,
+   "div_yield": 1.16,
+   "mcap_text": "3조 6,582억",
+   "roe": 24.79,
+   "op_margin": 3.004624277456647
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 1791.0,
+    "op_income": 53.16,
+    "net_income": 804.0,
+    "net_margin": 44.91,
+    "roe": 34.05,
+    "debt_ratio": 15.74,
+    "eps": 989.0,
+    "per": 44.33,
+    "bps": 3350.0,
+    "pbr": 13.09,
+    "dps": 150.0,
+    "op_margin": 2.9681742043551087
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 1814.0,
+    "op_income": 51.79,
+    "net_income": 863.0,
+    "net_margin": 47.56,
+    "roe": 31.09,
+    "debt_ratio": 15.11,
+    "eps": 1040.0,
+    "per": 25.05,
+    "bps": 3458.0,
+    "pbr": 7.53,
+    "dps": 600.0,
+    "op_margin": 2.855016538037486
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 1730.0,
+    "op_income": 51.98,
+    "net_income": 727.0,
+    "net_margin": 42.01,
+    "roe": 24.79,
+    "debt_ratio": 19.95,
+    "eps": 870.0,
+    "per": 38.5,
+    "bps": 3811.0,
+    "pbr": 8.79,
+    "dps": 500.0,
+    "op_margin": 3.004624277456647
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 2544.0,
+    "op_income": 55.06,
+    "net_income": 1152.0,
+    "net_margin": 45.29,
+    "roe": 33.0,
+    "debt_ratio": null,
+    "eps": 1396.0,
+    "per": 30.87,
+    "bps": 4894.0,
+    "pbr": 8.81,
+    "dps": 570.0,
+    "op_margin": 2.164308176100629
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 43850.0,
+    "per": 44.33771486349848,
+    "pbr": 13.08955223880597
+   },
+   {
+    "year": 2024,
+    "price": 26050.0,
+    "per": 25.048076923076923,
+    "pbr": 7.533256217466744
+   },
+   {
+    "year": 2025,
+    "price": 33500.0,
+    "per": 38.50574712643678,
+    "pbr": 8.790343741800053
+   }
+  ]
+ },
+ "240810": {
+  "name": "원익IPS",
+  "market": "KR",
+  "sector": "반도체",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 25.58,
+   "pbr": 3.47,
+   "fper": 20.79,
+   "eps": 3018.0,
+   "feps": 3714.0,
+   "bps": 22234.0,
+   "div_yield": 0.27,
+   "mcap_text": "3조 7,893억",
+   "roe": 9.05,
+   "op_margin": 0.08914047043306221
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 6903.0,
+    "op_income": -2.62,
+    "net_income": -135.0,
+    "net_margin": -1.96,
+    "roe": -1.56,
+    "debt_ratio": 25.17,
+    "eps": -275.0,
+    "per": -123.37,
+    "bps": 17813.0,
+    "pbr": 1.91,
+    "dps": null,
+    "op_margin": -0.03795451253078372
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 7482.0,
+    "op_income": 1.42,
+    "net_income": 207.0,
+    "net_margin": 2.77,
+    "roe": 2.37,
+    "debt_ratio": 26.67,
+    "eps": 423.0,
+    "per": 52.87,
+    "bps": 18240.0,
+    "pbr": 1.23,
+    "dps": 50.0,
+    "op_margin": 0.018978882651697407
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 9098.0,
+    "op_income": 8.11,
+    "net_income": 840.0,
+    "net_margin": 9.24,
+    "roe": 9.05,
+    "debt_ratio": 20.06,
+    "eps": 1712.0,
+    "per": 39.66,
+    "bps": 19936.0,
+    "pbr": 3.41,
+    "dps": 200.0,
+    "op_margin": 0.08914047043306221
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 11779.0,
+    "op_income": 14.45,
+    "net_income": 1823.0,
+    "net_margin": 15.47,
+    "roe": 17.25,
+    "debt_ratio": null,
+    "eps": 3714.0,
+    "per": 20.36,
+    "bps": 23486.0,
+    "pbr": 3.22,
+    "dps": 283.0,
+    "op_margin": 0.12267594872230239
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 33950.0,
+    "per": null,
+    "pbr": 1.905911413012968
+   },
+   {
+    "year": 2024,
+    "price": 22350.0,
+    "per": 52.836879432624116,
+    "pbr": 1.225328947368421
+   },
+   {
+    "year": 2025,
+    "price": 67900.0,
+    "per": 39.66121495327103,
+    "pbr": 3.4058988764044944
+   }
+  ]
+ },
+ "039030": {
+  "name": "이오테크닉스",
+  "market": "KR",
+  "sector": "반도체",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 36.71,
+   "pbr": 5.16,
+   "fper": null,
+   "eps": 8689.0,
+   "feps": null,
+   "bps": 61778.0,
+   "div_yield": 0.39,
+   "mcap_text": "3조 9,299억",
+   "roe": 8.9,
+   "op_margin": 0.5565765292727749
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 3163.0,
+    "op_income": 9.78,
+    "net_income": 364.0,
+    "net_margin": 11.5,
+    "roe": 6.73,
+    "debt_ratio": 8.75,
+    "eps": 2973.0,
+    "per": 51.43,
+    "bps": 45930.0,
+    "pbr": 3.33,
+    "dps": 450.0,
+    "op_margin": 0.3092001264622194
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 3209.0,
+    "op_income": 9.72,
+    "net_income": 427.0,
+    "net_margin": 13.3,
+    "roe": 7.43,
+    "debt_ratio": 8.29,
+    "eps": 3478.0,
+    "per": 40.03,
+    "bps": 49352.0,
+    "pbr": 2.82,
+    "dps": 500.0,
+    "op_margin": 0.3028980990962917
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 3809.0,
+    "op_income": 21.2,
+    "net_income": 576.0,
+    "net_margin": 15.11,
+    "roe": 8.9,
+    "debt_ratio": 13.06,
+    "eps": 4644.0,
+    "per": 58.57,
+    "bps": 55838.0,
+    "pbr": 4.87,
+    "dps": 1200.0,
+    "op_margin": 0.5565765292727749
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 5070.0,
+    "op_income": 28.21,
+    "net_income": 1213.0,
+    "net_margin": 23.92,
+    "roe": 16.4,
+    "debt_ratio": null,
+    "eps": 9846.0,
+    "per": 31.48,
+    "bps": 64211.0,
+    "pbr": 4.83,
+    "dps": 1750.0,
+    "op_margin": 0.5564102564102564
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 152900.0,
+    "per": 51.429532458795826,
+    "pbr": 3.328978880905726
+   },
+   {
+    "year": 2024,
+    "price": 139200.0,
+    "per": 40.02300172512938,
+    "pbr": 2.8205543848273624
+   },
+   {
+    "year": 2025,
+    "price": 272000.0,
+    "per": 58.57019810508183,
+    "pbr": 4.871234643074609
+   }
+  ]
+ },
+ "373220": {
+  "name": "LG에너지솔루션",
+  "market": "KR",
+  "sector": "2차전지",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": null,
+   "pbr": 4.39,
+   "fper": -71.63,
+   "eps": -10307.0,
+   "feps": -4935.0,
+   "bps": 80543.0,
+   "div_yield": null,
+   "mcap_text": "82조 7,190억",
+   "roe": -5.19,
+   "op_margin": 0.002403703985332759
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 337455.0,
+    "op_income": 6.41,
+    "net_income": 16380.0,
+    "net_margin": 4.85,
+    "roe": 6.35,
+    "debt_ratio": 86.42,
+    "eps": 5287.0,
+    "per": 80.86,
+    "bps": 86328.0,
+    "pbr": 4.95,
+    "dps": null,
+    "op_margin": 0.001899512527596272
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 256196.0,
+    "op_income": 2.25,
+    "net_income": 3386.0,
+    "net_margin": 1.32,
+    "roe": -4.93,
+    "debt_ratio": 94.75,
+    "eps": -4354.0,
+    "per": -79.93,
+    "bps": 90240.0,
+    "pbr": 3.86,
+    "dps": null,
+    "op_margin": 0.0008782338522069041
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 236718.0,
+    "op_income": 5.69,
+    "net_income": 808.0,
+    "net_margin": 0.34,
+    "roe": -5.19,
+    "debt_ratio": 129.0,
+    "eps": -4585.0,
+    "per": -80.38,
+    "bps": 86391.0,
+    "pbr": 4.27,
+    "dps": null,
+    "op_margin": 0.002403703985332759
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 338194.0,
+    "op_income": 3.18,
+    "net_income": -8840.0,
+    "net_margin": -2.61,
+    "roe": -5.67,
+    "debt_ratio": null,
+    "eps": -4935.0,
+    "per": -71.42,
+    "bps": 87700.0,
+    "pbr": 4.02,
+    "dps": null,
+    "op_margin": 0.0009402887100303378
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 427500.0,
+    "per": 80.85871004350294,
+    "pbr": 4.952043369474562
+   },
+   {
+    "year": 2024,
+    "price": 348000.0,
+    "per": null,
+    "pbr": 3.856382978723404
+   },
+   {
+    "year": 2025,
+    "price": 368500.0,
+    "per": null,
+    "pbr": 4.265490618235696
+   }
+  ]
+ },
+ "006400": {
+  "name": "삼성SDI",
+  "market": "KR",
+  "sector": "2차전지",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 65.6,
+   "pbr": 1.62,
+   "fper": 45.18,
+   "eps": 7180.0,
+   "feps": 10426.0,
+   "bps": 291198.0,
+   "div_yield": null,
+   "mcap_text": "36조 3,867억",
+   "roe": -3.15,
+   "op_margin": -0.009783895015339158
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 214368.0,
+    "op_income": 7.21,
+    "net_income": 20660.0,
+    "net_margin": 9.64,
+    "roe": 11.48,
+    "debt_ratio": 70.99,
+    "eps": 27788.0,
+    "per": 16.63,
+    "bps": 269075.0,
+    "pbr": 1.72,
+    "dps": 973.0,
+    "op_margin": 0.0033633751306165094
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 165922.0,
+    "op_income": 2.19,
+    "net_income": 5755.0,
+    "net_margin": 3.47,
+    "roe": 3.13,
+    "debt_ratio": 88.24,
+    "eps": 8288.0,
+    "per": 29.24,
+    "bps": 287318.0,
+    "pbr": 0.84,
+    "dps": 973.0,
+    "op_margin": 0.0013198973011415002
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 132667.0,
+    "op_income": -12.98,
+    "net_income": -5849.0,
+    "net_margin": -4.41,
+    "roe": -3.15,
+    "debt_ratio": 79.27,
+    "eps": -8325.0,
+    "per": -32.37,
+    "bps": 272485.0,
+    "pbr": 0.99,
+    "dps": null,
+    "op_margin": -0.009783895015339158
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 168035.0,
+    "op_income": 3.79,
+    "net_income": 11222.0,
+    "net_margin": 6.68,
+    "roe": 3.81,
+    "debt_ratio": null,
+    "eps": 10426.0,
+    "per": 45.08,
+    "bps": 297532.0,
+    "pbr": 1.58,
+    "dps": null,
+    "op_margin": 0.002255482488767221
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 472000.0,
+    "per": 16.985749244278107,
+    "pbr": 1.7541577627055653
+   },
+   {
+    "year": 2024,
+    "price": 247500.0,
+    "per": 29.86245173745174,
+    "pbr": 0.8614148782881685
+   },
+   {
+    "year": 2025,
+    "price": 269500.0,
+    "per": null,
+    "pbr": 0.9890452685468925
+   }
+  ]
+ },
+ "003670": {
+  "name": "포스코퓨처엠",
+  "market": "KR",
+  "sector": "2차전지",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 351.49,
+   "pbr": 3.95,
+   "fper": 350.79,
+   "eps": 503.0,
+   "feps": 504.0,
+   "bps": 44777.0,
+   "div_yield": 0.14,
+   "mcap_text": "15조 7,257억",
+   "roe": 0.92,
+   "op_margin": 0.0038112090380100047
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 47599.0,
+    "op_income": 0.75,
+    "net_income": 44.0,
+    "net_margin": 0.09,
+    "roe": 1.19,
+    "debt_ratio": 142.57,
+    "eps": 359.0,
+    "per": 968.71,
+    "bps": 29410.0,
+    "pbr": 11.83,
+    "dps": 242.0,
+    "op_margin": 0.0015756633542721484
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 36999.0,
+    "op_income": 0.02,
+    "net_income": -2313.0,
+    "net_margin": -6.25,
+    "roe": -7.98,
+    "debt_ratio": 138.89,
+    "eps": -2655.0,
+    "per": -51.87,
+    "bps": 37162.0,
+    "pbr": 3.71,
+    "dps": null,
+    "op_margin": 5.405551501391929e-05
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 29387.0,
+    "op_income": 1.12,
+    "net_income": 365.0,
+    "net_margin": 1.24,
+    "roe": 0.92,
+    "debt_ratio": 102.65,
+    "eps": 386.0,
+    "per": 485.02,
+    "bps": 45731.0,
+    "pbr": 4.09,
+    "dps": 250.0,
+    "op_margin": 0.0038112090380100047
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 31619.0,
+    "op_income": 4.54,
+    "net_income": 492.0,
+    "net_margin": 1.56,
+    "roe": 1.1,
+    "debt_ratio": null,
+    "eps": 504.0,
+    "per": 363.44,
+    "bps": 45866.0,
+    "pbr": 4.0,
+    "dps": 252.0,
+    "op_margin": 0.014358455359119516
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 359000.0,
+    "per": 1000.0,
+    "pbr": 12.206732403944237
+   },
+   {
+    "year": 2024,
+    "price": 142100.0,
+    "per": null,
+    "pbr": 3.8237985038480167
+   },
+   {
+    "year": 2025,
+    "price": 187000.0,
+    "per": 484.45595854922277,
+    "pbr": 4.08912991187597
+   }
+  ]
+ },
+ "247540": {
+  "name": "에코프로비엠",
+  "market": "KR",
+  "sector": "2차전지",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 905.41,
+   "pbr": 6.16,
+   "fper": -851.69,
+   "eps": 111.0,
+   "feps": -118.0,
+   "bps": 16325.0,
+   "div_yield": 0.1,
+   "mcap_text": "10조 8,270억",
+   "roe": 2.29,
+   "op_margin": 0.022357402433243797
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 69009.0,
+    "op_income": 2.26,
+    "net_income": 547.0,
+    "net_margin": 0.79,
+    "roe": -0.64,
+    "debt_ratio": 172.71,
+    "eps": -89.0,
+    "per": -3173.9,
+    "bps": 14043.0,
+    "pbr": 20.51,
+    "dps": null,
+    "op_margin": 0.00327493515338579
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 27668.0,
+    "op_income": -1.23,
+    "net_income": -585.0,
+    "net_margin": -2.11,
+    "roe": -6.26,
+    "debt_ratio": 118.7,
+    "eps": -987.0,
+    "per": -109.62,
+    "bps": 17517.0,
+    "pbr": 6.27,
+    "dps": null,
+    "op_margin": -0.00444556888824635
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 25316.0,
+    "op_income": 5.66,
+    "net_income": 916.0,
+    "net_margin": 3.62,
+    "roe": 2.29,
+    "debt_ratio": 142.16,
+    "eps": 396.0,
+    "per": 364.17,
+    "bps": 17399.0,
+    "pbr": 8.29,
+    "dps": 100.0,
+    "op_margin": 0.022357402433243797
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 22731.0,
+    "op_income": 2.35,
+    "net_income": -29.0,
+    "net_margin": -0.13,
+    "roe": -0.63,
+    "debt_ratio": null,
+    "eps": -118.0,
+    "per": -844.2,
+    "bps": 18839.0,
+    "pbr": 5.27,
+    "dps": 100.0,
+    "op_margin": 0.010338304518059038
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 288000.0,
+    "per": null,
+    "pbr": 20.508438367870113
+   },
+   {
+    "year": 2024,
+    "price": 109900.0,
+    "per": null,
+    "pbr": 6.273905349089456
+   },
+   {
+    "year": 2025,
+    "price": 146600.0,
+    "per": 370.2020202020202,
+    "pbr": 8.42577159606874
+   }
+  ]
+ },
+ "086520": {
+  "name": "에코프로",
+  "market": "KR",
+  "sector": "2차전지",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": null,
+   "pbr": 4.5,
+   "fper": null,
+   "eps": -103.0,
+   "feps": null,
+   "bps": 16180.0,
+   "div_yield": 0.21,
+   "mcap_text": "9조 8,845억",
+   "roe": -8.39,
+   "op_margin": 0.01834163492528567
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 72602.0,
+    "op_income": 4.11,
+    "net_income": 1353.0,
+    "net_margin": 1.86,
+    "roe": 3.43,
+    "debt_ratio": 116.77,
+    "eps": 377.0,
+    "per": 336.78,
+    "bps": 12429.0,
+    "pbr": 10.21,
+    "dps": null,
+    "op_margin": 0.00566100107435057
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 31279.0,
+    "op_income": -9.37,
+    "net_income": -2954.0,
+    "net_margin": -9.44,
+    "roe": -12.57,
+    "debt_ratio": 112.02,
+    "eps": -1517.0,
+    "per": -37.19,
+    "bps": 11934.0,
+    "pbr": 4.73,
+    "dps": 98.0,
+    "op_margin": -0.029956200645800693
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 34130.0,
+    "op_income": 6.26,
+    "net_income": -1055.0,
+    "net_margin": -3.09,
+    "roe": -8.39,
+    "debt_ratio": 117.92,
+    "eps": -1103.0,
+    "per": -82.31,
+    "bps": 14563.0,
+    "pbr": 6.23,
+    "dps": 150.0,
+    "op_margin": 0.01834163492528567
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "per": null,
+    "bps": null,
+    "pbr": null,
+    "dps": null
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 126862.7421875,
+    "per": 336.5059474469496,
+    "pbr": 10.206995107208947
+   },
+   {
+    "year": 2024,
+    "price": 56372.55078125,
+    "per": null,
+    "pbr": 4.723692875921736
+   },
+   {
+    "year": 2025,
+    "price": 90800.0,
+    "per": null,
+    "pbr": 6.234979056513081
+   }
+  ]
+ },
+ "066970": {
+  "name": "엘앤에프",
+  "market": "KR",
+  "sector": "2차전지",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": null,
+   "pbr": 3.9,
+   "fper": -29.57,
+   "eps": -5932.0,
+   "feps": -2486.0,
+   "bps": 18834.0,
+   "div_yield": null,
+   "mcap_text": "2조 9,906억",
+   "roe": -76.95,
+   "op_margin": -0.03378347023063716
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 46441.0,
+    "op_income": -4.79,
+    "net_income": -1949.0,
+    "net_margin": -4.2,
+    "roe": -16.35,
+    "debt_ratio": 201.94,
+    "eps": -5372.0,
+    "per": -37.97,
+    "bps": 32742.0,
+    "pbr": 6.23,
+    "dps": null,
+    "op_margin": -0.01031416205508064
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 19075.0,
+    "op_income": -29.29,
+    "net_income": -3807.0,
+    "net_margin": -19.96,
+    "roe": -41.74,
+    "debt_ratio": 287.07,
+    "eps": -10416.0,
+    "per": -7.78,
+    "bps": 21264.0,
+    "pbr": 3.81,
+    "dps": null,
+    "op_margin": -0.15355176933158585
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 21549.0,
+    "op_income": -7.28,
+    "net_income": -5347.0,
+    "net_margin": -24.81,
+    "roe": -76.95,
+    "debt_ratio": 363.06,
+    "eps": -14393.0,
+    "per": -6.61,
+    "bps": 17482.0,
+    "pbr": 5.45,
+    "dps": null,
+    "op_margin": -0.03378347023063716
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 33869.0,
+    "op_income": 2.7,
+    "net_income": -1004.0,
+    "net_margin": -2.97,
+    "roe": -15.08,
+    "debt_ratio": null,
+    "eps": -2486.0,
+    "per": -29.28,
+    "bps": 16839.0,
+    "pbr": 4.32,
+    "dps": null,
+    "op_margin": 0.007971891700374975
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 204000.0,
+    "per": null,
+    "pbr": 6.230529595015576
+   },
+   {
+    "year": 2024,
+    "price": 81000.0,
+    "per": null,
+    "pbr": 3.809255079006772
+   },
+   {
+    "year": 2025,
+    "price": 95200.0,
+    "per": null,
+    "pbr": 5.445601189795218
+   }
+  ]
+ },
+ "096770": {
+  "name": "SK이노베이션",
+  "market": "KR",
+  "sector": "에너지·전력",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 10.44,
+   "pbr": 0.62,
+   "fper": 3.57,
+   "eps": 8963.0,
+   "feps": 26213.0,
+   "bps": 149961.0,
+   "div_yield": null,
+   "mcap_text": "15조 8,233억",
+   "roe": -14.42,
+   "op_margin": 6.974186791139296e-05
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 772885.0,
+    "op_income": 2.46,
+    "net_income": 5549.0,
+    "net_margin": 0.72,
+    "roe": 1.22,
+    "debt_ratio": 169.27,
+    "eps": 2624.0,
+    "per": 53.47,
+    "bps": 230169.0,
+    "pbr": 0.61,
+    "dps": null,
+    "op_margin": 0.0003182879729843379
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 742696.0,
+    "op_income": 0.48,
+    "net_income": -23725.0,
+    "net_margin": -3.19,
+    "roe": -9.65,
+    "debt_ratio": 178.77,
+    "eps": -21236.0,
+    "per": -5.27,
+    "bps": 165656.0,
+    "pbr": 0.68,
+    "dps": 2000.0,
+    "op_margin": 6.462940422460872e-05
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 802961.0,
+    "op_income": 0.56,
+    "net_income": -54364.0,
+    "net_margin": -6.77,
+    "roe": -14.42,
+    "debt_ratio": 190.2,
+    "eps": -21056.0,
+    "per": -4.81,
+    "bps": 129848.0,
+    "pbr": 0.78,
+    "dps": null,
+    "op_margin": 6.974186791139296e-05
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 1098337.0,
+    "op_income": 10.64,
+    "net_income": 50404.0,
+    "net_margin": 4.59,
+    "roe": 17.6,
+    "debt_ratio": null,
+    "eps": 26213.0,
+    "per": 3.51,
+    "bps": 170014.0,
+    "pbr": 0.54,
+    "dps": 3000.0,
+    "op_margin": 0.0009687372819089223
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 140300.0,
+    "per": 53.46798780487805,
+    "pbr": 0.6095521117092223
+   },
+   {
+    "year": 2024,
+    "price": 112000.0,
+    "per": null,
+    "pbr": 0.6760998696093109
+   },
+   {
+    "year": 2025,
+    "price": 101200.0,
+    "per": null,
+    "pbr": 0.7793728051259935
+   }
+  ]
+ },
+ "010950": {
+  "name": "S-Oil",
+  "market": "KR",
+  "sector": "에너지·전력",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 3.82,
+   "pbr": 0.97,
+   "fper": 3.14,
+   "eps": 24838.0,
+   "feps": 30173.0,
+   "bps": 98125.0,
+   "div_yield": 1.21,
+   "mcap_text": "10조 6,728억",
+   "roe": 2.01,
+   "op_margin": 0.00020147750167897916
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 357267.0,
+    "op_income": 3.79,
+    "net_income": 9488.0,
+    "net_margin": 2.66,
+    "roe": 10.83,
+    "debt_ratio": 138.74,
+    "eps": 8137.0,
+    "per": 8.55,
+    "bps": 77629.0,
+    "pbr": 0.9,
+    "dps": 1700.0,
+    "op_margin": 0.0010608312550557427
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 366370.0,
+    "op_income": 1.15,
+    "net_income": -1930.0,
+    "net_margin": -0.53,
+    "roe": -2.18,
+    "debt_ratio": 181.19,
+    "eps": -1656.0,
+    "per": -33.1,
+    "bps": 74692.0,
+    "pbr": 0.73,
+    "dps": 125.0,
+    "op_margin": 0.00031389032944837184
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 342470.0,
+    "op_income": 0.69,
+    "net_income": 1770.0,
+    "net_margin": 0.52,
+    "roe": 2.01,
+    "debt_ratio": 198.82,
+    "eps": 1518.0,
+    "per": 54.69,
+    "bps": 76339.0,
+    "pbr": 1.09,
+    "dps": 330.0,
+    "op_margin": 0.00020147750167897916
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 441734.0,
+    "op_income": 10.81,
+    "net_income": 35183.0,
+    "net_margin": 7.96,
+    "roe": 33.58,
+    "debt_ratio": null,
+    "eps": 30173.0,
+    "per": 3.09,
+    "bps": 103669.0,
+    "pbr": 0.9,
+    "dps": 5107.0,
+    "op_margin": 0.0024471740911951537
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 69600.0,
+    "per": 8.553520953668428,
+    "pbr": 0.8965721573123446
+   },
+   {
+    "year": 2024,
+    "price": 54800.0,
+    "per": null,
+    "pbr": 0.7336796444063621
+   },
+   {
+    "year": 2025,
+    "price": 83000.0,
+    "per": 54.6772068511199,
+    "pbr": 1.087255531248772
+   }
+  ]
+ },
+ "015760": {
+  "name": "한국전력",
+  "market": "KR",
+  "sector": "에너지·전력",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 3.54,
+   "pbr": 0.34,
+   "fper": 6.14,
+   "eps": 7666.0,
+   "feps": 4425.0,
+   "bps": 78770.0,
+   "div_yield": 5.9,
+   "mcap_text": "17조 4,293억",
+   "roe": 19.4,
+   "op_margin": 0.0014215436218878716
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 882195.0,
+    "op_income": -5.15,
+    "net_income": -47161.0,
+    "net_margin": -5.35,
+    "roe": -12.63,
+    "debt_ratio": 543.28,
+    "eps": -7512.0,
+    "per": -2.52,
+    "bps": 55837.0,
+    "pbr": 0.34,
+    "dps": null,
+    "op_margin": -0.0005837711617046119
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 933989.0,
+    "op_income": 8.96,
+    "net_income": 36220.0,
+    "net_margin": 3.88,
+    "roe": 9.22,
+    "debt_ratio": 496.69,
+    "eps": 5439.0,
+    "per": 3.69,
+    "bps": 62177.0,
+    "pbr": 0.32,
+    "dps": 213.0,
+    "op_margin": 0.0009593260734334131
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 974293.0,
+    "op_income": 13.85,
+    "net_income": 86667.0,
+    "net_margin": 8.89,
+    "roe": 19.4,
+    "debt_ratio": 416.85,
+    "eps": 13311.0,
+    "per": 3.55,
+    "bps": 75035.0,
+    "pbr": 0.63,
+    "dps": 1542.0,
+    "op_margin": 0.0014215436218878716
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 967515.0,
+    "op_income": 6.48,
+    "net_income": 28754.0,
+    "net_margin": 2.97,
+    "roe": 5.77,
+    "debt_ratio": null,
+    "eps": 4425.0,
+    "per": 5.91,
+    "bps": 78403.0,
+    "pbr": 0.33,
+    "dps": 745.0,
+    "op_margin": 0.000669757058030108
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 18900.0,
+    "per": null,
+    "pbr": 0.33848523380554113
+   },
+   {
+    "year": 2024,
+    "price": 20050.0,
+    "per": 3.686339400625115,
+    "pbr": 0.322466506907699
+   },
+   {
+    "year": 2025,
+    "price": 47200.0,
+    "per": 3.5459394485763656,
+    "pbr": 0.6290397814353301
+   }
+  ]
+ },
+ "034020": {
+  "name": "두산에너빌리티",
+  "market": "KR",
+  "sector": "에너지·전력",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 154.28,
+   "pbr": 4.49,
+   "fper": 126.94,
+   "eps": 339.0,
+   "feps": 412.0,
+   "bps": 11648.0,
+   "div_yield": null,
+   "mcap_text": "33조 5,013억",
+   "roe": 1.11,
+   "op_margin": 0.0026204866953141942
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 175899.0,
+    "op_income": 8.34,
+    "net_income": 5175.0,
+    "net_margin": 2.94,
+    "roe": 0.78,
+    "debt_ratio": 127.28,
+    "eps": 87.0,
+    "per": 183.04,
+    "bps": 11113.0,
+    "pbr": 1.43,
+    "dps": null,
+    "op_margin": 0.004741357256152679
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 162331.0,
+    "op_income": 6.27,
+    "net_income": 3947.0,
+    "net_margin": 2.43,
+    "roe": 1.52,
+    "debt_ratio": 125.66,
+    "eps": 174.0,
+    "per": 100.95,
+    "bps": 11705.0,
+    "pbr": 1.5,
+    "dps": null,
+    "op_margin": 0.0038624785161183012
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 170579.0,
+    "op_income": 4.47,
+    "net_income": 2052.0,
+    "net_margin": 1.2,
+    "roe": 1.11,
+    "debt_ratio": 129.1,
+    "eps": 132.0,
+    "per": 569.06,
+    "bps": 12156.0,
+    "pbr": 6.19,
+    "dps": null,
+    "op_margin": 0.0026204866953141942
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 184551.0,
+    "op_income": 6.07,
+    "net_income": 4763.0,
+    "net_margin": 2.58,
+    "roe": 3.33,
+    "debt_ratio": null,
+    "eps": 412.0,
+    "per": 122.28,
+    "bps": 12621.0,
+    "pbr": 3.99,
+    "dps": null,
+    "op_margin": 0.0032890637276416818
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 15900.0,
+    "per": 182.75862068965517,
+    "pbr": 1.4307567713488707
+   },
+   {
+    "year": 2024,
+    "price": 17550.0,
+    "per": 100.86206896551724,
+    "pbr": 1.4993592481845366
+   },
+   {
+    "year": 2025,
+    "price": 75300.0,
+    "per": 570.4545454545455,
+    "pbr": 6.194471865745311
+   }
+  ]
+ },
+ "267260": {
+  "name": "HD현대일렉트릭",
+  "market": "KR",
+  "sector": "에너지·전력",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 24.46,
+   "pbr": 8.93,
+   "fper": 23.89,
+   "eps": 23385.0,
+   "feps": 23944.0,
+   "bps": 64055.0,
+   "div_yield": 1.66,
+   "mcap_text": "20조 6,190억",
+   "roe": 41.5,
+   "op_margin": 0.059811251378845444
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 27028.0,
+    "op_income": 11.66,
+    "net_income": 2595.0,
+    "net_margin": 9.6,
+    "roe": 27.71,
+    "debt_ratio": 175.31,
+    "eps": 7189.0,
+    "per": 11.43,
+    "bps": 29121.0,
+    "pbr": 2.82,
+    "dps": 1000.0,
+    "op_margin": 0.04314044694391002
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 33223.0,
+    "op_income": 20.14,
+    "net_income": 4984.0,
+    "net_margin": 15.0,
+    "roe": 39.34,
+    "debt_ratio": 151.78,
+    "eps": 13914.0,
+    "per": 27.45,
+    "bps": 41725.0,
+    "pbr": 9.16,
+    "dps": 5350.0,
+    "op_margin": 0.0606206543659513
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 40795.0,
+    "op_income": 24.4,
+    "net_income": 7318.0,
+    "net_margin": 17.94,
+    "roe": 41.5,
+    "debt_ratio": 134.63,
+    "eps": 20324.0,
+    "per": 38.08,
+    "bps": 56366.0,
+    "pbr": 13.73,
+    "dps": 7100.0,
+    "op_margin": 0.059811251378845444
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 46400.0,
+    "op_income": 25.26,
+    "net_income": 8650.0,
+    "net_margin": 18.64,
+    "roe": 37.06,
+    "debt_ratio": null,
+    "eps": 23944.0,
+    "per": 22.93,
+    "bps": 73059.0,
+    "pbr": 7.51,
+    "dps": 8299.0,
+    "op_margin": 0.0544396551724138
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 82200.0,
+    "per": 11.434135484768396,
+    "pbr": 2.822705264242299
+   },
+   {
+    "year": 2024,
+    "price": 382000.0,
+    "per": 27.45436251257726,
+    "pbr": 9.155182744158179
+   },
+   {
+    "year": 2025,
+    "price": 774000.0,
+    "per": 38.083054516827396,
+    "pbr": 13.73168221977788
+   }
+  ]
+ },
+ "010120": {
+  "name": "LS ELECTRIC",
+  "market": "KR",
+  "sector": "에너지·전력",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 50.86,
+   "pbr": 9.32,
+   "fper": 42.16,
+   "eps": 3091.0,
+   "feps": 3729.0,
+   "bps": 16872.0,
+   "div_yield": 0.39,
+   "mcap_text": "23조 5,800억",
+   "roe": 14.67,
+   "op_margin": 0.01729832051230416
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 42305.0,
+    "op_income": 7.68,
+    "net_income": 2077.0,
+    "net_margin": 4.91,
+    "roe": 12.61,
+    "debt_ratio": 116.52,
+    "eps": 1373.0,
+    "per": 10.66,
+    "bps": 11669.0,
+    "pbr": 1.25,
+    "dps": 560.0,
+    "op_margin": 0.018153882519796712
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 45518.0,
+    "op_income": 8.56,
+    "net_income": 2422.0,
+    "net_margin": 5.32,
+    "roe": 13.44,
+    "debt_ratio": 137.3,
+    "eps": 1591.0,
+    "per": 20.21,
+    "bps": 12382.0,
+    "pbr": 2.6,
+    "dps": 580.0,
+    "op_margin": 0.01880574717694099
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 49658.0,
+    "op_income": 8.59,
+    "net_income": 2843.0,
+    "net_margin": 5.72,
+    "roe": 14.67,
+    "debt_ratio": 131.48,
+    "eps": 1911.0,
+    "per": 48.15,
+    "bps": 13920.0,
+    "pbr": 6.61,
+    "dps": 600.0,
+    "op_margin": 0.01729832051230416
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 67933.0,
+    "op_income": 11.43,
+    "net_income": 5573.0,
+    "net_margin": 8.2,
+    "roe": 24.57,
+    "debt_ratio": null,
+    "eps": 3729.0,
+    "per": 41.54,
+    "bps": 16683.0,
+    "pbr": 9.29,
+    "dps": 1130.0,
+    "op_margin": 0.01682540149853532
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 14640.0,
+    "per": 10.662782228696285,
+    "pbr": 1.2546062216128202
+   },
+   {
+    "year": 2024,
+    "price": 32160.0,
+    "per": 20.21370207416719,
+    "pbr": 2.5973186884186723
+   },
+   {
+    "year": 2025,
+    "price": 92000.0,
+    "per": 48.14233385661957,
+    "pbr": 6.609195402298851
+   }
+  ]
+ },
+ "005380": {
+  "name": "현대차",
+  "market": "KR",
+  "sector": "자동차",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 11.18,
+   "pbr": 0.72,
+   "fper": 9.74,
+   "eps": 28621.0,
+   "feps": 32853.0,
+   "bps": 443872.0,
+   "div_yield": 3.67,
+   "mcap_text": "65조 1,093억",
+   "roe": 8.41,
+   "op_margin": 0.0003307302642352265
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 1626636.0,
+    "op_income": 9.3,
+    "net_income": 122723.0,
+    "net_margin": 7.54,
+    "roe": 13.68,
+    "debt_ratio": 177.44,
+    "eps": 43589.0,
+    "per": 4.67,
+    "bps": 351861.0,
+    "pbr": 0.58,
+    "dps": 11400.0,
+    "op_margin": 0.0005717320900312056
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 1752312.0,
+    "op_income": 8.13,
+    "net_income": 132299.0,
+    "net_margin": 7.55,
+    "roe": 12.43,
+    "debt_ratio": 182.52,
+    "eps": 46042.0,
+    "per": 4.6,
+    "bps": 413568.0,
+    "pbr": 0.51,
+    "dps": 12000.0,
+    "op_margin": 0.00046395847314861745
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 1862545.0,
+    "op_income": 6.16,
+    "net_income": 103648.0,
+    "net_margin": 5.56,
+    "roe": 8.41,
+    "debt_ratio": 188.95,
+    "eps": 35331.0,
+    "per": 8.39,
+    "bps": 439541.0,
+    "pbr": 0.67,
+    "dps": 10000.0,
+    "op_margin": 0.0003307302642352265
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 1885324.0,
+    "op_income": 5.56,
+    "net_income": 96847.0,
+    "net_margin": 5.14,
+    "roe": 7.32,
+    "debt_ratio": null,
+    "eps": 32853.0,
+    "per": 8.29,
+    "bps": 464301.0,
+    "pbr": 0.59,
+    "dps": 10250.0,
+    "op_margin": 0.0002949095221829245
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 203500.0,
+    "per": 4.6686090527426645,
+    "pbr": 0.5783533838646511
+   },
+   {
+    "year": 2024,
+    "price": 212000.0,
+    "per": 4.60449155119239,
+    "pbr": 0.5126121943670691
+   },
+   {
+    "year": 2025,
+    "price": 296500.0,
+    "per": 8.392063626843282,
+    "pbr": 0.6745673327402905
+   }
+  ]
+ },
+ "000270": {
+  "name": "기아",
+  "market": "KR",
+  "sector": "자동차",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 5.88,
+   "pbr": 0.65,
+   "fper": 5.85,
+   "eps": 17708.0,
+   "feps": 17804.0,
+   "bps": 160222.0,
+   "div_yield": 7.06,
+   "mcap_text": "40조 6,420억",
+   "roe": 12.92,
+   "op_margin": 0.0006965075621446825
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 998084.0,
+    "op_income": 11.63,
+    "net_income": 87778.0,
+    "net_margin": 8.79,
+    "roe": 20.44,
+    "debt_ratio": 73.18,
+    "eps": 21770.0,
+    "per": 4.59,
+    "bps": 117495.0,
+    "pbr": 0.85,
+    "dps": 5600.0,
+    "op_margin": 0.001165232585634075
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 1074488.0,
+    "op_income": 11.79,
+    "net_income": 97750.0,
+    "net_margin": 9.1,
+    "roe": 19.09,
+    "debt_ratio": 66.11,
+    "eps": 24413.0,
+    "per": 4.12,
+    "bps": 141812.0,
+    "pbr": 0.71,
+    "dps": 6500.0,
+    "op_margin": 0.0010972667912531363
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 1141409.0,
+    "op_income": 7.95,
+    "net_income": 75542.0,
+    "net_margin": 6.62,
+    "roe": 12.92,
+    "debt_ratio": 61.76,
+    "eps": 19111.0,
+    "per": 6.37,
+    "bps": 157456.0,
+    "pbr": 0.77,
+    "dps": 6800.0,
+    "op_margin": 0.0006965075621446825
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 1252402.0,
+    "op_income": 6.8,
+    "net_income": 69514.0,
+    "net_margin": 5.55,
+    "roe": 10.91,
+    "debt_ratio": null,
+    "eps": 17804.0,
+    "per": 5.41,
+    "bps": 169589.0,
+    "pbr": 0.57,
+    "dps": 6498.0,
+    "op_margin": 0.0005429566544927268
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 100000.0,
+    "per": 4.593477262287552,
+    "pbr": 0.8511000468105026
+   },
+   {
+    "year": 2024,
+    "price": 100700.0,
+    "per": 4.12485151353787,
+    "pbr": 0.7100950554254929
+   },
+   {
+    "year": 2025,
+    "price": 121800.0,
+    "per": 6.373292867981791,
+    "pbr": 0.7735494360329235
+   }
+  ]
+ },
+ "012330": {
+  "name": "현대모비스",
+  "market": "KR",
+  "sector": "자동차",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 12.32,
+   "pbr": 0.8,
+   "fper": 11.11,
+   "eps": 36399.0,
+   "feps": 40359.0,
+   "bps": 560786.0,
+   "div_yield": 1.58,
+   "mcap_text": "40조 2,845억",
+   "roe": 7.68,
+   "op_margin": 0.0008982609079797965
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 592544.0,
+    "op_income": 3.87,
+    "net_income": 34233.0,
+    "net_margin": 5.78,
+    "roe": 8.73,
+    "debt_ratio": 44.1,
+    "eps": 36340.0,
+    "per": 6.52,
+    "bps": 448144.0,
+    "pbr": 0.53,
+    "dps": 4500.0,
+    "op_margin": 0.0006531160555165523
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 572370.0,
+    "op_income": 5.37,
+    "net_income": 40602.0,
+    "net_margin": 7.09,
+    "roe": 9.35,
+    "debt_ratio": 44.41,
+    "eps": 43480.0,
+    "per": 5.44,
+    "bps": 509212.0,
+    "pbr": 0.46,
+    "dps": 6000.0,
+    "op_margin": 0.0009382043084019078
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 611181.0,
+    "op_income": 5.49,
+    "net_income": 36647.0,
+    "net_margin": 6.0,
+    "roe": 7.68,
+    "debt_ratio": 43.05,
+    "eps": 39682.0,
+    "per": 9.4,
+    "bps": 551325.0,
+    "pbr": 0.68,
+    "dps": 6500.0,
+    "op_margin": 0.0008982609079797965
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 641795.0,
+    "op_income": 5.81,
+    "net_income": 36735.0,
+    "net_margin": 5.72,
+    "roe": 7.19,
+    "debt_ratio": null,
+    "eps": 40359.0,
+    "per": 10.21,
+    "bps": 591337.0,
+    "pbr": 0.7,
+    "dps": 6957.0,
+    "op_margin": 0.0009052734907563941
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 237000.0,
+    "per": 6.521739130434782,
+    "pbr": 0.5288478703273948
+   },
+   {
+    "year": 2024,
+    "price": 236500.0,
+    "per": 5.439282428702852,
+    "pbr": 0.46444310031970965
+   },
+   {
+    "year": 2025,
+    "price": 373000.0,
+    "per": 9.399727836298574,
+    "pbr": 0.6765519430462975
+   }
+  ]
+ },
+ "207940": {
+  "name": "삼성바이오로직스",
+  "market": "KR",
+  "sector": "바이오",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 37.26,
+   "pbr": 7.36,
+   "fper": 35.0,
+   "eps": 36792.0,
+   "feps": 39168.0,
+   "bps": 186350.0,
+   "div_yield": null,
+   "mcap_text": "66조 5,771억",
+   "roe": 19.44,
+   "op_margin": 0.09964889181479043
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 36946.0,
+    "op_income": 30.14,
+    "net_income": 8577.0,
+    "net_margin": 23.21,
+    "roe": 9.12,
+    "debt_ratio": 63.23,
+    "eps": 11950.0,
+    "per": 92.88,
+    "bps": 136967.0,
+    "pbr": 8.17,
+    "dps": null,
+    "op_margin": 0.08157852000216533
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 34971.0,
+    "op_income": 37.78,
+    "net_income": 10833.0,
+    "net_margin": 30.98,
+    "roe": 10.45,
+    "debt_ratio": 58.98,
+    "eps": 15094.0,
+    "per": 91.82,
+    "bps": 151933.0,
+    "pbr": 9.19,
+    "dps": null,
+    "op_margin": 0.10803236967773298
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 45570.0,
+    "op_income": 45.41,
+    "net_income": 17844.0,
+    "net_margin": 39.16,
+    "roe": 19.44,
+    "debt_ratio": 48.44,
+    "eps": 26350.0,
+    "per": 63.83,
+    "bps": 159796.0,
+    "pbr": 10.53,
+    "dps": null,
+    "op_margin": 0.09964889181479043
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 55242.0,
+    "op_income": 44.38,
+    "net_income": 18328.0,
+    "net_margin": 33.18,
+    "roe": 20.48,
+    "debt_ratio": null,
+    "eps": 39168.0,
+    "per": 35.16,
+    "bps": 216339.0,
+    "pbr": 6.37,
+    "dps": null,
+    "op_margin": 0.08033742442344594
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 1168527.375,
+    "per": 97.78471757322176,
+    "pbr": 8.531451919075398
+   },
+   {
+    "year": 2024,
+    "price": 1459121.625,
+    "per": 96.66898270836094,
+    "pbr": 9.603717592623065
+   },
+   {
+    "year": 2025,
+    "price": 1695000.0,
+    "per": 64.32637571157495,
+    "pbr": 10.607274274700243
+   }
+  ]
+ },
+ "068270": {
+  "name": "셀트리온",
+  "market": "KR",
+  "sector": "바이오",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 37.34,
+   "pbr": 2.73,
+   "fper": 35.75,
+   "eps": 5557.0,
+   "feps": 5805.0,
+   "bps": 76110.0,
+   "div_yield": 0.34,
+   "mcap_text": "48조 1,668억",
+   "roe": 5.94,
+   "op_margin": 0.06743543543543544
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 21764.0,
+    "op_income": 29.93,
+    "net_income": 5397.0,
+    "net_margin": 24.8,
+    "roe": 5.07,
+    "debt_ratio": 16.53,
+    "eps": 3187.0,
+    "per": 55.43,
+    "bps": 70023.0,
+    "pbr": 2.52,
+    "dps": 438.0,
+    "op_margin": 0.1375206763462599
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 35573.0,
+    "op_income": 13.83,
+    "net_income": 4189.0,
+    "net_margin": 11.77,
+    "roe": 2.46,
+    "debt_ratio": 19.77,
+    "eps": 1703.0,
+    "per": 101.07,
+    "bps": 73962.0,
+    "pbr": 2.33,
+    "dps": 657.0,
+    "op_margin": 0.03887780057909088
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 41625.0,
+    "op_income": 28.07,
+    "net_income": 10315.0,
+    "net_margin": 24.78,
+    "roe": 5.94,
+    "debt_ratio": 28.71,
+    "eps": 4238.0,
+    "per": 40.71,
+    "bps": 74822.0,
+    "pbr": 2.31,
+    "dps": 715.0,
+    "op_margin": 0.06743543543543544
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 57761.0,
+    "op_income": 32.95,
+    "net_income": 13712.0,
+    "net_margin": 23.74,
+    "roe": 7.68,
+    "debt_ratio": null,
+    "eps": 5805.0,
+    "per": 36.43,
+    "bps": 80708.0,
+    "pbr": 2.62,
+    "dps": 724.0,
+    "op_margin": 0.057045411263655414
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 175736.96875,
+    "per": 55.14181636335111,
+    "pbr": 2.509703508133042
+   },
+   {
+    "year": 2024,
+    "price": 171703.296875,
+    "per": 100.82401460657663,
+    "pbr": 2.3215069478245587
+   },
+   {
+    "year": 2025,
+    "price": 172380.953125,
+    "per": 40.675071525483716,
+    "pbr": 2.303880584921547
+   }
+  ]
+ },
+ "196170": {
+  "name": "알테오젠",
+  "market": "KR",
+  "sector": "바이오",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 60.52,
+   "pbr": 23.65,
+   "fper": 46.56,
+   "eps": 3027.0,
+   "feps": 3935.0,
+   "bps": 7746.0,
+   "div_yield": 0.16,
+   "mcap_text": "12조 7,636억",
+   "roe": 39.42,
+   "op_margin": 2.2936544696618806
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 965.0,
+    "op_income": -10.09,
+    "net_income": -36.0,
+    "net_margin": -3.71,
+    "roe": -2.27,
+    "debt_ratio": 73.23,
+    "eps": -49.0,
+    "per": -1535.17,
+    "bps": 2150.0,
+    "pbr": 35.25,
+    "dps": null,
+    "op_margin": -1.0455958549222797
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 1029.0,
+    "op_income": 24.7,
+    "net_income": 607.0,
+    "net_margin": 59.01,
+    "roe": 29.52,
+    "debt_ratio": 49.23,
+    "eps": 901.0,
+    "per": 264.24,
+    "bps": 3949.0,
+    "pbr": 60.31,
+    "dps": null,
+    "op_margin": 2.4003887269193394
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 2159.0,
+    "op_income": 49.52,
+    "net_income": 1452.0,
+    "net_margin": 67.25,
+    "roe": 39.42,
+    "debt_ratio": 53.76,
+    "eps": 2026.0,
+    "per": 170.74,
+    "bps": 6352.0,
+    "pbr": 54.45,
+    "dps": 285.0,
+    "op_margin": 2.2936544696618806
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 4507.0,
+    "op_income": 65.66,
+    "net_income": 2831.0,
+    "net_margin": 62.82,
+    "roe": 47.55,
+    "debt_ratio": null,
+    "eps": 3935.0,
+    "per": 46.35,
+    "bps": 10131.0,
+    "pbr": 18.0,
+    "dps": 337.0,
+    "op_margin": 1.4568449079210117
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 75769.234375,
+    "per": null,
+    "pbr": 35.241504360465115
+   },
+   {
+    "year": 2024,
+    "price": 238076.921875,
+    "per": 264.2363172863485,
+    "pbr": 60.287901209166876
+   },
+   {
+    "year": 2025,
+    "price": 345769.21875,
+    "per": 170.66595199901283,
+    "pbr": 54.434700684823675
+   }
+  ]
+ },
+ "000100": {
+  "name": "유한양행",
+  "market": "KR",
+  "sector": "바이오",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 25.95,
+   "pbr": 2.36,
+   "fper": 37.43,
+   "eps": 2910.0,
+   "feps": 2017.0,
+   "bps": 31973.0,
+   "div_yield": 0.8,
+   "mcap_text": "5조 5,580억",
+   "roe": 8.81,
+   "op_margin": 0.021814689472240006
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 18590.0,
+    "op_income": 3.07,
+    "net_income": 1342.0,
+    "net_margin": 7.22,
+    "roe": 6.75,
+    "debt_ratio": 33.88,
+    "eps": 1673.0,
+    "per": 41.11,
+    "bps": 27358.0,
+    "pbr": 2.51,
+    "dps": 430.0,
+    "op_margin": 0.016514254975793438
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 20678.0,
+    "op_income": 2.65,
+    "net_income": 552.0,
+    "net_margin": 2.67,
+    "roe": 3.4,
+    "debt_ratio": 36.8,
+    "eps": 869.0,
+    "per": 137.59,
+    "bps": 28030.0,
+    "pbr": 4.26,
+    "dps": 500.0,
+    "op_margin": 0.012815552761388915
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 21866.0,
+    "op_income": 4.77,
+    "net_income": 1853.0,
+    "net_margin": 8.48,
+    "roe": 8.81,
+    "debt_ratio": 36.35,
+    "eps": 2389.0,
+    "per": 47.05,
+    "bps": 30855.0,
+    "pbr": 3.64,
+    "dps": 600.0,
+    "op_margin": 0.021814689472240006
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 23476.0,
+    "op_income": 5.86,
+    "net_income": 1483.0,
+    "net_margin": 6.32,
+    "roe": 6.66,
+    "debt_ratio": null,
+    "eps": 2017.0,
+    "per": 37.09,
+    "bps": 32564.0,
+    "pbr": 2.3,
+    "dps": 600.0,
+    "op_margin": 0.02496166297495315
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 68800.0,
+    "per": 41.123729826658696,
+    "pbr": 2.514803713721763
+   },
+   {
+    "year": 2024,
+    "price": 119500.0,
+    "per": 137.5143843498274,
+    "pbr": 4.263289332857653
+   },
+   {
+    "year": 2025,
+    "price": 112400.0,
+    "per": 47.048974466303896,
+    "pbr": 3.6428455679792577
+   }
+  ]
+ },
+ "105560": {
+  "name": "KB금융",
+  "market": "KR",
+  "sector": "금융",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 8.11,
+   "pbr": 0.8,
+   "fper": 7.56,
+   "eps": 17248.0,
+   "feps": 18485.0,
+   "bps": 174382.0,
+   "div_yield": 3.69,
+   "mcap_text": "49조 5,853억",
+   "roe": 9.98,
+   "op_margin": 0.0012913836763686637
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 775064.0,
+    "op_income": 8.24,
+    "net_income": 45263.0,
+    "net_margin": 5.84,
+    "roe": 8.39,
+    "debt_ratio": 1120.62,
+    "eps": 11349.0,
+    "per": 4.77,
+    "bps": 149718.0,
+    "pbr": 0.36,
+    "dps": 3060.0,
+    "op_margin": 0.0010631380118287005
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 850764.0,
+    "op_income": 9.46,
+    "net_income": 50286.0,
+    "net_margin": 5.91,
+    "roe": 8.86,
+    "debt_ratio": 1166.98,
+    "eps": 12705.0,
+    "per": 6.52,
+    "bps": 154949.0,
+    "pbr": 0.54,
+    "dps": 3174.0,
+    "op_margin": 0.0011119417370739713
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 812307.0,
+    "op_income": 10.49,
+    "net_income": 58407.0,
+    "net_margin": 7.19,
+    "roe": 9.98,
+    "debt_ratio": 1211.73,
+    "eps": 15116.0,
+    "per": 8.25,
+    "bps": 164669.0,
+    "pbr": 0.76,
+    "dps": 4367.0,
+    "op_margin": 0.0012913836763686637
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": null,
+    "op_income": null,
+    "net_income": 67572.0,
+    "net_margin": null,
+    "roe": 11.09,
+    "debt_ratio": null,
+    "eps": 18485.0,
+    "per": 7.44,
+    "bps": 181318.0,
+    "pbr": 0.76,
+    "dps": 5091.0
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 54100.0,
+    "per": 4.76693981848621,
+    "pbr": 0.3613459971412923
+   },
+   {
+    "year": 2024,
+    "price": 82900.0,
+    "per": 6.524990161353798,
+    "pbr": 0.5350147467876527
+   },
+   {
+    "year": 2025,
+    "price": 124700.0,
+    "per": 8.249536914527653,
+    "pbr": 0.7572767187509488
+   }
+  ]
+ },
+ "055550": {
+  "name": "신한지주",
+  "market": "KR",
+  "sector": "금융",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 7.21,
+   "pbr": 0.65,
+   "fper": 6.8,
+   "eps": 11602.0,
+   "feps": 12289.0,
+   "bps": 128705.0,
+   "div_yield": 3.75,
+   "mcap_text": "38조 6,994억",
+   "roe": 8.72,
+   "op_margin": 0.0034216108944090874
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 613326.0,
+    "op_income": 9.95,
+    "net_income": 44780.0,
+    "net_margin": 7.3,
+    "roe": 8.36,
+    "debt_ratio": 1128.29,
+    "eps": 8398.0,
+    "per": 4.78,
+    "bps": 104769.0,
+    "pbr": 0.38,
+    "dps": 2100.0,
+    "op_margin": 0.0016223020057848517
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 740643.0,
+    "op_income": 8.72,
+    "net_income": 45582.0,
+    "net_margin": 6.15,
+    "roe": 8.11,
+    "debt_ratio": 1157.65,
+    "eps": 8740.0,
+    "per": 5.45,
+    "bps": 112364.0,
+    "pbr": 0.42,
+    "dps": 2160.0,
+    "op_margin": 0.0011773553520387015
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 453003.0,
+    "op_income": 15.5,
+    "net_income": 50845.0,
+    "net_margin": 11.22,
+    "roe": 8.72,
+    "debt_ratio": 1201.94,
+    "eps": 10085.0,
+    "per": 7.62,
+    "bps": 121468.0,
+    "pbr": 0.63,
+    "dps": 2590.0,
+    "op_margin": 0.0034216108944090874
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": null,
+    "op_income": null,
+    "net_income": 59401.0,
+    "net_margin": null,
+    "roe": 9.81,
+    "debt_ratio": null,
+    "eps": 12289.0,
+    "per": 6.72,
+    "bps": 130934.0,
+    "pbr": 0.63,
+    "dps": 3029.0
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 40150.0,
+    "per": 4.7809002143367465,
+    "pbr": 0.38322404528056964
+   },
+   {
+    "year": 2024,
+    "price": 47650.0,
+    "per": 5.451945080091533,
+    "pbr": 0.4240682068990068
+   },
+   {
+    "year": 2025,
+    "price": 76900.0,
+    "per": 7.625185919682697,
+    "pbr": 0.6330885500708006
+   }
+  ]
+ },
+ "086790": {
+  "name": "하나금융지주",
+  "market": "KR",
+  "sector": "금융",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 7.27,
+   "pbr": 0.64,
+   "fper": 6.9,
+   "eps": 15189.0,
+   "feps": 16009.0,
+   "bps": 172601.0,
+   "div_yield": 4.41,
+   "mcap_text": "29조 7,069억",
+   "roe": 9.17,
+   "op_margin": 0.001125557702237771
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 696936.0,
+    "op_income": 6.73,
+    "net_income": 34684.0,
+    "net_margin": 4.98,
+    "roe": 9.01,
+    "debt_ratio": 1373.12,
+    "eps": 11613.0,
+    "per": 3.74,
+    "bps": 136601.0,
+    "pbr": 0.32,
+    "dps": 3400.0,
+    "op_margin": 0.0009656553829906909
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 816143.0,
+    "op_income": 5.95,
+    "net_income": 37685.0,
+    "net_margin": 4.62,
+    "roe": 9.11,
+    "debt_ratio": 1363.73,
+    "eps": 12872.0,
+    "per": 4.41,
+    "bps": 151798.0,
+    "pbr": 0.37,
+    "dps": 3600.0,
+    "op_margin": 0.0007290389061720802
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 689436.0,
+    "op_income": 7.76,
+    "net_income": 40366.0,
+    "net_margin": 5.85,
+    "roe": 9.17,
+    "debt_ratio": 1377.89,
+    "eps": 14110.0,
+    "per": 6.67,
+    "bps": 164776.0,
+    "pbr": 0.57,
+    "dps": 4105.0,
+    "op_margin": 0.001125557702237771
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": null,
+    "op_income": null,
+    "net_income": 44731.0,
+    "net_margin": null,
+    "roe": 9.63,
+    "debt_ratio": null,
+    "eps": 16009.0,
+    "per": 6.85,
+    "bps": 176721.0,
+    "pbr": 0.62,
+    "dps": 4674.0
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 43400.0,
+    "per": 3.7371910789632308,
+    "pbr": 0.3177136331359214
+   },
+   {
+    "year": 2024,
+    "price": 56800.0,
+    "per": 4.4126786824114355,
+    "pbr": 0.37418147801683815
+   },
+   {
+    "year": 2025,
+    "price": 94100.0,
+    "per": 6.669029057406095,
+    "pbr": 0.5710783123755887
+   }
+  ]
+ },
+ "316140": {
+  "name": "우리금융지주",
+  "market": "KR",
+  "sector": "금융",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 7.22,
+   "pbr": 0.55,
+   "fper": 6.62,
+   "eps": 4071.0,
+   "feps": 4444.0,
+   "bps": 53398.0,
+   "div_yield": 4.91,
+   "mcap_text": "21조 6,598억",
+   "roe": 8.91,
+   "op_margin": 0.0021300459223459866
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 419863.0,
+    "op_income": 8.33,
+    "net_income": 26269.0,
+    "net_margin": 6.26,
+    "roe": 8.29,
+    "debt_ratio": 1391.14,
+    "eps": 3389.0,
+    "per": 3.84,
+    "bps": 42116.0,
+    "pbr": 0.31,
+    "dps": 1000.0,
+    "op_margin": 0.0019839804888737516
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 466167.0,
+    "op_income": 9.13,
+    "net_income": 31715.0,
+    "net_margin": 6.8,
+    "roe": 9.38,
+    "debt_ratio": 1364.69,
+    "eps": 4144.0,
+    "per": 3.71,
+    "bps": 45919.0,
+    "pbr": 0.33,
+    "dps": 1200.0,
+    "op_margin": 0.0019585255927596764
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 415484.0,
+    "op_income": 8.85,
+    "net_income": 32275.0,
+    "net_margin": 7.77,
+    "roe": 8.91,
+    "debt_ratio": 1488.67,
+    "eps": 4221.0,
+    "per": 6.63,
+    "bps": 49068.0,
+    "pbr": 0.57,
+    "dps": 1360.0,
+    "op_margin": 0.0021300459223459866
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": null,
+    "op_income": null,
+    "net_income": 33647.0,
+    "net_margin": null,
+    "roe": 8.64,
+    "debt_ratio": null,
+    "eps": 4444.0,
+    "per": 6.51,
+    "bps": 53920.0,
+    "pbr": 0.54,
+    "dps": 1519.0
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 13000.0,
+    "per": 3.835939805252287,
+    "pbr": 0.30867128882135053
+   },
+   {
+    "year": 2024,
+    "price": 15370.0,
+    "per": 3.708976833976834,
+    "pbr": 0.334719832748971
+   },
+   {
+    "year": 2025,
+    "price": 28000.0,
+    "per": 6.633499170812604,
+    "pbr": 0.5706366674818619
+   }
+  ]
+ },
+ "009540": {
+  "name": "HD한국조선해양",
+  "market": "KR",
+  "sector": "조선",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 5.42,
+   "pbr": 1.25,
+   "fper": 4.97,
+   "eps": 48585.0,
+   "feps": 53005.0,
+   "bps": 210579.0,
+   "div_yield": 6.18,
+   "mcap_text": "18조 6,487억",
+   "roe": 17.78,
+   "op_margin": 0.0043563668435048705
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 212962.0,
+    "op_income": 1.32,
+    "net_income": 1449.0,
+    "net_margin": 0.68,
+    "roe": 2.26,
+    "debt_ratio": 160.65,
+    "eps": 3133.0,
+    "per": 38.59,
+    "bps": 140052.0,
+    "pbr": 0.86,
+    "dps": null,
+    "op_margin": 0.0006198288896610663
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 255386.0,
+    "op_income": 5.62,
+    "net_income": 14546.0,
+    "net_margin": 5.7,
+    "roe": 11.16,
+    "debt_ratio": 159.39,
+    "eps": 16565.0,
+    "per": 13.76,
+    "bps": 156961.0,
+    "pbr": 1.45,
+    "dps": 5100.0,
+    "op_margin": 0.0022005904787263204
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 299332.0,
+    "op_income": 13.04,
+    "net_income": 29284.0,
+    "net_margin": 9.78,
+    "roe": 17.78,
+    "debt_ratio": 133.86,
+    "eps": 30639.0,
+    "per": 13.28,
+    "bps": 187883.0,
+    "pbr": 2.17,
+    "dps": 12300.0,
+    "op_margin": 0.0043563668435048705
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 343289.0,
+    "op_income": 17.66,
+    "net_income": 48216.0,
+    "net_margin": 14.04,
+    "roe": 25.54,
+    "debt_ratio": null,
+    "eps": 53005.0,
+    "per": 4.76,
+    "bps": 227585.0,
+    "pbr": 1.11,
+    "dps": 18882.0,
+    "op_margin": 0.005144353591288973
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 120900.0,
+    "per": 38.58921161825726,
+    "pbr": 0.8632507925627624
+   },
+   {
+    "year": 2024,
+    "price": 228000.0,
+    "per": 13.76396015695744,
+    "pbr": 1.4525901338549065
+   },
+   {
+    "year": 2025,
+    "price": 407000.0,
+    "per": 13.283723359117465,
+    "pbr": 2.166241756838032
+   }
+  ]
+ },
+ "042660": {
+  "name": "한화오션",
+  "market": "KR",
+  "sector": "조선",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 8.22,
+   "pbr": 2.16,
+   "fper": 9.44,
+   "eps": 6364.0,
+   "feps": 5539.0,
+   "bps": 24248.0,
+   "div_yield": null,
+   "mcap_text": "16조 254억",
+   "roe": 22.59,
+   "op_margin": 0.007142019008878633
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 74083.0,
+    "op_income": -2.65,
+    "net_income": 1600.0,
+    "net_margin": 2.16,
+    "roe": 6.33,
+    "debt_ratio": 223.38,
+    "eps": 757.0,
+    "per": 33.15,
+    "bps": 14061.0,
+    "pbr": 1.79,
+    "dps": null,
+    "op_margin": -0.0035770689631899355
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 107760.0,
+    "op_income": 2.21,
+    "net_income": 5282.0,
+    "net_margin": 4.9,
+    "roe": 11.52,
+    "debt_ratio": 266.9,
+    "eps": 1724.0,
+    "per": 21.67,
+    "bps": 15857.0,
+    "pbr": 2.36,
+    "dps": null,
+    "op_margin": 0.002050853749072012
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 127835.0,
+    "op_income": 9.13,
+    "net_income": 12459.0,
+    "net_margin": 9.75,
+    "roe": 22.59,
+    "debt_ratio": 226.17,
+    "eps": 4066.0,
+    "per": 27.94,
+    "bps": 20138.0,
+    "pbr": 5.64,
+    "dps": null,
+    "op_margin": 0.007142019008878633
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 157054.0,
+    "op_income": 13.41,
+    "net_income": 16976.0,
+    "net_margin": 10.81,
+    "roe": 23.65,
+    "debt_ratio": null,
+    "eps": 5539.0,
+    "per": 9.57,
+    "bps": 26808.0,
+    "pbr": 1.98,
+    "dps": 700.0,
+    "op_margin": 0.00853846447718619
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 25100.0,
+    "per": 33.15719947159842,
+    "pbr": 1.7850792973472727
+   },
+   {
+    "year": 2024,
+    "price": 37350.0,
+    "per": 21.66473317865429,
+    "pbr": 2.3554266254650944
+   },
+   {
+    "year": 2025,
+    "price": 113600.0,
+    "per": 27.9390063944909,
+    "pbr": 5.641076571655576
+   }
+  ]
+ },
+ "010140": {
+  "name": "삼성중공업",
+  "market": "KR",
+  "sector": "조선",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 15.81,
+   "pbr": 3.28,
+   "fper": 12.89,
+   "eps": 1016.0,
+   "feps": 1246.0,
+   "bps": 4893.0,
+   "div_yield": null,
+   "mcap_text": "14조 1,328억",
+   "roe": 13.73,
+   "op_margin": 0.0076056338028169
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 80094.0,
+    "op_income": 2.91,
+    "net_income": -1556.0,
+    "net_margin": -1.94,
+    "roe": -4.22,
+    "debt_ratio": 357.39,
+    "eps": -168.0,
+    "per": -46.0,
+    "bps": 4027.0,
+    "pbr": 1.92,
+    "dps": null,
+    "op_margin": 0.0036332309536294856
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 99031.0,
+    "op_income": 5.08,
+    "net_income": 539.0,
+    "net_margin": 0.54,
+    "roe": 1.77,
+    "debt_ratio": 358.59,
+    "eps": 73.0,
+    "per": 155.7,
+    "bps": 4443.0,
+    "pbr": 2.54,
+    "dps": null,
+    "op_margin": 0.005129706859468247
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 106500.0,
+    "op_income": 8.1,
+    "net_income": 5358.0,
+    "net_margin": 5.03,
+    "roe": 13.73,
+    "debt_ratio": 265.05,
+    "eps": 620.0,
+    "per": 38.88,
+    "bps": 4857.0,
+    "pbr": 4.96,
+    "dps": null,
+    "op_margin": 0.0076056338028169
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 127800.0,
+    "op_income": 10.65,
+    "net_income": 10759.0,
+    "net_margin": 8.42,
+    "roe": 23.08,
+    "debt_ratio": null,
+    "eps": 1246.0,
+    "per": 12.78,
+    "bps": 6450.0,
+    "pbr": 2.47,
+    "dps": 300.0,
+    "op_margin": 0.008333333333333333
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 7750.0,
+    "per": null,
+    "pbr": 1.9245095604668487
+   },
+   {
+    "year": 2024,
+    "price": 11300.0,
+    "per": 154.7945205479452,
+    "pbr": 2.5433265811388703
+   },
+   {
+    "year": 2025,
+    "price": 24100.0,
+    "per": 38.87096774193548,
+    "pbr": 4.961910644430718
+   }
+  ]
+ },
+ "329180": {
+  "name": "HD현대중공업",
+  "market": "KR",
+  "sector": "조선",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 11.65,
+   "pbr": 2.85,
+   "fper": 10.48,
+   "eps": 23859.0,
+   "feps": 26531.0,
+   "bps": 97383.0,
+   "div_yield": 3.67,
+   "mcap_text": "29조 1,792억",
+   "roe": 18.82,
+   "op_margin": 0.006592493999067153
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 119639.0,
+    "op_income": 1.49,
+    "net_income": 247.0,
+    "net_margin": 0.21,
+    "roe": 0.47,
+    "debt_ratio": 229.02,
+    "eps": 278.0,
+    "per": 463.89,
+    "bps": 58660.0,
+    "pbr": 2.2,
+    "dps": null,
+    "op_margin": 0.0012454132849656048
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 144865.0,
+    "op_income": 4.87,
+    "net_income": 6215.0,
+    "net_margin": 4.29,
+    "roe": 11.39,
+    "debt_ratio": 239.93,
+    "eps": 7001.0,
+    "per": 41.06,
+    "bps": 64259.0,
+    "pbr": 4.47,
+    "dps": 2090.0,
+    "op_margin": 0.0033617505953819076
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 175806.0,
+    "op_income": 11.59,
+    "net_income": 14155.0,
+    "net_margin": 8.05,
+    "roe": 18.82,
+    "debt_ratio": 180.07,
+    "eps": 15702.0,
+    "per": 32.42,
+    "bps": 89025.0,
+    "pbr": 5.72,
+    "dps": 5661.0,
+    "op_margin": 0.006592493999067153
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 243568.0,
+    "op_income": 15.85,
+    "net_income": 27847.0,
+    "net_margin": 11.43,
+    "roe": 27.02,
+    "debt_ratio": null,
+    "eps": 26531.0,
+    "per": 10.37,
+    "bps": 107437.0,
+    "pbr": 2.56,
+    "dps": 10671.0,
+    "op_margin": 0.006507422978387965
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 129000.0,
+    "per": 464.0287769784173,
+    "pbr": 2.1991135356290488
+   },
+   {
+    "year": 2024,
+    "price": 287500.0,
+    "per": 41.06556206256249,
+    "pbr": 4.4740814516254535
+   },
+   {
+    "year": 2025,
+    "price": 509000.0,
+    "per": 32.416252706661574,
+    "pbr": 5.717495085650098
+   }
+  ]
+ },
+ "012450": {
+  "name": "한화에어로스페이스",
+  "market": "KR",
+  "sector": "방산",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 24.68,
+   "pbr": 3.23,
+   "fper": 22.68,
+   "eps": 28364.0,
+   "feps": 30866.0,
+   "bps": 216471.0,
+   "div_yield": 1.12,
+   "mcap_text": "36조 944억",
+   "roe": 19.14,
+   "op_margin": 0.004332862722775429
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 78897.0,
+    "op_income": 7.53,
+    "net_income": 9769.0,
+    "net_margin": 12.38,
+    "roe": 25.6,
+    "debt_ratio": 317.21,
+    "eps": 15886.0,
+    "per": 7.98,
+    "bps": 68644.0,
+    "pbr": 1.85,
+    "dps": 1771.0,
+    "op_margin": 0.009544089128864215
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 112401.0,
+    "op_income": 15.41,
+    "net_income": 25399.0,
+    "net_margin": 22.6,
+    "roe": 53.94,
+    "debt_ratio": 279.06,
+    "eps": 46183.0,
+    "per": 6.96,
+    "bps": 108084.0,
+    "pbr": 2.97,
+    "dps": 3443.0,
+    "op_margin": 0.013709842439124206
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 267029.0,
+    "op_income": 11.57,
+    "net_income": 22020.0,
+    "net_margin": 8.25,
+    "roe": 19.14,
+    "debt_ratio": 221.38,
+    "eps": 28573.0,
+    "per": 32.93,
+    "bps": 188244.0,
+    "pbr": 5.0,
+    "dps": 7000.0,
+    "op_margin": 0.004332862722775429
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 309741.0,
+    "op_income": 12.47,
+    "net_income": 26541.0,
+    "net_margin": 8.57,
+    "roe": 14.78,
+    "debt_ratio": null,
+    "eps": 30866.0,
+    "per": 20.31,
+    "bps": 231284.0,
+    "pbr": 2.71,
+    "dps": 7675.0,
+    "op_margin": 0.004025944256653139
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 138290.359375,
+    "per": 8.705171810084352,
+    "pbr": 2.0146022867985547
+   },
+   {
+    "year": 2024,
+    "price": 326500.0,
+    "per": 7.069700972219215,
+    "pbr": 3.0207986380962955
+   },
+   {
+    "year": 2025,
+    "price": 941000.0,
+    "per": 32.9331886746229,
+    "pbr": 4.998831304052188
+   }
+  ]
+ },
+ "079550": {
+  "name": "LIG넥스원",
+  "market": "KR",
+  "sector": "방산",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 41.67,
+   "pbr": 5.85,
+   "fper": 34.53,
+   "eps": 10114.0,
+   "feps": 12208.0,
+   "bps": 72073.0,
+   "div_yield": 0.76,
+   "mcap_text": "9조 2,730억",
+   "roe": 19.2,
+   "op_margin": 0.017228168752466973
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 23086.0,
+    "op_income": 8.07,
+    "net_income": 1750.0,
+    "net_margin": 7.58,
+    "roe": 17.61,
+    "debt_ratio": 262.59,
+    "eps": 7953.0,
+    "per": 16.41,
+    "bps": 48286.0,
+    "pbr": 2.7,
+    "dps": 1950.0,
+    "op_margin": 0.034956250541453696
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 32763.0,
+    "op_income": 6.82,
+    "net_income": 2128.0,
+    "net_margin": 6.49,
+    "roe": 19.4,
+    "debt_ratio": 389.91,
+    "eps": 9974.0,
+    "per": 22.11,
+    "bps": 55488.0,
+    "pbr": 3.97,
+    "dps": 2400.0,
+    "op_margin": 0.02081616457589354
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 43069.0,
+    "op_income": 7.42,
+    "net_income": 2375.0,
+    "net_margin": 5.51,
+    "roe": 19.2,
+    "debt_ratio": 446.35,
+    "eps": 11516.0,
+    "per": 36.56,
+    "bps": 65465.0,
+    "pbr": 6.43,
+    "dps": 2950.0,
+    "op_margin": 0.017228168752466973
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 48463.0,
+    "op_income": 8.22,
+    "net_income": 2567.0,
+    "net_margin": 5.3,
+    "roe": 17.04,
+    "debt_ratio": null,
+    "eps": 12208.0,
+    "per": 31.95,
+    "bps": 78797.0,
+    "pbr": 4.95,
+    "dps": 3181.0,
+    "op_margin": 0.01696139322782329
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 130500.0,
+    "per": 16.408902301018482,
+    "pbr": 2.7026467299010064
+   },
+   {
+    "year": 2024,
+    "price": 220500.0,
+    "per": 22.107479446561058,
+    "pbr": 3.973832179930796
+   },
+   {
+    "year": 2025,
+    "price": 421000.0,
+    "per": 36.55783258075721,
+    "pbr": 6.430917284044909
+   }
+  ]
+ },
+ "064350": {
+  "name": "현대로템",
+  "market": "KR",
+  "sector": "방산",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 9.77,
+   "pbr": 2.14,
+   "fper": 9.7,
+   "eps": 7199.0,
+   "feps": 7247.0,
+   "bps": 32779.0,
+   "div_yield": 0.89,
+   "mcap_text": "7조 6,727억",
+   "roe": 30.05,
+   "op_margin": 0.029491351258777186
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 35874.0,
+    "op_income": 5.85,
+    "net_income": 1568.0,
+    "net_margin": 4.37,
+    "roe": 10.06,
+    "debt_ratio": 218.25,
+    "eps": 1475.0,
+    "per": 18.03,
+    "bps": 15391.0,
+    "pbr": 1.73,
+    "dps": 100.0,
+    "op_margin": 0.01630707476166583
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 43766.0,
+    "op_income": 10.43,
+    "net_income": 4053.0,
+    "net_margin": 9.26,
+    "roe": 21.85,
+    "debt_ratio": 163.07,
+    "eps": 3728.0,
+    "per": 13.33,
+    "bps": 18737.0,
+    "pbr": 2.65,
+    "dps": 200.0,
+    "op_margin": 0.02383128455878993
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 58390.0,
+    "op_income": 17.22,
+    "net_income": 7705.0,
+    "net_margin": 13.2,
+    "roe": 30.05,
+    "debt_ratio": 206.39,
+    "eps": 7055.0,
+    "per": 26.64,
+    "bps": 28211.0,
+    "pbr": 6.66,
+    "dps": 600.0,
+    "op_margin": 0.029491351258777186
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 64851.0,
+    "op_income": 15.14,
+    "net_income": 7945.0,
+    "net_margin": 12.25,
+    "roe": 23.01,
+    "debt_ratio": null,
+    "eps": 7247.0,
+    "per": 9.33,
+    "bps": 34845.0,
+    "pbr": 1.94,
+    "dps": 678.0,
+    "op_margin": 0.023345823503107124
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 26600.0,
+    "per": 18.033898305084747,
+    "pbr": 1.728282762653499
+   },
+   {
+    "year": 2024,
+    "price": 49700.0,
+    "per": 13.331545064377682,
+    "pbr": 2.6525057373112024
+   },
+   {
+    "year": 2025,
+    "price": 187900.0,
+    "per": 26.63359319631467,
+    "pbr": 6.660522491226827
+   }
+  ]
+ },
+ "047810": {
+  "name": "한국항공우주",
+  "market": "KR",
+  "sector": "방산",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 61.47,
+   "pbr": 5.1,
+   "fper": 48.43,
+   "eps": 1630.0,
+   "feps": 2069.0,
+   "bps": 19630.0,
+   "div_yield": 0.52,
+   "mcap_text": "9조 7,670억",
+   "roe": 10.51,
+   "op_margin": 0.019694838220971757
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 38193.0,
+    "op_income": 6.48,
+    "net_income": 2214.0,
+    "net_margin": 5.8,
+    "roe": 14.81,
+    "debt_ratio": 340.73,
+    "eps": 2298.0,
+    "per": 21.76,
+    "bps": 16388.0,
+    "pbr": 3.05,
+    "dps": 500.0,
+    "op_margin": 0.016966459822480563
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 36337.0,
+    "op_income": 6.63,
+    "net_income": 1709.0,
+    "net_margin": 4.7,
+    "roe": 10.42,
+    "debt_ratio": 364.66,
+    "eps": 1765.0,
+    "per": 31.1,
+    "bps": 17500.0,
+    "pbr": 3.14,
+    "dps": 500.0,
+    "op_margin": 0.018245865096182954
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 36964.0,
+    "op_income": 7.28,
+    "net_income": 1873.0,
+    "net_margin": 5.07,
+    "roe": 10.51,
+    "debt_ratio": 446.57,
+    "eps": 1907.0,
+    "per": 59.99,
+    "bps": 18776.0,
+    "pbr": 6.09,
+    "dps": 500.0,
+    "op_margin": 0.019694838220971757
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 51392.0,
+    "op_income": 6.52,
+    "net_income": 2014.0,
+    "net_margin": 3.92,
+    "roe": 10.51,
+    "debt_ratio": null,
+    "eps": 2069.0,
+    "per": 46.59,
+    "bps": 20578.0,
+    "pbr": 4.68,
+    "dps": 626.0,
+    "op_margin": 0.012686799501867994
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 50000.0,
+    "per": 21.75805047867711,
+    "pbr": 3.0510129362948497
+   },
+   {
+    "year": 2024,
+    "price": 54900.0,
+    "per": 31.10481586402266,
+    "pbr": 3.137142857142857
+   },
+   {
+    "year": 2025,
+    "price": 114400.0,
+    "per": 59.98951232302045,
+    "pbr": 6.092884533446954
+   }
+  ]
+ },
+ "035420": {
+  "name": "NAVER",
+  "market": "KR",
+  "sector": "인터넷·게임",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 14.47,
+   "pbr": 0.86,
+   "fper": 13.65,
+   "eps": 10869.0,
+   "feps": 11527.0,
+   "bps": 183891.0,
+   "div_yield": 1.74,
+   "mcap_text": "24조 9,616억",
+   "roe": 7.36,
+   "op_margin": 0.015247195679268803
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 96706.0,
+    "op_income": 15.39,
+    "net_income": 9850.0,
+    "net_margin": 10.19,
+    "roe": 4.41,
+    "debt_ratio": 47.45,
+    "eps": 6180.0,
+    "per": 36.25,
+    "bps": 154077.0,
+    "pbr": 1.45,
+    "dps": 1205.0,
+    "op_margin": 0.015914214216284406
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 107377.0,
+    "op_income": 18.43,
+    "net_income": 19320.0,
+    "net_margin": 17.99,
+    "roe": 7.9,
+    "debt_ratio": 41.36,
+    "eps": 11913.0,
+    "per": 16.7,
+    "bps": 170953.0,
+    "pbr": 1.16,
+    "dps": 1130.0,
+    "op_margin": 0.017163824655186864
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 120350.0,
+    "op_income": 18.35,
+    "net_income": 18187.0,
+    "net_margin": 15.11,
+    "roe": 7.36,
+    "debt_ratio": 41.9,
+    "eps": 12376.0,
+    "per": 19.59,
+    "bps": 184396.0,
+    "pbr": 1.32,
+    "dps": 2630.0,
+    "op_margin": 0.015247195679268803
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 136870.0,
+    "op_income": 14.61,
+    "net_income": 18073.0,
+    "net_margin": 13.21,
+    "roe": 6.26,
+    "debt_ratio": null,
+    "eps": 11527.0,
+    "per": 13.09,
+    "bps": 190901.0,
+    "pbr": 0.79,
+    "dps": 2624.0,
+    "op_margin": 0.010674362533791188
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 224000.0,
+    "per": 36.24595469255664,
+    "pbr": 1.453818545272818
+   },
+   {
+    "year": 2024,
+    "price": 198900.0,
+    "per": 16.69604633593553,
+    "pbr": 1.163477681000041
+   },
+   {
+    "year": 2025,
+    "price": 242500.0,
+    "per": 19.59437621202327,
+    "pbr": 1.3151044491203714
+   }
+  ]
+ },
+ "035720": {
+  "name": "카카오",
+  "market": "KR",
+  "sector": "인터넷·게임",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 35.47,
+   "pbr": 1.14,
+   "fper": 26.27,
+   "eps": 860.0,
+   "feps": 1161.0,
+   "bps": 26712.0,
+   "div_yield": 0.26,
+   "mcap_text": "13조 5,115억",
+   "roe": 4.59,
+   "op_margin": 0.011161734019829362
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 75570.0,
+    "op_income": 6.1,
+    "net_income": -18167.0,
+    "net_margin": -24.04,
+    "roe": -10.26,
+    "debt_ratio": 81.69,
+    "eps": -2276.0,
+    "per": -23.85,
+    "bps": 22281.0,
+    "pbr": 2.44,
+    "dps": 61.0,
+    "op_margin": 0.008071986237925101
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 78640.0,
+    "op_income": 6.3,
+    "net_income": -1619.0,
+    "net_margin": -2.06,
+    "roe": 0.56,
+    "debt_ratio": 84.85,
+    "eps": 124.0,
+    "per": 306.86,
+    "bps": 23100.0,
+    "pbr": 1.65,
+    "dps": 68.0,
+    "op_margin": 0.008011190233977618
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 80991.0,
+    "op_income": 9.04,
+    "net_income": 5180.0,
+    "net_margin": 6.4,
+    "roe": 4.59,
+    "debt_ratio": 82.49,
+    "eps": 1110.0,
+    "per": 54.13,
+    "bps": 25625.0,
+    "pbr": 2.35,
+    "dps": 75.0,
+    "op_margin": 0.011161734019829362
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 82725.0,
+    "op_income": 11.92,
+    "net_income": 6043.0,
+    "net_margin": 7.31,
+    "roe": 4.43,
+    "debt_ratio": null,
+    "eps": 1161.0,
+    "per": 25.19,
+    "bps": 27571.0,
+    "pbr": 1.06,
+    "dps": 79.0,
+    "op_margin": 0.014409187065578723
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 54300.0,
+    "per": null,
+    "pbr": 2.4370539921906555
+   },
+   {
+    "year": 2024,
+    "price": 38200.0,
+    "per": 308.06451612903226,
+    "pbr": 1.6536796536796536
+   },
+   {
+    "year": 2025,
+    "price": 60100.0,
+    "per": 54.14414414414414,
+    "pbr": 2.3453658536585364
+   }
+  ]
+ },
+ "259960": {
+  "name": "크래프톤",
+  "market": "KR",
+  "sector": "인터넷·게임",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 22.3,
+   "pbr": 1.21,
+   "fper": 16.68,
+   "eps": 8617.0,
+   "feps": 11524.0,
+   "bps": 158684.0,
+   "div_yield": 1.15,
+   "mcap_text": "8조 7,418억",
+   "roe": 10.6,
+   "op_margin": 0.09529249083147959
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 19106.0,
+    "op_income": 40.2,
+    "net_income": 5941.0,
+    "net_margin": 31.09,
+    "roe": 11.16,
+    "debt_ratio": 15.86,
+    "eps": 12221.0,
+    "per": 15.84,
+    "bps": 120194.0,
+    "pbr": 1.61,
+    "dps": null,
+    "op_margin": 0.21040510834292894
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 27098.0,
+    "op_income": 43.64,
+    "net_income": 13026.0,
+    "net_margin": 48.07,
+    "roe": 21.1,
+    "debt_ratio": 15.97,
+    "eps": 27162.0,
+    "per": 11.51,
+    "bps": 150187.0,
+    "pbr": 2.08,
+    "dps": null,
+    "op_margin": 0.16104509557900953
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 33266.0,
+    "op_income": 31.7,
+    "net_income": 7337.0,
+    "net_margin": 22.06,
+    "roe": 10.6,
+    "debt_ratio": 31.31,
+    "eps": 15438.0,
+    "per": 15.94,
+    "bps": 157747.0,
+    "pbr": 1.56,
+    "dps": 2240.0,
+    "op_margin": 0.09529249083147959
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 46044.0,
+    "op_income": 28.71,
+    "net_income": 5292.0,
+    "net_margin": 11.49,
+    "roe": 7.44,
+    "debt_ratio": null,
+    "eps": 11524.0,
+    "per": 16.95,
+    "bps": 173002.0,
+    "pbr": 1.13,
+    "dps": 2409.0,
+    "op_margin": 0.06235340109460516
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 193600.0,
+    "per": 15.841584158415841,
+    "pbr": 1.6107293209311613
+   },
+   {
+    "year": 2024,
+    "price": 312500.0,
+    "per": 11.505043811206834,
+    "pbr": 2.0807393449499623
+   },
+   {
+    "year": 2025,
+    "price": 246000.0,
+    "per": 15.934706568208318,
+    "pbr": 1.5594591339296469
+   }
+  ]
+ },
+ "005490": {
+  "name": "POSCO홀딩스",
+  "market": "KR",
+  "sector": "철강·화학",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": 18.85,
+   "pbr": 0.37,
+   "fper": 12.95,
+   "eps": 14587.0,
+   "feps": 21229.0,
+   "bps": 742630.0,
+   "div_yield": 3.1,
+   "mcap_text": "21조 7,914억",
+   "roe": 1.18,
+   "op_margin": 0.0003820831928260986
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 771272.0,
+    "op_income": 4.58,
+    "net_income": 18459.0,
+    "net_margin": 2.39,
+    "roe": 3.18,
+    "debt_ratio": 69.19,
+    "eps": 20079.0,
+    "per": 24.88,
+    "bps": 714069.0,
+    "pbr": 0.7,
+    "dps": 10000.0,
+    "op_margin": 0.0005938242280285036
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 726881.0,
+    "op_income": 2.99,
+    "net_income": 9476.0,
+    "net_margin": 1.3,
+    "roe": 2.0,
+    "debt_ratio": 68.27,
+    "eps": 13073.0,
+    "per": 19.39,
+    "bps": 732527.0,
+    "pbr": 0.35,
+    "dps": 10000.0,
+    "op_margin": 0.0004113465615417104
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 690949.0,
+    "op_income": 2.64,
+    "net_income": 5044.0,
+    "net_margin": 0.73,
+    "roe": 1.18,
+    "debt_ratio": 68.64,
+    "eps": 8085.0,
+    "per": 37.73,
+    "bps": 736969.0,
+    "pbr": 0.41,
+    "dps": 10000.0,
+    "op_margin": 0.0003820831928260986
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 744873.0,
+    "op_income": 4.15,
+    "net_income": 19659.0,
+    "net_margin": 2.64,
+    "roe": 2.99,
+    "debt_ratio": null,
+    "eps": 21229.0,
+    "per": 12.91,
+    "bps": 764322.0,
+    "pbr": 0.36,
+    "dps": 9761.0,
+    "op_margin": 0.0005571419557427912
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 499500.0,
+    "per": 24.876736889287315,
+    "pbr": 0.6995122320111922
+   },
+   {
+    "year": 2024,
+    "price": 253500.0,
+    "per": 19.391111451082384,
+    "pbr": 0.3460623294431468
+   },
+   {
+    "year": 2025,
+    "price": 305000.0,
+    "per": 37.72418058132344,
+    "pbr": 0.41385729928938664
+   }
+  ]
+ },
+ "051910": {
+  "name": "LG화학",
+  "market": "KR",
+  "sector": "철강·화학",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": null,
+   "pbr": 0.66,
+   "fper": -31.36,
+   "eps": -29125.0,
+   "feps": -8561.0,
+   "bps": 406427.0,
+   "div_yield": 0.75,
+   "mcap_text": "18조 9,540억",
+   "roe": -5.5,
+   "op_margin": 0.0005595203364959658
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 552498.0,
+    "op_income": 4.58,
+    "net_income": 20534.0,
+    "net_margin": 3.72,
+    "roe": 4.2,
+    "debt_ratio": 89.23,
+    "eps": 17090.0,
+    "per": 29.2,
+    "bps": 411275.0,
+    "pbr": 1.21,
+    "dps": 3500.0,
+    "op_margin": 0.0008289622767865222
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 486998.0,
+    "op_income": 1.8,
+    "net_income": 5150.0,
+    "net_margin": 1.06,
+    "roe": -2.11,
+    "debt_ratio": 95.56,
+    "eps": -8825.0,
+    "per": -28.33,
+    "bps": 425221.0,
+    "pbr": 0.59,
+    "dps": 1000.0,
+    "op_margin": 0.00036961137417402124
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 459322.0,
+    "op_income": 2.57,
+    "net_income": -9771.0,
+    "net_margin": -2.13,
+    "roe": -5.5,
+    "debt_ratio": 114.54,
+    "eps": -23242.0,
+    "per": -14.33,
+    "bps": 419617.0,
+    "pbr": 0.79,
+    "dps": 2000.0,
+    "op_margin": 0.0005595203364959658
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 571578.0,
+    "op_income": 2.43,
+    "net_income": -8195.0,
+    "net_margin": -1.43,
+    "roe": -2.04,
+    "debt_ratio": null,
+    "eps": -8561.0,
+    "per": -31.19,
+    "bps": 419888.0,
+    "pbr": 0.64,
+    "dps": 2142.0,
+    "op_margin": 0.00042513882619694954
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 499000.0,
+    "per": 29.19836161497952,
+    "pbr": 1.213300103337183
+   },
+   {
+    "year": 2024,
+    "price": 250000.0,
+    "per": null,
+    "pbr": 0.5879295707408618
+   },
+   {
+    "year": 2025,
+    "price": 333000.0,
+    "per": null,
+    "pbr": 0.793580812979455
+   }
+  ]
+ },
+ "011170": {
+  "name": "롯데케미칼",
+  "market": "KR",
+  "sector": "철강·화학",
+  "source": "네이버 증권",
+  "unit": "억 원",
+  "now": {
+   "per": null,
+   "pbr": 0.18,
+   "fper": -5.39,
+   "eps": -31282.0,
+   "feps": -9705.0,
+   "bps": 291281.0,
+   "div_yield": 1.9,
+   "mcap_text": "2조 2,372억",
+   "roe": -15.13,
+   "op_margin": -0.0027592923226748903
+  },
+  "annual": [
+   {
+    "year": "2023.12",
+    "estimate": false,
+    "revenue": 199464.0,
+    "op_income": -1.74,
+    "net_income": -392.0,
+    "net_margin": -0.2,
+    "roe": -0.33,
+    "debt_ratio": 65.46,
+    "eps": -1194.0,
+    "per": -128.33,
+    "bps": 368608.0,
+    "pbr": 0.42,
+    "dps": 3500.0,
+    "op_margin": -0.0008723378654794851
+   },
+   {
+    "year": "2024.12",
+    "estimate": false,
+    "revenue": 198948.0,
+    "op_income": -4.6,
+    "net_income": -18256.0,
+    "net_margin": -9.18,
+    "roe": -11.44,
+    "debt_ratio": 72.87,
+    "eps": -39988.0,
+    "per": -1.5,
+    "bps": 340367.0,
+    "pbr": 0.18,
+    "dps": 2000.0,
+    "op_margin": -0.0023121619719725754
+   },
+   {
+    "year": "2025.12",
+    "estimate": false,
+    "revenue": 184830.0,
+    "op_income": -5.1,
+    "net_income": -24762.0,
+    "net_margin": -13.4,
+    "roe": -15.13,
+    "debt_ratio": 76.52,
+    "eps": -47624.0,
+    "per": -1.48,
+    "bps": 298452.0,
+    "pbr": 0.24,
+    "dps": 1000.0,
+    "op_margin": -0.0027592923226748903
+   },
+   {
+    "year": "2026.12",
+    "estimate": true,
+    "revenue": 206965.0,
+    "op_income": -1.34,
+    "net_income": -4785.0,
+    "net_margin": -2.31,
+    "roe": -3.36,
+    "debt_ratio": null,
+    "eps": -9705.0,
+    "per": -5.42,
+    "bps": 286890.0,
+    "pbr": 0.18,
+    "dps": 846.0,
+    "op_margin": -0.0006474524678085667
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 153200.0,
+    "per": null,
+    "pbr": 0.4156176751454119
+   },
+   {
+    "year": 2024,
+    "price": 59800.0,
+    "per": null,
+    "pbr": 0.17569270816501012
+   },
+   {
+    "year": 2025,
+    "price": 70300.0,
+    "per": null,
+    "pbr": 0.23554876496052968
+   }
+  ]
+ },
+ "NVDA": {
+  "name": "엔비디아",
+  "market": "US",
+  "sector": "AI·반도체",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 14.818658,
+   "fper": 8.504773,
+   "pbr": 12.756722,
+   "eps": 9.54,
+   "feps": 16.62243,
+   "bps": 11.082,
+   "roe": 117.364,
+   "div_yield": 0.73,
+   "op_margin": 66.082,
+   "rev_growth": 103.2,
+   "mcap": 3392879984640,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 26974.0,
+    "op_income": 5577.0,
+    "net_income": 4368.0,
+    "op_margin": 20.6754652628457,
+    "net_margin": 16.193371394676355,
+    "roe": 19.763811592235644,
+    "debt_ratio": 86.33545993393965,
+    "eps": 0.17,
+    "bps": 0.896179078276935
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 60922.0,
+    "op_income": 32972.0,
+    "net_income": 29760.0,
+    "op_margin": 54.121663766783755,
+    "net_margin": 48.84934834706674,
+    "roe": 69.24472986178975,
+    "debt_ratio": 52.93405928614639,
+    "eps": 1.19,
+    "bps": 1.744237012987013
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 130497.0,
+    "op_income": 81453.0,
+    "net_income": 72880.0,
+    "op_margin": 62.417526839697466,
+    "net_margin": 55.848027157712444,
+    "roe": 91.87288060811576,
+    "debt_ratio": 40.68476054811098,
+    "eps": 2.94,
+    "bps": 3.240879192711525
+   },
+   {
+    "year": "2026",
+    "estimate": false,
+    "revenue": 215938.0,
+    "op_income": 130387.0,
+    "net_income": 120067.0,
+    "op_margin": 60.38168363141272,
+    "net_margin": 55.60253406070261,
+    "roe": 76.33333969089534,
+    "debt_ratio": 31.47628947251308,
+    "eps": 4.9,
+    "bps": 6.4718976300197495
+   }
+  ],
+  "bands": [
+   {
+    "year": 2022,
+    "price": 14.61400032043457,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2023,
+    "price": 49.52199935913086,
+    "per": 291.3058785831227,
+    "pbr": 55.25904426863634
+   },
+   {
+    "year": 2024,
+    "price": 134.2899932861328,
+    "per": 112.84873385389312,
+    "pbr": 76.99067975639426
+   },
+   {
+    "year": 2025,
+    "price": 186.5,
+    "per": 63.435374149659864,
+    "pbr": 57.54611292498141
+   },
+   {
+    "year": 2026,
+    "price": 141.4149932861328,
+    "per": 28.860202711455674,
+    "pbr": 21.8506227030203
+   }
+  ]
+ },
+ "AVGO": {
+  "name": "브로드컴",
+  "market": "US",
+  "sector": "AI·반도체",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 41.894234,
+   "fper": 12.778351,
+   "pbr": 16.659445,
+   "eps": 9.36,
+   "feps": 30.68706,
+   "bps": 23.538,
+   "roe": 46.925,
+   "div_yield": 0.74,
+   "op_margin": 51.745,
+   "rev_growth": 96.7,
+   "mcap": 1875940737024,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": null,
+    "op_income": 14282.0,
+    "net_income": 11223.0,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": 49.42093443128275,
+    "debt_ratio": 222.55493416707031,
+    "eps": null,
+    "bps": 5.432775119617225
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 35819.0,
+    "op_income": 16451.0,
+    "net_income": 14082.0,
+    "op_margin": 45.9281386973394,
+    "net_margin": 39.31433038331612,
+    "roe": 58.70435217608805,
+    "debt_ratio": 203.73936968484242,
+    "eps": 3.30001,
+    "bps": 5.794202898550725
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 51574.0,
+    "op_income": 14996.0,
+    "net_income": 5895.0,
+    "op_margin": 29.076666537402566,
+    "net_margin": 11.430177996664986,
+    "roe": 8.710363781435621,
+    "debt_ratio": 144.75457312568338,
+    "eps": 1.22997,
+    "bps": 14.442594963721724
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 63887.0,
+    "op_income": 26075.0,
+    "net_income": 23126.0,
+    "op_margin": 40.81425016043953,
+    "net_margin": 36.19828760154648,
+    "roe": 28.44806377011268,
+    "debt_ratio": 110.46597451163707,
+    "eps": 4.77001,
+    "bps": 17.14659354566547
+   },
+   {
+    "year": "2026",
+    "estimate": false,
+    "revenue": 106531.0,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": 9.31,
+    "bps": null
+   }
+  ],
+  "bands": [
+   {
+    "year": 2022,
+    "price": 55.91299819946289,
+    "per": null,
+    "pbr": 10.29179323060262
+   },
+   {
+    "year": 2023,
+    "price": 111.625,
+    "per": 33.8256550737725,
+    "pbr": 19.264944972486244
+   },
+   {
+    "year": 2024,
+    "price": 231.83999633789062,
+    "per": 188.49239927631618,
+    "pbr": 16.052516664785536
+   },
+   {
+    "year": 2025,
+    "price": 346.1000061035156,
+    "per": 72.55750115901552,
+    "pbr": 20.18476761473168
+   },
+   {
+    "year": 2026,
+    "price": 392.239990234375,
+    "per": 42.13104084150107,
+    "pbr": null
+   }
+  ]
+ },
+ "AMD": {
+  "name": "AMD",
+  "market": "US",
+  "sector": "AI·반도체",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 105.843636,
+   "fper": 28.079945,
+   "pbr": 11.878569,
+   "eps": 4.68,
+   "feps": 17.64064,
+   "bps": 41.701,
+   "roe": 11.959999999999999,
+   "div_yield": null,
+   "op_margin": 17.820999,
+   "rev_growth": 44.7,
+   "mcap": 819833798656,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2021",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 23601.0,
+    "op_income": 1264.0,
+    "net_income": 1320.0,
+    "op_margin": 5.355705266725986,
+    "net_margin": 5.592983348163213,
+    "roe": 2.410958904109589,
+    "debt_ratio": 23.4337899543379,
+    "eps": 0.84,
+    "bps": 33.964019851116625
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 22680.0,
+    "op_income": 401.0,
+    "net_income": 854.0,
+    "op_margin": 1.7680776014109347,
+    "net_margin": 3.7654320987654324,
+    "roe": 1.5279467544550203,
+    "debt_ratio": 21.457453660631217,
+    "eps": 0.53,
+    "bps": 34.586633663366335
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 25785.0,
+    "op_income": 2086.0,
+    "net_income": 1641.0,
+    "op_margin": 8.089974791545472,
+    "net_margin": 6.364165212332752,
+    "roe": 2.8505419677598667,
+    "debt_ratio": 20.250833796553643,
+    "eps": 1.0,
+    "bps": 35.49198520345253
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 34639.0,
+    "op_income": 3694.0,
+    "net_income": 4335.0,
+    "op_margin": 10.664280146655504,
+    "net_margin": 12.514795461762754,
+    "roe": 6.881061604152447,
+    "debt_ratio": 22.106700106350893,
+    "eps": 2.65,
+    "bps": 38.64969325153374
+   }
+  ],
+  "bands": [
+   {
+    "year": 2021,
+    "price": 143.89999389648438,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2022,
+    "price": 64.7699966430664,
+    "per": 77.10713886079334,
+    "pbr": 1.9070179833538456
+   },
+   {
+    "year": 2023,
+    "price": 147.41000366210938,
+    "per": 278.1320823813384,
+    "pbr": 4.262051204429413
+   },
+   {
+    "year": 2024,
+    "price": 120.79000091552734,
+    "per": 120.79000091552734,
+    "pbr": 3.4033035972238976
+   },
+   {
+    "year": 2025,
+    "price": 214.16000366210938,
+    "per": 80.8150957215507,
+    "pbr": 5.541053127339137
+   }
+  ]
+ },
+ "TSM": {
+  "name": "TSMC(ADR)",
+  "market": "US",
+  "sector": "AI·반도체",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 23.092894,
+   "fper": 15.122822,
+   "pbr": 68.04396,
+   "eps": 15.34,
+   "feps": 23.42453,
+   "bps": 5.2061195,
+   "roe": 41.86,
+   "div_yield": 1.13,
+   "op_margin": 57.961,
+   "rev_growth": 50.9,
+   "mcap": 1837282099200,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2021",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 2263891.3,
+    "op_income": 1121226.5,
+    "net_income": 992923.4,
+    "op_margin": 49.526516577894,
+    "net_margin": 43.859146417498046,
+    "roe": 34.203123044600765,
+    "debt_ratio": 70.49992461298145,
+    "eps": 191.45,
+    "bps": 111.9543812595455
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 2161735.8,
+    "op_income": 921429.9,
+    "net_income": 851740.0,
+    "op_margin": 42.62453811423209,
+    "net_margin": 39.40074453131599,
+    "roe": 24.83552811901739,
+    "debt_ratio": 60.60115251033204,
+    "eps": 164.25,
+    "bps": 132.25023180979267
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 2894307.7,
+    "op_income": 1322003.1,
+    "net_income": 1158380.2,
+    "op_margin": 45.67596942094305,
+    "net_margin": 40.02270387491972,
+    "roe": 27.292824331365622,
+    "debt_ratio": 56.84122568646431,
+    "eps": 223.35,
+    "bps": 163.66444911121414
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 3809054.3,
+    "op_income": 1936095.6,
+    "net_income": 1697604.0,
+    "op_margin": 50.82877395578215,
+    "net_margin": 44.56759778929904,
+    "roe": 31.70105941531291,
+    "debt_ratio": 47.36890696980397,
+    "eps": 327.35,
+    "bps": 206.4989351755369
+   }
+  ],
+  "bands": [
+   {
+    "year": 2021,
+    "price": 120.30999755859375,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2022,
+    "price": 74.48999786376953,
+    "per": 0.3890833004114366,
+    "pbr": 0.6653602746557838
+   },
+   {
+    "year": 2023,
+    "price": 104.0,
+    "per": 0.6331811263318112,
+    "pbr": 0.7863880355958602
+   },
+   {
+    "year": 2024,
+    "price": 197.49000549316406,
+    "per": 0.884217620296235,
+    "pbr": 1.2066762608840274
+   },
+   {
+    "year": 2025,
+    "price": 303.8900146484375,
+    "per": 0.9283336326514051,
+    "pbr": 1.4716299354769657
+   }
+  ]
+ },
+ "MSFT": {
+  "name": "마이크로소프트",
+  "market": "US",
+  "sector": "빅테크",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 24.250782,
+   "fper": 19.197224,
+   "pbr": 7.3344536,
+   "eps": 19.16,
+   "feps": 24.20376,
+   "bps": 63.351,
+   "roe": 34.221000000000004,
+   "div_yield": 0.89,
+   "op_margin": 47.104,
+   "rev_growth": 18.8,
+   "mcap": 3450544062464,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 211915.0,
+    "op_income": 88523.0,
+    "net_income": 72361.0,
+    "op_margin": 41.7728806361041,
+    "net_margin": 34.14623787839464,
+    "roe": 35.088714643856406,
+    "debt_ratio": 99.77209137681055,
+    "eps": 9.68,
+    "bps": 27.7479817007535
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 245122.0,
+    "op_income": 109433.0,
+    "net_income": 88136.0,
+    "op_margin": 44.64429957327371,
+    "net_margin": 35.955972944084984,
+    "roe": 32.828137978299814,
+    "debt_ratio": 90.76606189729473,
+    "eps": 11.8,
+    "bps": 36.11406850101722
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 281724.0,
+    "op_income": 128528.0,
+    "net_income": 101832.0,
+    "op_margin": 45.62195624085985,
+    "net_margin": 36.146015248967075,
+    "roe": 29.647227341409522,
+    "debt_ratio": 80.21567548525529,
+    "eps": 13.64,
+    "bps": 46.20280733032055
+   },
+   {
+    "year": "2026",
+    "estimate": false,
+    "revenue": 331839.0,
+    "op_income": 155237.0,
+    "net_income": 133749.0,
+    "op_margin": 46.780818408927225,
+    "net_margin": 40.30538905915218,
+    "roe": 30.233483352811003,
+    "debt_ratio": 71.42818392041357,
+    "eps": 17.95,
+    "bps": 59.55319224409245
+   }
+  ],
+  "bands": [
+   {
+    "year": 2023,
+    "price": 376.0400085449219,
+    "per": 38.84710832075639,
+    "pbr": 13.551976954587312
+   },
+   {
+    "year": 2024,
+    "price": 421.5,
+    "per": 35.720338983050844,
+    "pbr": 11.671351844174733
+   },
+   {
+    "year": 2025,
+    "price": 483.6199951171875,
+    "per": 35.45601137222782,
+    "pbr": 10.467329217889587
+   },
+   {
+    "year": 2026,
+    "price": 464.69000244140625,
+    "per": 25.888022420134053,
+    "pbr": 7.8029402779412305
+   }
+  ]
+ },
+ "AAPL": {
+  "name": "애플",
+  "market": "US",
+  "sector": "빅테크",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 36.925247,
+   "fper": 32.235123,
+   "pbr": 44.187737,
+   "eps": 9.23,
+   "feps": 10.57294,
+   "bps": 7.713,
+   "roe": 142.25699999999998,
+   "div_yield": 0.33,
+   "op_margin": 33.009997,
+   "rev_growth": 11.700000000000001,
+   "mcap": 4952858558464,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 383285.0,
+    "op_income": 114301.0,
+    "net_income": 96995.0,
+    "op_margin": 29.821412265024723,
+    "net_margin": 25.30623426432028,
+    "roe": 156.07601454639075,
+    "debt_ratio": 467.34624915521516,
+    "eps": 6.13,
+    "bps": 3.9965116535555714
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 391035.0,
+    "op_income": 123216.0,
+    "net_income": 93736.0,
+    "op_margin": 31.510222870075566,
+    "net_margin": 23.971255769943866,
+    "roe": 164.59350307287096,
+    "debt_ratio": 540.8779631255487,
+    "eps": 6.08,
+    "bps": 3.7673351994266504
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 416161.0,
+    "op_income": 133050.0,
+    "net_income": 112010.0,
+    "op_margin": 31.970799762591884,
+    "net_margin": 26.91506412181824,
+    "roe": 151.91298333175104,
+    "debt_ratio": 387.2187487285205,
+    "eps": 7.46,
+    "bps": 4.990976940770013
+   },
+   {
+    "year": "2026",
+    "estimate": false,
+    "revenue": 478834.0,
+    "op_income": 158063.0,
+    "net_income": 132175.0,
+    "op_margin": 33.00997840587761,
+    "net_margin": 27.603511864236875,
+    "roe": 117.91548089532799,
+    "debt_ratio": 260.9038923037121,
+    "eps": 8.98,
+    "bps": 7.713391290369928
+   }
+  ],
+  "bands": [
+   {
+    "year": 2022,
+    "price": 129.92999267578125,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2023,
+    "price": 192.52999877929688,
+    "per": 31.40783014344158,
+    "pbr": 48.174512041772466
+   },
+   {
+    "year": 2024,
+    "price": 250.4199981689453,
+    "per": 41.18749969883969,
+    "pbr": 66.47138757577416
+   },
+   {
+    "year": 2025,
+    "price": 271.8599853515625,
+    "per": 36.442357285732236,
+    "pbr": 54.47029480958084
+   },
+   {
+    "year": 2026,
+    "price": 340.9801025390625,
+    "per": 37.97105818920517,
+    "pbr": 44.20624984561225
+   }
+  ]
+ },
+ "GOOGL": {
+  "name": "알파벳",
+  "market": "US",
+  "sector": "빅테크",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 15.103983,
+   "fper": 18.960423,
+   "pbr": 5.442344,
+   "eps": 19.33,
+   "feps": 15.39839,
+   "bps": 53.646,
+   "roe": 44.285999999999994,
+   "div_yield": 0.31,
+   "op_margin": 33.321,
+   "rev_growth": 24.7,
+   "mcap": 3589356126208,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 282836.0,
+    "op_income": 74842.0,
+    "net_income": 59972.0,
+    "op_margin": 26.46127084246701,
+    "net_margin": 21.203807153261963,
+    "roe": 23.41339246673746,
+    "debt_ratio": null,
+    "eps": 4.56,
+    "bps": 19.934936570939374
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 307394.0,
+    "op_income": 84293.0,
+    "net_income": 73795.0,
+    "op_margin": 27.421810445226647,
+    "net_margin": 24.006649446638516,
+    "roe": 26.041096905557577,
+    "debt_ratio": null,
+    "eps": 5.8,
+    "bps": 22.743097913322632
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 350018.0,
+    "op_income": 112390.0,
+    "net_income": 100118.0,
+    "op_margin": 32.1097772114577,
+    "net_margin": 28.603671811164,
+    "roe": 30.797578472025695,
+    "debt_ratio": null,
+    "eps": 8.04,
+    "bps": 26.62222586192777
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 402836.0,
+    "op_income": 129039.0,
+    "net_income": 132170.0,
+    "op_margin": 32.032638592380025,
+    "net_margin": 32.80987796522654,
+    "roe": 31.82786895115167,
+    "debt_ratio": null,
+    "eps": 10.81,
+    "bps": 34.35349106551952
+   }
+  ],
+  "bands": [
+   {
+    "year": 2022,
+    "price": 88.2300033569336,
+    "per": 19.348684946695965,
+    "pbr": 4.425898374091291
+   },
+   {
+    "year": 2023,
+    "price": 139.69000244140625,
+    "per": 24.0844831795528,
+    "pbr": 6.142083324522713
+   },
+   {
+    "year": 2024,
+    "price": 189.3000030517578,
+    "per": 23.544776498974855,
+    "pbr": 7.110600144162785
+   },
+   {
+    "year": 2025,
+    "price": 313.0,
+    "per": 28.954671600370027,
+    "pbr": 9.11115552719348
+   }
+  ]
+ },
+ "AMZN": {
+  "name": "아마존",
+  "market": "US",
+  "sector": "빅테크",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 21.610348,
+   "fper": 24.454437,
+   "pbr": 4.7099037,
+   "eps": 12.37,
+   "feps": 10.93135,
+   "bps": 56.757,
+   "roe": 27.416,
+   "div_yield": null,
+   "op_margin": 13.086999999999998,
+   "rev_growth": 12.1,
+   "mcap": 2890568040448,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 513983.0,
+    "op_income": 12248.0,
+    "net_income": -2722.0,
+    "op_margin": 2.382958191224223,
+    "net_margin": -0.5295895000418301,
+    "roe": -1.8638346240490815,
+    "debt_ratio": 216.80737864875414,
+    "eps": -0.27,
+    "bps": 14.259226713532513
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 574785.0,
+    "op_income": 36852.0,
+    "net_income": 30425.0,
+    "op_margin": 6.41144079960333,
+    "net_margin": 5.293283575597832,
+    "roe": 15.071207430340557,
+    "debt_ratio": 161.47566563467493,
+    "eps": 2.9,
+    "bps": 19.442839256476933
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 637959.0,
+    "op_income": 68593.0,
+    "net_income": 59248.0,
+    "op_margin": 10.75194487420038,
+    "net_margin": 9.287117197186653,
+    "roe": 20.71825715984194,
+    "debt_ratio": 118.51732699234185,
+    "eps": 5.53,
+    "bps": 26.996129519494005
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 716924.0,
+    "op_income": 79975.0,
+    "net_income": 77670.0,
+    "op_margin": 11.155296795755199,
+    "net_margin": 10.83378433418326,
+    "roe": 18.89482198679041,
+    "debt_ratio": 99.00551007748166,
+    "eps": 7.17,
+    "bps": 38.30630882489982
+   }
+  ],
+  "bands": [
+   {
+    "year": 2022,
+    "price": 84.0,
+    "per": null,
+    "pbr": 5.8909225365132185
+   },
+   {
+    "year": 2023,
+    "price": 151.94000244140625,
+    "per": 52.39310429014009,
+    "pbr": 7.814702391822272
+   },
+   {
+    "year": 2024,
+    "price": 219.38999938964844,
+    "per": 39.67269428384239,
+    "pbr": 8.126720507516684
+   },
+   {
+    "year": 2025,
+    "price": 230.82000732421875,
+    "per": 32.19246964075575,
+    "pbr": 6.0256394939880344
+   }
+  ]
+ },
+ "META": {
+  "name": "메타",
+  "market": "US",
+  "sector": "빅테크",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 24.89833,
+   "fper": 20.523384,
+   "pbr": 6.847993,
+   "eps": 29.31,
+   "feps": 35.55798,
+   "bps": 106.567,
+   "roe": 32.263999999999996,
+   "div_yield": 30.0,
+   "op_margin": 37.777,
+   "rev_growth": 26.1,
+   "mcap": 1865468346368,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2021",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 116609.0,
+    "op_income": 28944.0,
+    "net_income": 23200.0,
+    "op_margin": 24.821411726367604,
+    "net_margin": 19.895548371051976,
+    "roe": 18.454734196145186,
+    "debt_ratio": 47.73889732963178,
+    "eps": 8.590008,
+    "bps": 48.09219586840092
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 134902.0,
+    "op_income": 46751.0,
+    "net_income": 39098.0,
+    "op_margin": 34.655527716416366,
+    "net_margin": 28.982520644616095,
+    "roe": 25.526219575890526,
+    "debt_ratio": 49.915778752742085,
+    "eps": 14.869988,
+    "bps": 59.80788754392815
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 164501.0,
+    "op_income": 69380.0,
+    "net_income": 62360.0,
+    "op_margin": 42.1760354040401,
+    "net_margin": 37.90858414234564,
+    "roe": 34.144231453648494,
+    "debt_ratio": 51.149000476354736,
+    "eps": 23.860004,
+    "bps": 72.06071772938857
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 200966.0,
+    "op_income": 83276.0,
+    "net_income": 60458.0,
+    "op_margin": 41.437855159579236,
+    "net_margin": 30.08369574952977,
+    "roe": 27.82966539773433,
+    "debt_ratio": 68.48460019425252,
+    "eps": 23.490012,
+    "bps": 85.87907512128746
+   }
+  ],
+  "bands": [
+   {
+    "year": 2021,
+    "price": 336.3500061035156,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2022,
+    "price": 120.33999633789062,
+    "per": 14.009299681431104,
+    "pbr": 2.502277015322569
+   },
+   {
+    "year": 2023,
+    "price": 353.9599914550781,
+    "per": 23.803650107523836,
+    "pbr": 5.918282788287731
+   },
+   {
+    "year": 2024,
+    "price": 585.510009765625,
+    "per": 24.53939277485557,
+    "pbr": 8.125231446686467
+   },
+   {
+    "year": 2025,
+    "price": 660.0900268554688,
+    "per": 28.10088078522347,
+    "pbr": 7.686273122098954
+   }
+  ]
+ },
+ "TSLA": {
+  "name": "테슬라",
+  "market": "US",
+  "sector": "전기차",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 438.0278,
+   "fper": 182.09091,
+   "pbr": 17.452852,
+   "eps": 0.9,
+   "feps": 2.16499,
+   "bps": 22.588,
+   "roe": 3.8440000000000003,
+   "div_yield": null,
+   "op_margin": 3.4029999999999996,
+   "rev_growth": -0.2,
+   "mcap": 1558276079616,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2021",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 81462.0,
+    "op_income": 13832.0,
+    "net_income": 12583.0,
+    "op_margin": 16.979696054602144,
+    "net_margin": 15.446465836831896,
+    "roe": 28.147369362920543,
+    "debt_ratio": 81.51395848246243,
+    "eps": 3.62,
+    "bps": 14.128950695322377
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 96773.0,
+    "op_income": 8891.0,
+    "net_income": 14999.0,
+    "op_margin": 9.18747997891974,
+    "net_margin": 15.499157822946483,
+    "roe": 23.947057508701345,
+    "debt_ratio": 68.66717757128717,
+    "eps": 4.3,
+    "bps": 19.66530612244898
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 97690.0,
+    "op_income": 7760.0,
+    "net_income": 7130.0,
+    "op_margin": 7.943494728221927,
+    "net_margin": 7.298597604667827,
+    "roe": 9.778777447094482,
+    "debt_ratio": 66.36676587165526,
+    "eps": 2.04,
+    "bps": 22.671952736318406
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 94827.0,
+    "op_income": 4849.0,
+    "net_income": 3794.0,
+    "op_margin": 5.113522519957396,
+    "net_margin": 4.000970187815707,
+    "roe": 4.619111971462313,
+    "debt_ratio": 66.88946516186371,
+    "eps": 1.08,
+    "bps": 21.897360703812318
+   }
+  ],
+  "bands": [
+   {
+    "year": 2021,
+    "price": 352.260009765625,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2022,
+    "price": 123.18000030517578,
+    "per": 34.027624393694964,
+    "pbr": 8.718269527683791
+   },
+   {
+    "year": 2023,
+    "price": 248.47999572753906,
+    "per": 57.786045518032346,
+    "pbr": 12.635450177095699
+   },
+   {
+    "year": 2024,
+    "price": 403.8399963378906,
+    "per": 197.96078251857384,
+    "pbr": 17.81231643496573
+   },
+   {
+    "year": 2025,
+    "price": 449.7200012207031,
+    "per": 416.40740853768807,
+    "pbr": 20.537634982758775
+   }
+  ]
+ },
+ "JPM": {
+  "name": "JP모건",
+  "market": "US",
+  "sector": "금융",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 12.687966,
+   "fper": 11.943878,
+   "pbr": 2.3113148,
+   "eps": 24.1,
+   "feps": 25.6014,
+   "bps": 132.297,
+   "roe": 18.013,
+   "div_yield": 2.19,
+   "op_margin": 44.787997000000004,
+   "rev_growth": 10.2,
+   "mcap": 812032327680,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 128695.0,
+    "op_income": null,
+    "net_income": 35892.0,
+    "op_margin": null,
+    "net_margin": 27.88919538443607,
+    "roe": 12.277821107507902,
+    "debt_ratio": 1153.9656965368144,
+    "eps": 12.09,
+    "bps": 99.6272378999462
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 158104.0,
+    "op_income": null,
+    "net_income": 47760.0,
+    "op_margin": null,
+    "net_margin": 30.207964377877854,
+    "roe": 14.566393597618626,
+    "debt_ratio": 1081.9618882633174,
+    "eps": 16.23,
+    "bps": 113.97876713068162
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 177556.0,
+    "op_income": null,
+    "net_income": 56868.0,
+    "op_margin": null,
+    "net_margin": 32.0282051859695,
+    "roe": 16.495048700827827,
+    "debt_ratio": 1061.0503599626404,
+    "eps": 19.75,
+    "bps": 123.2325871933045
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 182447.0,
+    "op_income": null,
+    "net_income": 55681.0,
+    "op_margin": null,
+    "net_margin": 30.519000038367306,
+    "roe": 15.362903448313919,
+    "debt_ratio": 1120.8708799849906,
+    "eps": 20.02,
+    "bps": 134.42186937111805
+   }
+  ],
+  "bands": [
+   {
+    "year": 2022,
+    "price": 134.10000610351562,
+    "per": 11.091811919232061,
+    "pbr": 1.3460175041507203
+   },
+   {
+    "year": 2023,
+    "price": 170.10000610351562,
+    "per": 10.480591873291166,
+    "pbr": 1.4923832779177946
+   },
+   {
+    "year": 2024,
+    "price": 239.7100067138672,
+    "per": 12.13721552981606,
+    "pbr": 1.945183592858068
+   },
+   {
+    "year": 2025,
+    "price": 322.2200012207031,
+    "per": 16.094905155879278,
+    "pbr": 2.3970801977995366
+   }
+  ]
+ },
+ "LLY": {
+  "name": "일라이 릴리",
+  "market": "US",
+  "sector": "헬스케어",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 42.766678,
+   "fper": 25.698853,
+   "pbr": 28.942064,
+   "eps": 30.58,
+   "feps": 50.88963,
+   "bps": 45.187,
+   "roe": 86.024004,
+   "div_yield": 0.6,
+   "op_margin": 51.254003999999995,
+   "rev_growth": 38.6,
+   "mcap": 1164920881152,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2021",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 28541.4,
+    "op_income": 8280.4,
+    "net_income": 6244.8,
+    "op_margin": 29.01189149796436,
+    "net_margin": 21.879795665244174,
+    "roe": 58.63772089616707,
+    "debt_ratio": 363.52231966797495,
+    "eps": 6.9,
+    "bps": 11.208168540342797
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 34124.0,
+    "op_income": 10325.0,
+    "net_income": 5240.0,
+    "op_margin": 30.257296917125775,
+    "net_margin": 15.355761340991677,
+    "roe": 48.645085825156194,
+    "debt_ratio": 493.3447209870125,
+    "eps": 5.8,
+    "bps": 11.97704193671411
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 45043.0,
+    "op_income": 17040.0,
+    "net_income": 10590.0,
+    "op_margin": 37.83051750549475,
+    "net_margin": 23.51086739337966,
+    "roe": 74.2012331838565,
+    "debt_ratio": 451.53447309417044,
+    "eps": 11.71,
+    "bps": 15.901276603330444
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 65179.0,
+    "op_income": 29696.0,
+    "net_income": 20640.0,
+    "op_margin": 45.560686724251674,
+    "net_margin": 31.666641096058544,
+    "roe": 77.78405879027699,
+    "debt_ratio": 323.87789711701527,
+    "eps": 22.95,
+    "bps": 29.65467143495753
+   }
+  ],
+  "bands": [
+   {
+    "year": 2021,
+    "price": 276.2200012207031,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2022,
+    "price": 365.8399963378906,
+    "per": 53.02028932433197,
+    "pbr": 32.64047957711221
+   },
+   {
+    "year": 2023,
+    "price": 582.9199829101562,
+    "per": 100.50344532933728,
+    "pbr": 48.66977889785028
+   },
+   {
+    "year": 2024,
+    "price": 772.0,
+    "per": 65.9265584970111,
+    "pbr": 48.549561098654706
+   },
+   {
+    "year": 2025,
+    "price": 1074.6800537109375,
+    "per": 46.82701759089053,
+    "pbr": 36.2398233299622
+   }
+  ]
+ },
+ "XOM": {
+  "name": "엑슨모빌",
+  "market": "US",
+  "sector": "에너지",
+  "source": "야후 파이낸스",
+  "unit": "백만 달러",
+  "now": {
+   "per": 15.555555,
+   "fper": 12.756462,
+   "pbr": 2.3850086,
+   "eps": 9.99,
+   "feps": 12.18206,
+   "bps": 65.157,
+   "roe": 15.528,
+   "div_yield": 2.85,
+   "op_margin": 12.875,
+   "rev_growth": 32.6,
+   "mcap": 633911181312,
+   "currency": "USD"
+  },
+  "annual": [
+   {
+    "year": "2021",
+    "estimate": false,
+    "revenue": null,
+    "op_income": null,
+    "net_income": null,
+    "op_margin": null,
+    "net_margin": null,
+    "roe": null,
+    "debt_ratio": null,
+    "eps": null,
+    "bps": null
+   },
+   {
+    "year": "2022",
+    "estimate": false,
+    "revenue": 398675.0,
+    "op_income": 64028.0,
+    "net_income": 55740.0,
+    "op_margin": 16.060199410547437,
+    "net_margin": 13.981313099642566,
+    "roe": 28.57743438828192,
+    "debt_ratio": 85.41135817153638,
+    "eps": 13.26,
+    "bps": 47.782704556589906
+   },
+   {
+    "year": "2023",
+    "estimate": false,
+    "revenue": 334697.0,
+    "op_income": 44461.0,
+    "net_income": 36010.0,
+    "op_margin": 13.28395533870934,
+    "net_margin": 10.758984992396108,
+    "roe": 17.58283610511616,
+    "debt_ratio": 79.96943389224714,
+    "eps": 8.89,
+    "bps": 51.57441450516243
+   },
+   {
+    "year": "2024",
+    "estimate": false,
+    "revenue": 339247.0,
+    "op_income": 39652.0,
+    "net_income": 33680.0,
+    "op_margin": 11.68823895273945,
+    "net_margin": 9.927869664285904,
+    "roe": 12.771847329402172,
+    "debt_ratio": 69.34604956295861,
+    "eps": 7.84,
+    "bps": 60.57874411390913
+   },
+   {
+    "year": "2025",
+    "estimate": false,
+    "revenue": 323905.0,
+    "op_income": 33938.0,
+    "net_income": 28844.0,
+    "op_margin": 10.477763541779225,
+    "net_margin": 8.905080193266544,
+    "roe": 11.120106713546605,
+    "debt_ratio": 70.3021751366689,
+    "eps": 6.7,
+    "bps": 62.0689160086145
+   }
+  ],
+  "bands": [
+   {
+    "year": 2021,
+    "price": 61.189998626708984,
+    "per": null,
+    "pbr": null
+   },
+   {
+    "year": 2022,
+    "price": 110.30000305175781,
+    "per": 8.318250607221554,
+    "pbr": 2.3083666794358106
+   },
+   {
+    "year": 2023,
+    "price": 99.9800033569336,
+    "per": 11.246344584581955,
+    "pbr": 1.9385581846387403
+   },
+   {
+    "year": 2024,
+    "price": 107.56999969482422,
+    "per": 13.72066322638064,
+    "pbr": 1.775705344642919
+   },
+   {
+    "year": 2025,
+    "price": 120.33999633789062,
+    "per": 17.961193483267255,
+    "pbr": 1.9388125985829803
+   }
+  ]
+ },
+ "_meta": {
+  "updated_utc": "2026-12-21T16:25+00:00",
+  "count": 56,
+  "log": [
+   "  네이버 연간 재무 예시 삼성전자: [{\"year\": \"2025.12\", \"estimate\": false, \"revenue\": 3336059.0, \"op_income\": 13.07, \"net_income\": 452068.0, \"net_margin\": 13.55, \"roe\": 10.85, \"debt_ratio\": 29.94, \"eps\": 6564.0, \"per\": 18.27, \"bps\": 63997.0, \"pbr\": 1.87, \"dps\": 1668.0}, {\"year\": \"2026.12\", \"estimate\": true, \"revenue\": 7195552.0, \"op_income\": 53.03, \"net_income\": 3055931.0, \"net_margin\": 42.47, \"roe\": 53.84, \"debt_ratio\": null, \"eps\": 45308.0, \"per\": 3.93, \"bps\": 107255.0, \"pbr\": 1.66, \"dps\": 10098.0}]"
+  ]
+ }
+}
