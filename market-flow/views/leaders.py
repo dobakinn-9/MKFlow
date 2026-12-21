@@ -174,7 +174,7 @@ def _table(df: pd.DataFrame, market: str):
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def _one_price(code: str) -> pd.Series:
-    lp, _ = dt.load_leader_prices("1y", [code])
+    lp, _ = dt.load_leader_prices("3y", [code])
     return lp[code].dropna() if code in lp else pd.Series(dtype=float)
 
 
@@ -191,14 +191,10 @@ def _detail(df: pd.DataFrame, market: str):
         if v and str(v.get("url", "")).startswith("https://"):
             st.markdown(f"[관련 뉴스 보기 →]({v['url']})")
     s = _one_price(pick)
-    if len(s) > 60:
-        s = s.tail(180)
-        fig = go.Figure()
-        fig.add_trace(go.Scatter(x=s.index, y=s, name="종가", line=dict(color=cm.BLUE, width=2)))
-        for n, c in ((20, cm.ORANGE), (60, cm.PURPLE)):
-            ma = _one_price(pick).rolling(n).mean().reindex(s.index)
-            fig.add_trace(go.Scatter(x=s.index, y=ma, name=f"{n}일 평균", line=dict(color=c, width=1.2, dash="dot")))
-        cm.show(fig, 320)
+    if len(s) > 260:
+        from views import projection
+        st.markdown("**미리 보는 차트** — 앞으로 20거래일 가격 범위와 이동평균선 예상")
+        projection.chart(s, r["name"], "원" if market == "KR" else "", key=f"ld_pj_{pick}")
     if market == "KR":
         f = dt.DATA_DIR / "kr" / "stock_flows.csv"
         if f.exists():

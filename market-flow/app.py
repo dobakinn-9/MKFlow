@@ -18,7 +18,7 @@ for _m in [m for m in list(sys.modules) if m.split(".")[0] in _LOCAL]:
     del sys.modules[_m]
 
 from config import FORWARD_DAYS, SCORE_TARGETS  # noqa: E402
-from views import ai, ai2, calendar, eventchart, flowmap, leaders, macroflow, riskgauge, weekly, flows, macro, money, overview, reports, sentiment, strength
+from views import ai, ai2, calendar, eventchart, flowmap, leaders, projection, macroflow, riskgauge, weekly, flows, macro, money, overview, reports, sentiment, strength
 
 st.set_page_config(page_title="한·미 시장 흐름", page_icon="📈", layout="wide", initial_sidebar_state="auto")
 
@@ -41,6 +41,7 @@ pages = {
     "AI 예측": [
         P(ai.model, title="AI 모델 예측", icon="🤖", url_path="ai-model"),
         P(leaders.page, title="대장주 예측·신호", icon="👑", url_path="leaders"),
+        P(projection.page, title="미리 보는 차트", icon="🔭", url_path="projection"),
         P(ai2.crash, title="급락 위험 경보", icon="🚨", url_path="ai-crash"),
         P(ai2.sectors_ai, title="분야별 AI 순위", icon="🏆", url_path="ai-sectors"),
         P(macro.bonds, title="채권 금리 예측", icon="📉", url_path="ai-bonds"),
