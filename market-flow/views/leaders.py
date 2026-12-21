@@ -56,6 +56,21 @@ def stock_flow_stats() -> pd.DataFrame:
     return pd.DataFrame(rows).set_index("code")
 
 
+@st.cache_data(ttl=1800)
+def model_trust() -> dict:
+    """시장별 AI 신뢰도: 최근 1년 검증 AUC로 AI 점수에 곱할 비율(0, 0.5, 1)을 정해요."""
+    f = dt.DATA_DIR / "leaders_model.json"
+    out = {}
+    try:
+        info = json.loads(f.read_text(encoding="utf-8"))
+        for m in ("KR", "US"):
+            auc = (info.get(m, {}).get("h20") or {}).get("auc")
+            out[m] = {"auc": auc, "w": 0.0 if auc is None or auc < 0.53 else 0.5 if auc < 0.56 else 1.0}
+    except Exception:
+        pass
+    return out
+
+
 def sector_quadrants() -> dict[str, str]:
     try:
         from views import flowmap as fm
@@ -75,12 +90,17 @@ def risk_level() -> float | None:
 
 
 # ── 신호 계산 ────────────────────────────────────────────
-def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict | None, risk: float | None) -> dict:
+def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict | None, risk: float | None,
+                trust: float = 1.0) -> dict:
     parts: list[tuple[str, float, str]] = []  # (항목, 점수, 이유)
     p20, p5 = r.get("p20"), r.get("p5")
     if pd.notna(p20):
-        pts = 2 if p20 >= 0.62 else 1 if p20 >= 0.55 else -2 if p20 <= 0.38 else -1 if p20 <= 0.45 else 0
-        parts.append(("AI 예측", pts, f"20거래일 뒤 오를 확률 {p20 * 100:.0f}% (5거래일 {p5 * 100:.0f}%)"))
+        raw = 2 if p20 >= 0.62 else 1 if p20 >= 0.55 else -2 if p20 <= 0.38 else -1 if p20 <= 0.45 else 0
+        why = f"20거래일 뒤 오를 확률 {p20 * 100:.0f}% (5거래일 {p5 * 100:.0f}%)"
+        if trust < 1:
+            why += (" — 최근 1년 검증 성적이 동전 던지기 수준이라 점수에 넣지 않았어요" if trust == 0
+                    else " — 검증 성적이 약해 절반만 반영했어요")
+        parts.append(("AI 예측", raw * trust, why))
     up = r["ma20_gap"] > 0 and r["ma60_gap"] > 0 and r["ma_cross"] > 0
     dn = r["ma20_gap"] < 0 and r["ma60_gap"] < 0 and r["ma_cross"] < 0
     parts.append(("추세", 1 if up else -1 if dn else 0,
@@ -98,6 +118,10 @@ def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict
     if quad:
         pts = {"주도": 1, "살아남": 0.5, "약해짐": -0.5, "소외": -1}.get(quad, 0)
         parts.append(("업종 순환", pts, f"분야가 '{quad}' 칸에 있어요"))
+    elif r.get("market") == "US" and pd.notna(r.get("rs20")):
+        rs20, rs60 = r["rs20"], r.get("rs60", np.nan)
+        pts = 1 if (rs20 > 3 and rs60 > 0) else -1 if (rs20 < -3 and rs60 < 0) else 0
+        parts.append(("상대강도", pts, f"S&P 500 대비 1개월 {rs20:+.1f}%p · 3개월 {rs60:+.1f}%p"))
     if news and pd.notna(news.get("tone")):
         t = float(np.clip(news["tone"], -2, 2))
         parts.append(("뉴스", t, news.get("note") or news.get("summary") or ""))
@@ -113,13 +137,14 @@ def build_table(latest: pd.DataFrame, market: str) -> pd.DataFrame:
     flows = stock_flow_stats() if market == "KR" else pd.DataFrame()
     quads = sector_quadrants() if market == "KR" else {}
     risk = risk_level()
+    trust = model_trust().get(market, {}).get("w", 1.0)
     sec_views = views.get("kr_sectors" if market == "KR" else "us_sectors", {})
     stk_views = views.get("stocks", {})
     out = []
     for _, r in latest[latest["market"] == market].iterrows():
         fl = flows.loc[r["code"]] if r["code"] in flows.index else None
         news = stk_views.get(r["code"]) or sec_views.get(r["sector"])
-        sc = score_stock(r, fl, quads.get(r["sector"]), news, risk)
+        sc = score_stock(r, fl, quads.get(r["sector"]), news, risk, trust)
         out.append({**r.to_dict(), **sc, "quad": quads.get(r["sector"]),
                     "f20": None if fl is None else fl["f20"], "i20": None if fl is None else fl["i20"]})
     return pd.DataFrame(out)
@@ -225,7 +250,7 @@ def page():
     st.title("대장주 예측·신호")
     cm.explain(f"""
 - 분야별 **대장주**마다 AI가 **5거래일·20거래일 뒤 오를 확률**을 계산하고, 여기에 **추세·수급·업종 순환·뉴스·시장 환경**을 점수로 더해 **{BUY} / {HOLD} / {SELL}** 신호를 붙여요.
-- 점수: AI 예측 −2~+2 · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환 −1~+1 · 뉴스(Claude) −2~+2 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
+- 점수: AI 예측 −2~+2(검증 성적이 낮으면 0) · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환(한국)·S&P 500 대비 상대강도(미국) −1~+1 · 뉴스(Claude) −2~+2 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
 - AI는 대장주들을 시장별로 함께 학습하고 **최근 데이터에 더 큰 비중**을 둬요. 매일 예측을 기록하고 만기에 채점해 성적이 쌓여요.
 - 뉴스 점수는 매일 아침 Claude가 분야·종목 소식을 읽고 매겨요.
 - ⚠️ **규칙과 모델이 계산한 참고 신호예요. 투자 권유가 아니고, 저는 금융 자문가가 아니에요.** 개별 종목은 지수보다 훨씬 예측하기 어렵고, 실적 발표·공시 하루에 크게 바뀔 수 있어요.
@@ -247,6 +272,12 @@ def page():
             if df.empty:
                 st.info("이 시장의 예측이 아직 없어요.")
                 continue
+            tr = model_trust().get(market, {})
+            if tr.get("w", 1) < 1 and tr.get("auc") is not None:
+                st.warning(f"⚠️ 이 시장의 대장주 AI는 최근 1년 검증에서 AUC {tr['auc']:.2f}로 동전 던지기(0.50)와 비슷했어요. "
+                           + ("그래서 지금은 AI 확률을 **참고로만 보여 주고 신호 점수에는 넣지 않아요**." if tr["w"] == 0
+                              else "그래서 AI 점수는 **절반만** 반영해요.")
+                           + " 신호는 추세·수급·업종 순환·뉴스로 정해지고, 검증 성적이 좋아지면 자동으로 다시 반영돼요.")
             cnt = df["signal"].value_counts()
             c1, c2, c3 = st.columns(3)
             c1.metric(BUY, f"{cnt.get(BUY, 0)}종목")
