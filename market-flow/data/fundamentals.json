@@ -15,15 +15,16 @@
    "div_yield": 3.32,
    "mcap_text": "1,088조 5,771억",
    "roe": 10.85,
-   "op_margin": 0.0003917796417869108
+   "op_margin": 13.07
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 2589355.0,
-    "op_income": 2.54,
+    "op_income": 65670.0,
     "net_income": 154871.0,
+    "op_margin": 2.54,
     "net_margin": 5.98,
     "roe": 4.15,
     "debt_ratio": 25.36,
@@ -31,15 +32,15 @@
     "per": 36.84,
     "bps": 52002.0,
     "pbr": 1.51,
-    "dps": 1444.0,
-    "op_margin": 9.809392686595696e-05
+    "dps": 1444.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 3008709.0,
-    "op_income": 10.88,
+    "op_income": 327260.0,
     "net_income": 344514.0,
+    "op_margin": 10.88,
     "net_margin": 11.45,
     "roe": 9.03,
     "debt_ratio": 27.93,
@@ -47,15 +48,15 @@
     "per": 10.75,
     "bps": 57981.0,
     "pbr": 0.92,
-    "dps": 1446.0,
-    "op_margin": 0.0003616168928267905
+    "dps": 1446.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 3336059.0,
-    "op_income": 13.07,
+    "op_income": 436011.0,
     "net_income": 452068.0,
+    "op_margin": 13.07,
     "net_margin": 13.55,
     "roe": 10.85,
     "debt_ratio": 29.94,
@@ -63,15 +64,15 @@
     "per": 18.27,
     "bps": 63997.0,
     "pbr": 1.87,
-    "dps": 1668.0,
-    "op_margin": 0.0003917796417869108
+    "dps": 1668.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 7195552.0,
-    "op_income": 53.03,
+    "op_income": 3815918.0,
     "net_income": 3055931.0,
+    "op_margin": 53.03,
     "net_margin": 42.47,
     "roe": 53.84,
     "debt_ratio": null,
@@ -79,8 +80,7 @@
     "per": 3.93,
     "bps": 107255.0,
     "pbr": 1.66,
-    "dps": 10098.0,
-    "op_margin": 0.0007369830695407385
+    "dps": 10098.0
    }
   ],
   "bands": [
@@ -120,15 +120,16 @@
    "div_yield": 1.85,
    "mcap_text": "881조 3,785억",
    "roe": 44.15,
-   "op_margin": 0.005001713902788258
+   "op_margin": 48.59
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 327657.0,
-    "op_income": -23.59,
+    "op_income": -77303.0,
     "net_income": -91375.0,
+    "op_margin": -23.59,
     "net_margin": -27.89,
     "roe": -15.61,
     "debt_ratio": 87.52,
@@ -136,15 +137,15 @@
     "per": -11.3,
     "bps": 77752.0,
     "pbr": 1.82,
-    "dps": 1200.0,
-    "op_margin": -0.007199602022847062
+    "dps": 1200.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 661930.0,
-    "op_income": 35.45,
+    "op_income": 234673.0,
     "net_income": 197969.0,
+    "op_margin": 35.45,
     "net_margin": 29.91,
     "roe": 31.06,
     "debt_ratio": 62.15,
@@ -152,15 +153,15 @@
     "per": 6.4,
     "bps": 107256.0,
     "pbr": 1.62,
-    "dps": 2204.0,
-    "op_margin": 0.005355551191213573
+    "dps": 2204.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 971467.0,
-    "op_income": 48.59,
+    "op_income": 472063.0,
     "net_income": 429479.0,
+    "op_margin": 48.59,
     "net_margin": 44.21,
     "roe": 44.15,
     "debt_ratio": 45.95,
@@ -168,15 +169,15 @@
     "per": 11.04,
     "bps": 171751.0,
     "pbr": 3.79,
-    "dps": 3000.0,
-    "op_margin": 0.005001713902788258
+    "dps": 3000.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 3642360.0,
-    "op_income": 78.18,
+    "op_income": 2847750.0,
     "net_income": 2549948.0,
+    "op_margin": 78.18,
     "net_margin": 70.01,
     "roe": 100.0,
     "debt_ratio": null,
@@ -184,8 +185,7 @@
     "per": 3.46,
     "bps": 564432.0,
     "pbr": 2.17,
-    "dps": 33397.0,
-    "op_margin": 0.002146410568971766
+    "dps": 33397.0
    }
   ],
   "bands": [
@@ -225,15 +225,16 @@
    "div_yield": 0.45,
    "mcap_text": "17조 1,181억",
    "roe": 34.76,
-   "op_margin": 0.7558522628749784
+   "op_margin": 43.59
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 1590.0,
-    "op_income": 21.74,
+    "op_income": 346.0,
     "net_income": 2672.0,
+    "op_margin": 21.74,
     "net_margin": 168.02,
     "roe": 55.54,
     "debt_ratio": 26.57,
@@ -241,15 +242,15 @@
     "per": 22.48,
     "bps": 5907.0,
     "pbr": 10.45,
-    "dps": 420.0,
-    "op_margin": 1.3672955974842766
+    "dps": 420.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 5589.0,
-    "op_income": 45.69,
+    "op_income": 2554.0,
     "net_income": 1526.0,
+    "op_margin": 45.69,
     "net_margin": 27.3,
     "roe": 27.43,
     "debt_ratio": 31.43,
@@ -257,15 +258,15 @@
     "per": 52.46,
     "bps": 5698.0,
     "pbr": 14.48,
-    "dps": 720.0,
-    "op_margin": 0.8174986580783682
+    "dps": 720.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 5767.0,
-    "op_income": 43.59,
+    "op_income": 2514.0,
     "net_income": 2140.0,
+    "op_margin": 43.59,
     "net_margin": 37.11,
     "roe": 34.76,
     "debt_ratio": 17.82,
@@ -273,15 +274,15 @@
     "per": 57.05,
     "bps": 7278.0,
     "pbr": 17.51,
-    "dps": 800.0,
-    "op_margin": 0.7558522628749784
+    "dps": 800.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 7062.0,
-    "op_income": 45.17,
+    "op_income": 3191.0,
     "net_income": 2632.0,
+    "op_margin": 45.17,
     "net_margin": 37.27,
     "roe": 33.3,
     "debt_ratio": null,
@@ -289,8 +290,7 @@
     "per": 64.39,
     "bps": 9390.0,
     "pbr": 18.94,
-    "dps": 810.0,
-    "op_margin": 0.6396205041064854
+    "dps": 810.0
    }
   ],
   "bands": [
@@ -330,15 +330,16 @@
    "div_yield": 1.16,
    "mcap_text": "3조 6,582억",
    "roe": 24.79,
-   "op_margin": 3.004624277456647
+   "op_margin": 51.98
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 1791.0,
-    "op_income": 53.16,
+    "op_income": 952.0,
     "net_income": 804.0,
+    "op_margin": 53.16,
     "net_margin": 44.91,
     "roe": 34.05,
     "debt_ratio": 15.74,
@@ -346,15 +347,15 @@
     "per": 44.33,
     "bps": 3350.0,
     "pbr": 13.09,
-    "dps": 150.0,
-    "op_margin": 2.9681742043551087
+    "dps": 150.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 1814.0,
-    "op_income": 51.79,
+    "op_income": 939.0,
     "net_income": 863.0,
+    "op_margin": 51.79,
     "net_margin": 47.56,
     "roe": 31.09,
     "debt_ratio": 15.11,
@@ -362,15 +363,15 @@
     "per": 25.05,
     "bps": 3458.0,
     "pbr": 7.53,
-    "dps": 600.0,
-    "op_margin": 2.855016538037486
+    "dps": 600.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 1730.0,
-    "op_income": 51.98,
+    "op_income": 899.0,
     "net_income": 727.0,
+    "op_margin": 51.98,
     "net_margin": 42.01,
     "roe": 24.79,
     "debt_ratio": 19.95,
@@ -378,15 +379,15 @@
     "per": 38.5,
     "bps": 3811.0,
     "pbr": 8.79,
-    "dps": 500.0,
-    "op_margin": 3.004624277456647
+    "dps": 500.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 2544.0,
-    "op_income": 55.06,
+    "op_income": 1401.0,
     "net_income": 1152.0,
+    "op_margin": 55.06,
     "net_margin": 45.29,
     "roe": 33.0,
     "debt_ratio": null,
@@ -394,8 +395,7 @@
     "per": 30.87,
     "bps": 4894.0,
     "pbr": 8.81,
-    "dps": 570.0,
-    "op_margin": 2.164308176100629
+    "dps": 570.0
    }
   ],
   "bands": [
@@ -435,15 +435,16 @@
    "div_yield": 0.27,
    "mcap_text": "3조 7,893억",
    "roe": 9.05,
-   "op_margin": 0.08914047043306221
+   "op_margin": 8.11
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 6903.0,
-    "op_income": -2.62,
+    "op_income": -181.0,
     "net_income": -135.0,
+    "op_margin": -2.62,
     "net_margin": -1.96,
     "roe": -1.56,
     "debt_ratio": 25.17,
@@ -451,15 +452,15 @@
     "per": -123.37,
     "bps": 17813.0,
     "pbr": 1.91,
-    "dps": null,
-    "op_margin": -0.03795451253078372
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 7482.0,
-    "op_income": 1.42,
+    "op_income": 106.0,
     "net_income": 207.0,
+    "op_margin": 1.42,
     "net_margin": 2.77,
     "roe": 2.37,
     "debt_ratio": 26.67,
@@ -467,15 +468,15 @@
     "per": 52.87,
     "bps": 18240.0,
     "pbr": 1.23,
-    "dps": 50.0,
-    "op_margin": 0.018978882651697407
+    "dps": 50.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 9098.0,
-    "op_income": 8.11,
+    "op_income": 738.0,
     "net_income": 840.0,
+    "op_margin": 8.11,
     "net_margin": 9.24,
     "roe": 9.05,
     "debt_ratio": 20.06,
@@ -483,15 +484,15 @@
     "per": 39.66,
     "bps": 19936.0,
     "pbr": 3.41,
-    "dps": 200.0,
-    "op_margin": 0.08914047043306221
+    "dps": 200.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 11779.0,
-    "op_income": 14.45,
+    "op_income": 1702.0,
     "net_income": 1823.0,
+    "op_margin": 14.45,
     "net_margin": 15.47,
     "roe": 17.25,
     "debt_ratio": null,
@@ -499,8 +500,7 @@
     "per": 20.36,
     "bps": 23486.0,
     "pbr": 3.22,
-    "dps": 283.0,
-    "op_margin": 0.12267594872230239
+    "dps": 283.0
    }
   ],
   "bands": [
@@ -540,15 +540,16 @@
    "div_yield": 0.39,
    "mcap_text": "3조 9,299억",
    "roe": 8.9,
-   "op_margin": 0.5565765292727749
+   "op_margin": 21.2
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 3163.0,
-    "op_income": 9.78,
+    "op_income": 309.0,
     "net_income": 364.0,
+    "op_margin": 9.78,
     "net_margin": 11.5,
     "roe": 6.73,
     "debt_ratio": 8.75,
@@ -556,15 +557,15 @@
     "per": 51.43,
     "bps": 45930.0,
     "pbr": 3.33,
-    "dps": 450.0,
-    "op_margin": 0.3092001264622194
+    "dps": 450.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 3209.0,
-    "op_income": 9.72,
+    "op_income": 312.0,
     "net_income": 427.0,
+    "op_margin": 9.72,
     "net_margin": 13.3,
     "roe": 7.43,
     "debt_ratio": 8.29,
@@ -572,15 +573,15 @@
     "per": 40.03,
     "bps": 49352.0,
     "pbr": 2.82,
-    "dps": 500.0,
-    "op_margin": 0.3028980990962917
+    "dps": 500.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 3809.0,
-    "op_income": 21.2,
+    "op_income": 808.0,
     "net_income": 576.0,
+    "op_margin": 21.2,
     "net_margin": 15.11,
     "roe": 8.9,
     "debt_ratio": 13.06,
@@ -588,15 +589,15 @@
     "per": 58.57,
     "bps": 55838.0,
     "pbr": 4.87,
-    "dps": 1200.0,
-    "op_margin": 0.5565765292727749
+    "dps": 1200.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 5070.0,
-    "op_income": 28.21,
+    "op_income": 1431.0,
     "net_income": 1213.0,
+    "op_margin": 28.21,
     "net_margin": 23.92,
     "roe": 16.4,
     "debt_ratio": null,
@@ -604,8 +605,7 @@
     "per": 31.48,
     "bps": 64211.0,
     "pbr": 4.83,
-    "dps": 1750.0,
-    "op_margin": 0.5564102564102564
+    "dps": 1750.0
    }
   ],
   "bands": [
@@ -645,15 +645,16 @@
    "div_yield": null,
    "mcap_text": "82조 7,190억",
    "roe": -5.19,
-   "op_margin": 0.002403703985332759
+   "op_margin": 5.69
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 337455.0,
-    "op_income": 6.41,
+    "op_income": 21632.0,
     "net_income": 16380.0,
+    "op_margin": 6.41,
     "net_margin": 4.85,
     "roe": 6.35,
     "debt_ratio": 86.42,
@@ -661,15 +662,15 @@
     "per": 80.86,
     "bps": 86328.0,
     "pbr": 4.95,
-    "dps": null,
-    "op_margin": 0.001899512527596272
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 256196.0,
-    "op_income": 2.25,
+    "op_income": 5754.0,
     "net_income": 3386.0,
+    "op_margin": 2.25,
     "net_margin": 1.32,
     "roe": -4.93,
     "debt_ratio": 94.75,
@@ -677,15 +678,15 @@
     "per": -79.93,
     "bps": 90240.0,
     "pbr": 3.86,
-    "dps": null,
-    "op_margin": 0.0008782338522069041
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 236718.0,
-    "op_income": 5.69,
+    "op_income": 13461.0,
     "net_income": 808.0,
+    "op_margin": 5.69,
     "net_margin": 0.34,
     "roe": -5.19,
     "debt_ratio": 129.0,
@@ -693,15 +694,15 @@
     "per": -80.38,
     "bps": 86391.0,
     "pbr": 4.27,
-    "dps": null,
-    "op_margin": 0.002403703985332759
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 338194.0,
-    "op_income": 3.18,
+    "op_income": 10766.0,
     "net_income": -8840.0,
+    "op_margin": 3.18,
     "net_margin": -2.61,
     "roe": -5.67,
     "debt_ratio": null,
@@ -709,8 +710,7 @@
     "per": -71.42,
     "bps": 87700.0,
     "pbr": 4.02,
-    "dps": null,
-    "op_margin": 0.0009402887100303378
+    "dps": null
    }
   ],
   "bands": [
@@ -750,15 +750,16 @@
    "div_yield": null,
    "mcap_text": "36조 3,867억",
    "roe": -3.15,
-   "op_margin": -0.009783895015339158
+   "op_margin": -12.98
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 214368.0,
-    "op_income": 7.21,
+    "op_income": 15455.0,
     "net_income": 20660.0,
+    "op_margin": 7.21,
     "net_margin": 9.64,
     "roe": 11.48,
     "debt_ratio": 70.99,
@@ -766,15 +767,15 @@
     "per": 16.63,
     "bps": 269075.0,
     "pbr": 1.72,
-    "dps": 973.0,
-    "op_margin": 0.0033633751306165094
+    "dps": 973.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 165922.0,
-    "op_income": 2.19,
+    "op_income": 3633.0,
     "net_income": 5755.0,
+    "op_margin": 2.19,
     "net_margin": 3.47,
     "roe": 3.13,
     "debt_ratio": 88.24,
@@ -782,15 +783,15 @@
     "per": 29.24,
     "bps": 287318.0,
     "pbr": 0.84,
-    "dps": 973.0,
-    "op_margin": 0.0013198973011415002
+    "dps": 973.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 132667.0,
-    "op_income": -12.98,
+    "op_income": -17224.0,
     "net_income": -5849.0,
+    "op_margin": -12.98,
     "net_margin": -4.41,
     "roe": -3.15,
     "debt_ratio": 79.27,
@@ -798,15 +799,15 @@
     "per": -32.37,
     "bps": 272485.0,
     "pbr": 0.99,
-    "dps": null,
-    "op_margin": -0.009783895015339158
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 168035.0,
-    "op_income": 3.79,
+    "op_income": 6377.0,
     "net_income": 11222.0,
+    "op_margin": 3.79,
     "net_margin": 6.68,
     "roe": 3.81,
     "debt_ratio": null,
@@ -814,8 +815,7 @@
     "per": 45.08,
     "bps": 297532.0,
     "pbr": 1.58,
-    "dps": null,
-    "op_margin": 0.002255482488767221
+    "dps": null
    }
   ],
   "bands": [
@@ -855,15 +855,16 @@
    "div_yield": 0.14,
    "mcap_text": "15조 7,257억",
    "roe": 0.92,
-   "op_margin": 0.0038112090380100047
+   "op_margin": 1.12
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 47599.0,
-    "op_income": 0.75,
+    "op_income": 359.0,
     "net_income": 44.0,
+    "op_margin": 0.75,
     "net_margin": 0.09,
     "roe": 1.19,
     "debt_ratio": 142.57,
@@ -871,15 +872,15 @@
     "per": 968.71,
     "bps": 29410.0,
     "pbr": 11.83,
-    "dps": 242.0,
-    "op_margin": 0.0015756633542721484
+    "dps": 242.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 36999.0,
-    "op_income": 0.02,
+    "op_income": 7.0,
     "net_income": -2313.0,
+    "op_margin": 0.02,
     "net_margin": -6.25,
     "roe": -7.98,
     "debt_ratio": 138.89,
@@ -887,15 +888,15 @@
     "per": -51.87,
     "bps": 37162.0,
     "pbr": 3.71,
-    "dps": null,
-    "op_margin": 5.405551501391929e-05
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 29387.0,
-    "op_income": 1.12,
+    "op_income": 328.0,
     "net_income": 365.0,
+    "op_margin": 1.12,
     "net_margin": 1.24,
     "roe": 0.92,
     "debt_ratio": 102.65,
@@ -903,15 +904,15 @@
     "per": 485.02,
     "bps": 45731.0,
     "pbr": 4.09,
-    "dps": 250.0,
-    "op_margin": 0.0038112090380100047
+    "dps": 250.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 31619.0,
-    "op_income": 4.54,
+    "op_income": 1436.0,
     "net_income": 492.0,
+    "op_margin": 4.54,
     "net_margin": 1.56,
     "roe": 1.1,
     "debt_ratio": null,
@@ -919,8 +920,7 @@
     "per": 363.44,
     "bps": 45866.0,
     "pbr": 4.0,
-    "dps": 252.0,
-    "op_margin": 0.014358455359119516
+    "dps": 252.0
    }
   ],
   "bands": [
@@ -960,15 +960,16 @@
    "div_yield": 0.1,
    "mcap_text": "10조 8,270억",
    "roe": 2.29,
-   "op_margin": 0.022357402433243797
+   "op_margin": 5.66
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 69009.0,
-    "op_income": 2.26,
+    "op_income": 1560.0,
     "net_income": 547.0,
+    "op_margin": 2.26,
     "net_margin": 0.79,
     "roe": -0.64,
     "debt_ratio": 172.71,
@@ -976,15 +977,15 @@
     "per": -3173.9,
     "bps": 14043.0,
     "pbr": 20.51,
-    "dps": null,
-    "op_margin": 0.00327493515338579
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 27668.0,
-    "op_income": -1.23,
+    "op_income": -341.0,
     "net_income": -585.0,
+    "op_margin": -1.23,
     "net_margin": -2.11,
     "roe": -6.26,
     "debt_ratio": 118.7,
@@ -992,15 +993,15 @@
     "per": -109.62,
     "bps": 17517.0,
     "pbr": 6.27,
-    "dps": null,
-    "op_margin": -0.00444556888824635
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 25316.0,
-    "op_income": 5.66,
+    "op_income": 1433.0,
     "net_income": 916.0,
+    "op_margin": 5.66,
     "net_margin": 3.62,
     "roe": 2.29,
     "debt_ratio": 142.16,
@@ -1008,15 +1009,15 @@
     "per": 364.17,
     "bps": 17399.0,
     "pbr": 8.29,
-    "dps": 100.0,
-    "op_margin": 0.022357402433243797
+    "dps": 100.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 22731.0,
-    "op_income": 2.35,
+    "op_income": 535.0,
     "net_income": -29.0,
+    "op_margin": 2.35,
     "net_margin": -0.13,
     "roe": -0.63,
     "debt_ratio": null,
@@ -1024,8 +1025,7 @@
     "per": -844.2,
     "bps": 18839.0,
     "pbr": 5.27,
-    "dps": 100.0,
-    "op_margin": 0.010338304518059038
+    "dps": 100.0
    }
   ],
   "bands": [
@@ -1065,15 +1065,16 @@
    "div_yield": 0.21,
    "mcap_text": "9조 8,845억",
    "roe": -8.39,
-   "op_margin": 0.01834163492528567
+   "op_margin": 6.26
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 72602.0,
-    "op_income": 4.11,
+    "op_income": 2982.0,
     "net_income": 1353.0,
+    "op_margin": 4.11,
     "net_margin": 1.86,
     "roe": 3.43,
     "debt_ratio": 116.77,
@@ -1081,15 +1082,15 @@
     "per": 336.78,
     "bps": 12429.0,
     "pbr": 10.21,
-    "dps": null,
-    "op_margin": 0.00566100107435057
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 31279.0,
-    "op_income": -9.37,
+    "op_income": -2930.0,
     "net_income": -2954.0,
+    "op_margin": -9.37,
     "net_margin": -9.44,
     "roe": -12.57,
     "debt_ratio": 112.02,
@@ -1097,15 +1098,15 @@
     "per": -37.19,
     "bps": 11934.0,
     "pbr": 4.73,
-    "dps": 98.0,
-    "op_margin": -0.029956200645800693
+    "dps": 98.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 34130.0,
-    "op_income": 6.26,
+    "op_income": 2138.0,
     "net_income": -1055.0,
+    "op_margin": 6.26,
     "net_margin": -3.09,
     "roe": -8.39,
     "debt_ratio": 117.92,
@@ -1113,8 +1114,7 @@
     "per": -82.31,
     "bps": 14563.0,
     "pbr": 6.23,
-    "dps": 150.0,
-    "op_margin": 0.01834163492528567
+    "dps": 150.0
    },
    {
     "year": "2026.12",
@@ -1122,6 +1122,7 @@
     "revenue": null,
     "op_income": null,
     "net_income": null,
+    "op_margin": null,
     "net_margin": null,
     "roe": null,
     "debt_ratio": null,
@@ -1169,15 +1170,16 @@
    "div_yield": null,
    "mcap_text": "2조 9,906억",
    "roe": -76.95,
-   "op_margin": -0.03378347023063716
+   "op_margin": -7.28
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 46441.0,
-    "op_income": -4.79,
+    "op_income": -2223.0,
     "net_income": -1949.0,
+    "op_margin": -4.79,
     "net_margin": -4.2,
     "roe": -16.35,
     "debt_ratio": 201.94,
@@ -1185,15 +1187,15 @@
     "per": -37.97,
     "bps": 32742.0,
     "pbr": 6.23,
-    "dps": null,
-    "op_margin": -0.01031416205508064
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 19075.0,
-    "op_income": -29.29,
+    "op_income": -5587.0,
     "net_income": -3807.0,
+    "op_margin": -29.29,
     "net_margin": -19.96,
     "roe": -41.74,
     "debt_ratio": 287.07,
@@ -1201,15 +1203,15 @@
     "per": -7.78,
     "bps": 21264.0,
     "pbr": 3.81,
-    "dps": null,
-    "op_margin": -0.15355176933158585
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 21549.0,
-    "op_income": -7.28,
+    "op_income": -1569.0,
     "net_income": -5347.0,
+    "op_margin": -7.28,
     "net_margin": -24.81,
     "roe": -76.95,
     "debt_ratio": 363.06,
@@ -1217,15 +1219,15 @@
     "per": -6.61,
     "bps": 17482.0,
     "pbr": 5.45,
-    "dps": null,
-    "op_margin": -0.03378347023063716
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 33869.0,
-    "op_income": 2.7,
+    "op_income": 916.0,
     "net_income": -1004.0,
+    "op_margin": 2.7,
     "net_margin": -2.97,
     "roe": -15.08,
     "debt_ratio": null,
@@ -1233,8 +1235,7 @@
     "per": -29.28,
     "bps": 16839.0,
     "pbr": 4.32,
-    "dps": null,
-    "op_margin": 0.007971891700374975
+    "dps": null
    }
   ],
   "bands": [
@@ -1274,15 +1275,16 @@
    "div_yield": null,
    "mcap_text": "15조 8,233억",
    "roe": -14.42,
-   "op_margin": 6.974186791139296e-05
+   "op_margin": 0.56
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 772885.0,
-    "op_income": 2.46,
+    "op_income": 19039.0,
     "net_income": 5549.0,
+    "op_margin": 2.46,
     "net_margin": 0.72,
     "roe": 1.22,
     "debt_ratio": 169.27,
@@ -1290,15 +1292,15 @@
     "per": 53.47,
     "bps": 230169.0,
     "pbr": 0.61,
-    "dps": null,
-    "op_margin": 0.0003182879729843379
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 742696.0,
-    "op_income": 0.48,
+    "op_income": 3557.0,
     "net_income": -23725.0,
+    "op_margin": 0.48,
     "net_margin": -3.19,
     "roe": -9.65,
     "debt_ratio": 178.77,
@@ -1306,15 +1308,15 @@
     "per": -5.27,
     "bps": 165656.0,
     "pbr": 0.68,
-    "dps": 2000.0,
-    "op_margin": 6.462940422460872e-05
+    "dps": 2000.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 802961.0,
-    "op_income": 0.56,
+    "op_income": 4487.0,
     "net_income": -54364.0,
+    "op_margin": 0.56,
     "net_margin": -6.77,
     "roe": -14.42,
     "debt_ratio": 190.2,
@@ -1322,15 +1324,15 @@
     "per": -4.81,
     "bps": 129848.0,
     "pbr": 0.78,
-    "dps": null,
-    "op_margin": 6.974186791139296e-05
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 1098337.0,
-    "op_income": 10.64,
+    "op_income": 116904.0,
     "net_income": 50404.0,
+    "op_margin": 10.64,
     "net_margin": 4.59,
     "roe": 17.6,
     "debt_ratio": null,
@@ -1338,8 +1340,7 @@
     "per": 3.51,
     "bps": 170014.0,
     "pbr": 0.54,
-    "dps": 3000.0,
-    "op_margin": 0.0009687372819089223
+    "dps": 3000.0
    }
   ],
   "bands": [
@@ -1379,15 +1380,16 @@
    "div_yield": 1.21,
    "mcap_text": "10조 6,728억",
    "roe": 2.01,
-   "op_margin": 0.00020147750167897916
+   "op_margin": 0.69
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 357267.0,
-    "op_income": 3.79,
+    "op_income": 13546.0,
     "net_income": 9488.0,
+    "op_margin": 3.79,
     "net_margin": 2.66,
     "roe": 10.83,
     "debt_ratio": 138.74,
@@ -1395,15 +1397,15 @@
     "per": 8.55,
     "bps": 77629.0,
     "pbr": 0.9,
-    "dps": 1700.0,
-    "op_margin": 0.0010608312550557427
+    "dps": 1700.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 366370.0,
-    "op_income": 1.15,
+    "op_income": 4222.0,
     "net_income": -1930.0,
+    "op_margin": 1.15,
     "net_margin": -0.53,
     "roe": -2.18,
     "debt_ratio": 181.19,
@@ -1411,15 +1413,15 @@
     "per": -33.1,
     "bps": 74692.0,
     "pbr": 0.73,
-    "dps": 125.0,
-    "op_margin": 0.00031389032944837184
+    "dps": 125.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 342470.0,
-    "op_income": 0.69,
+    "op_income": 2356.0,
     "net_income": 1770.0,
+    "op_margin": 0.69,
     "net_margin": 0.52,
     "roe": 2.01,
     "debt_ratio": 198.82,
@@ -1427,15 +1429,15 @@
     "per": 54.69,
     "bps": 76339.0,
     "pbr": 1.09,
-    "dps": 330.0,
-    "op_margin": 0.00020147750167897916
+    "dps": 330.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 441734.0,
-    "op_income": 10.81,
+    "op_income": 47766.0,
     "net_income": 35183.0,
+    "op_margin": 10.81,
     "net_margin": 7.96,
     "roe": 33.58,
     "debt_ratio": null,
@@ -1443,8 +1445,7 @@
     "per": 3.09,
     "bps": 103669.0,
     "pbr": 0.9,
-    "dps": 5107.0,
-    "op_margin": 0.0024471740911951537
+    "dps": 5107.0
    }
   ],
   "bands": [
@@ -1484,15 +1485,16 @@
    "div_yield": 5.9,
    "mcap_text": "17조 4,293억",
    "roe": 19.4,
-   "op_margin": 0.0014215436218878716
+   "op_margin": 13.85
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 882195.0,
-    "op_income": -5.15,
+    "op_income": -45416.0,
     "net_income": -47161.0,
+    "op_margin": -5.15,
     "net_margin": -5.35,
     "roe": -12.63,
     "debt_ratio": 543.28,
@@ -1500,15 +1502,15 @@
     "per": -2.52,
     "bps": 55837.0,
     "pbr": 0.34,
-    "dps": null,
-    "op_margin": -0.0005837711617046119
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 933989.0,
-    "op_income": 8.96,
+    "op_income": 83647.0,
     "net_income": 36220.0,
+    "op_margin": 8.96,
     "net_margin": 3.88,
     "roe": 9.22,
     "debt_ratio": 496.69,
@@ -1516,15 +1518,15 @@
     "per": 3.69,
     "bps": 62177.0,
     "pbr": 0.32,
-    "dps": 213.0,
-    "op_margin": 0.0009593260734334131
+    "dps": 213.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 974293.0,
-    "op_income": 13.85,
+    "op_income": 134906.0,
     "net_income": 86667.0,
+    "op_margin": 13.85,
     "net_margin": 8.89,
     "roe": 19.4,
     "debt_ratio": 416.85,
@@ -1532,15 +1534,15 @@
     "per": 3.55,
     "bps": 75035.0,
     "pbr": 0.63,
-    "dps": 1542.0,
-    "op_margin": 0.0014215436218878716
+    "dps": 1542.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 967515.0,
-    "op_income": 6.48,
+    "op_income": 62689.0,
     "net_income": 28754.0,
+    "op_margin": 6.48,
     "net_margin": 2.97,
     "roe": 5.77,
     "debt_ratio": null,
@@ -1548,8 +1550,7 @@
     "per": 5.91,
     "bps": 78403.0,
     "pbr": 0.33,
-    "dps": 745.0,
-    "op_margin": 0.000669757058030108
+    "dps": 745.0
    }
   ],
   "bands": [
@@ -1589,15 +1590,16 @@
    "div_yield": null,
    "mcap_text": "33조 5,013억",
    "roe": 1.11,
-   "op_margin": 0.0026204866953141942
+   "op_margin": 4.47
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 175899.0,
-    "op_income": 8.34,
+    "op_income": 14673.0,
     "net_income": 5175.0,
+    "op_margin": 8.34,
     "net_margin": 2.94,
     "roe": 0.78,
     "debt_ratio": 127.28,
@@ -1605,15 +1607,15 @@
     "per": 183.04,
     "bps": 11113.0,
     "pbr": 1.43,
-    "dps": null,
-    "op_margin": 0.004741357256152679
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 162331.0,
-    "op_income": 6.27,
+    "op_income": 10176.0,
     "net_income": 3947.0,
+    "op_margin": 6.27,
     "net_margin": 2.43,
     "roe": 1.52,
     "debt_ratio": 125.66,
@@ -1621,15 +1623,15 @@
     "per": 100.95,
     "bps": 11705.0,
     "pbr": 1.5,
-    "dps": null,
-    "op_margin": 0.0038624785161183012
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 170579.0,
-    "op_income": 4.47,
+    "op_income": 7627.0,
     "net_income": 2052.0,
+    "op_margin": 4.47,
     "net_margin": 1.2,
     "roe": 1.11,
     "debt_ratio": 129.1,
@@ -1637,15 +1639,15 @@
     "per": 569.06,
     "bps": 12156.0,
     "pbr": 6.19,
-    "dps": null,
-    "op_margin": 0.0026204866953141942
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 184551.0,
-    "op_income": 6.07,
+    "op_income": 11200.0,
     "net_income": 4763.0,
+    "op_margin": 6.07,
     "net_margin": 2.58,
     "roe": 3.33,
     "debt_ratio": null,
@@ -1653,8 +1655,7 @@
     "per": 122.28,
     "bps": 12621.0,
     "pbr": 3.99,
-    "dps": null,
-    "op_margin": 0.0032890637276416818
+    "dps": null
    }
   ],
   "bands": [
@@ -1694,15 +1695,16 @@
    "div_yield": 1.66,
    "mcap_text": "20조 6,190억",
    "roe": 41.5,
-   "op_margin": 0.059811251378845444
+   "op_margin": 24.4
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 27028.0,
-    "op_income": 11.66,
+    "op_income": 3152.0,
     "net_income": 2595.0,
+    "op_margin": 11.66,
     "net_margin": 9.6,
     "roe": 27.71,
     "debt_ratio": 175.31,
@@ -1710,15 +1712,15 @@
     "per": 11.43,
     "bps": 29121.0,
     "pbr": 2.82,
-    "dps": 1000.0,
-    "op_margin": 0.04314044694391002
+    "dps": 1000.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 33223.0,
-    "op_income": 20.14,
+    "op_income": 6690.0,
     "net_income": 4984.0,
+    "op_margin": 20.14,
     "net_margin": 15.0,
     "roe": 39.34,
     "debt_ratio": 151.78,
@@ -1726,15 +1728,15 @@
     "per": 27.45,
     "bps": 41725.0,
     "pbr": 9.16,
-    "dps": 5350.0,
-    "op_margin": 0.0606206543659513
+    "dps": 5350.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 40795.0,
-    "op_income": 24.4,
+    "op_income": 9953.0,
     "net_income": 7318.0,
+    "op_margin": 24.4,
     "net_margin": 17.94,
     "roe": 41.5,
     "debt_ratio": 134.63,
@@ -1742,15 +1744,15 @@
     "per": 38.08,
     "bps": 56366.0,
     "pbr": 13.73,
-    "dps": 7100.0,
-    "op_margin": 0.059811251378845444
+    "dps": 7100.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 46400.0,
-    "op_income": 25.26,
+    "op_income": 11722.0,
     "net_income": 8650.0,
+    "op_margin": 25.26,
     "net_margin": 18.64,
     "roe": 37.06,
     "debt_ratio": null,
@@ -1758,8 +1760,7 @@
     "per": 22.93,
     "bps": 73059.0,
     "pbr": 7.51,
-    "dps": 8299.0,
-    "op_margin": 0.0544396551724138
+    "dps": 8299.0
    }
   ],
   "bands": [
@@ -1799,15 +1800,16 @@
    "div_yield": 0.39,
    "mcap_text": "23조 5,800억",
    "roe": 14.67,
-   "op_margin": 0.01729832051230416
+   "op_margin": 8.59
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 42305.0,
-    "op_income": 7.68,
+    "op_income": 3249.0,
     "net_income": 2077.0,
+    "op_margin": 7.68,
     "net_margin": 4.91,
     "roe": 12.61,
     "debt_ratio": 116.52,
@@ -1815,15 +1817,15 @@
     "per": 10.66,
     "bps": 11669.0,
     "pbr": 1.25,
-    "dps": 560.0,
-    "op_margin": 0.018153882519796712
+    "dps": 560.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 45518.0,
-    "op_income": 8.56,
+    "op_income": 3897.0,
     "net_income": 2422.0,
+    "op_margin": 8.56,
     "net_margin": 5.32,
     "roe": 13.44,
     "debt_ratio": 137.3,
@@ -1831,15 +1833,15 @@
     "per": 20.21,
     "bps": 12382.0,
     "pbr": 2.6,
-    "dps": 580.0,
-    "op_margin": 0.01880574717694099
+    "dps": 580.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 49658.0,
-    "op_income": 8.59,
+    "op_income": 4264.0,
     "net_income": 2843.0,
+    "op_margin": 8.59,
     "net_margin": 5.72,
     "roe": 14.67,
     "debt_ratio": 131.48,
@@ -1847,15 +1849,15 @@
     "per": 48.15,
     "bps": 13920.0,
     "pbr": 6.61,
-    "dps": 600.0,
-    "op_margin": 0.01729832051230416
+    "dps": 600.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 67933.0,
-    "op_income": 11.43,
+    "op_income": 7762.0,
     "net_income": 5573.0,
+    "op_margin": 11.43,
     "net_margin": 8.2,
     "roe": 24.57,
     "debt_ratio": null,
@@ -1863,8 +1865,7 @@
     "per": 41.54,
     "bps": 16683.0,
     "pbr": 9.29,
-    "dps": 1130.0,
-    "op_margin": 0.01682540149853532
+    "dps": 1130.0
    }
   ],
   "bands": [
@@ -1904,15 +1905,16 @@
    "div_yield": 3.67,
    "mcap_text": "65조 1,093억",
    "roe": 8.41,
-   "op_margin": 0.0003307302642352265
+   "op_margin": 6.16
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 1626636.0,
-    "op_income": 9.3,
+    "op_income": 151269.0,
     "net_income": 122723.0,
+    "op_margin": 9.3,
     "net_margin": 7.54,
     "roe": 13.68,
     "debt_ratio": 177.44,
@@ -1920,15 +1922,15 @@
     "per": 4.67,
     "bps": 351861.0,
     "pbr": 0.58,
-    "dps": 11400.0,
-    "op_margin": 0.0005717320900312056
+    "dps": 11400.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 1752312.0,
-    "op_income": 8.13,
+    "op_income": 142396.0,
     "net_income": 132299.0,
+    "op_margin": 8.13,
     "net_margin": 7.55,
     "roe": 12.43,
     "debt_ratio": 182.52,
@@ -1936,15 +1938,15 @@
     "per": 4.6,
     "bps": 413568.0,
     "pbr": 0.51,
-    "dps": 12000.0,
-    "op_margin": 0.00046395847314861745
+    "dps": 12000.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 1862545.0,
-    "op_income": 6.16,
+    "op_income": 114679.0,
     "net_income": 103648.0,
+    "op_margin": 6.16,
     "net_margin": 5.56,
     "roe": 8.41,
     "debt_ratio": 188.95,
@@ -1952,15 +1954,15 @@
     "per": 8.39,
     "bps": 439541.0,
     "pbr": 0.67,
-    "dps": 10000.0,
-    "op_margin": 0.0003307302642352265
+    "dps": 10000.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 1885324.0,
-    "op_income": 5.56,
+    "op_income": 104768.0,
     "net_income": 96847.0,
+    "op_margin": 5.56,
     "net_margin": 5.14,
     "roe": 7.32,
     "debt_ratio": null,
@@ -1968,8 +1970,7 @@
     "per": 8.29,
     "bps": 464301.0,
     "pbr": 0.59,
-    "dps": 10250.0,
-    "op_margin": 0.0002949095221829245
+    "dps": 10250.0
    }
   ],
   "bands": [
@@ -2009,15 +2010,16 @@
    "div_yield": 7.06,
    "mcap_text": "40조 6,420억",
    "roe": 12.92,
-   "op_margin": 0.0006965075621446825
+   "op_margin": 7.95
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 998084.0,
-    "op_income": 11.63,
+    "op_income": 116079.0,
     "net_income": 87778.0,
+    "op_margin": 11.63,
     "net_margin": 8.79,
     "roe": 20.44,
     "debt_ratio": 73.18,
@@ -2025,15 +2027,15 @@
     "per": 4.59,
     "bps": 117495.0,
     "pbr": 0.85,
-    "dps": 5600.0,
-    "op_margin": 0.001165232585634075
+    "dps": 5600.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 1074488.0,
-    "op_income": 11.79,
+    "op_income": 126671.0,
     "net_income": 97750.0,
+    "op_margin": 11.79,
     "net_margin": 9.1,
     "roe": 19.09,
     "debt_ratio": 66.11,
@@ -2041,15 +2043,15 @@
     "per": 4.12,
     "bps": 141812.0,
     "pbr": 0.71,
-    "dps": 6500.0,
-    "op_margin": 0.0010972667912531363
+    "dps": 6500.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 1141409.0,
-    "op_income": 7.95,
+    "op_income": 90781.0,
     "net_income": 75542.0,
+    "op_margin": 7.95,
     "net_margin": 6.62,
     "roe": 12.92,
     "debt_ratio": 61.76,
@@ -2057,15 +2059,15 @@
     "per": 6.37,
     "bps": 157456.0,
     "pbr": 0.77,
-    "dps": 6800.0,
-    "op_margin": 0.0006965075621446825
+    "dps": 6800.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 1252402.0,
-    "op_income": 6.8,
+    "op_income": 85109.0,
     "net_income": 69514.0,
+    "op_margin": 6.8,
     "net_margin": 5.55,
     "roe": 10.91,
     "debt_ratio": null,
@@ -2073,8 +2075,7 @@
     "per": 5.41,
     "bps": 169589.0,
     "pbr": 0.57,
-    "dps": 6498.0,
-    "op_margin": 0.0005429566544927268
+    "dps": 6498.0
    }
   ],
   "bands": [
@@ -2114,15 +2115,16 @@
    "div_yield": 1.58,
    "mcap_text": "40조 2,845억",
    "roe": 7.68,
-   "op_margin": 0.0008982609079797965
+   "op_margin": 5.49
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 592544.0,
-    "op_income": 3.87,
+    "op_income": 22953.0,
     "net_income": 34233.0,
+    "op_margin": 3.87,
     "net_margin": 5.78,
     "roe": 8.73,
     "debt_ratio": 44.1,
@@ -2130,15 +2132,15 @@
     "per": 6.52,
     "bps": 448144.0,
     "pbr": 0.53,
-    "dps": 4500.0,
-    "op_margin": 0.0006531160555165523
+    "dps": 4500.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 572370.0,
-    "op_income": 5.37,
+    "op_income": 30735.0,
     "net_income": 40602.0,
+    "op_margin": 5.37,
     "net_margin": 7.09,
     "roe": 9.35,
     "debt_ratio": 44.41,
@@ -2146,15 +2148,15 @@
     "per": 5.44,
     "bps": 509212.0,
     "pbr": 0.46,
-    "dps": 6000.0,
-    "op_margin": 0.0009382043084019078
+    "dps": 6000.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 611181.0,
-    "op_income": 5.49,
+    "op_income": 33575.0,
     "net_income": 36647.0,
+    "op_margin": 5.49,
     "net_margin": 6.0,
     "roe": 7.68,
     "debt_ratio": 43.05,
@@ -2162,15 +2164,15 @@
     "per": 9.4,
     "bps": 551325.0,
     "pbr": 0.68,
-    "dps": 6500.0,
-    "op_margin": 0.0008982609079797965
+    "dps": 6500.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 641795.0,
-    "op_income": 5.81,
+    "op_income": 37312.0,
     "net_income": 36735.0,
+    "op_margin": 5.81,
     "net_margin": 5.72,
     "roe": 7.19,
     "debt_ratio": null,
@@ -2178,8 +2180,7 @@
     "per": 10.21,
     "bps": 591337.0,
     "pbr": 0.7,
-    "dps": 6957.0,
-    "op_margin": 0.0009052734907563941
+    "dps": 6957.0
    }
   ],
   "bands": [
@@ -2219,15 +2220,16 @@
    "div_yield": null,
    "mcap_text": "66조 5,771억",
    "roe": 19.44,
-   "op_margin": 0.09964889181479043
+   "op_margin": 45.41
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 36946.0,
-    "op_income": 30.14,
+    "op_income": 11137.0,
     "net_income": 8577.0,
+    "op_margin": 30.14,
     "net_margin": 23.21,
     "roe": 9.12,
     "debt_ratio": 63.23,
@@ -2235,15 +2237,15 @@
     "per": 92.88,
     "bps": 136967.0,
     "pbr": 8.17,
-    "dps": null,
-    "op_margin": 0.08157852000216533
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 34971.0,
-    "op_income": 37.78,
+    "op_income": 13214.0,
     "net_income": 10833.0,
+    "op_margin": 37.78,
     "net_margin": 30.98,
     "roe": 10.45,
     "debt_ratio": 58.98,
@@ -2251,15 +2253,15 @@
     "per": 91.82,
     "bps": 151933.0,
     "pbr": 9.19,
-    "dps": null,
-    "op_margin": 0.10803236967773298
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 45570.0,
-    "op_income": 45.41,
+    "op_income": 20692.0,
     "net_income": 17844.0,
+    "op_margin": 45.41,
     "net_margin": 39.16,
     "roe": 19.44,
     "debt_ratio": 48.44,
@@ -2267,15 +2269,15 @@
     "per": 63.83,
     "bps": 159796.0,
     "pbr": 10.53,
-    "dps": null,
-    "op_margin": 0.09964889181479043
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 55242.0,
-    "op_income": 44.38,
+    "op_income": 24517.0,
     "net_income": 18328.0,
+    "op_margin": 44.38,
     "net_margin": 33.18,
     "roe": 20.48,
     "debt_ratio": null,
@@ -2283,8 +2285,7 @@
     "per": 35.16,
     "bps": 216339.0,
     "pbr": 6.37,
-    "dps": null,
-    "op_margin": 0.08033742442344594
+    "dps": null
    }
   ],
   "bands": [
@@ -2324,15 +2325,16 @@
    "div_yield": 0.34,
    "mcap_text": "48조 1,668억",
    "roe": 5.94,
-   "op_margin": 0.06743543543543544
+   "op_margin": 28.07
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 21764.0,
-    "op_income": 29.93,
+    "op_income": 6515.0,
     "net_income": 5397.0,
+    "op_margin": 29.93,
     "net_margin": 24.8,
     "roe": 5.07,
     "debt_ratio": 16.53,
@@ -2340,15 +2342,15 @@
     "per": 55.43,
     "bps": 70023.0,
     "pbr": 2.52,
-    "dps": 438.0,
-    "op_margin": 0.1375206763462599
+    "dps": 438.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 35573.0,
-    "op_income": 13.83,
+    "op_income": 4920.0,
     "net_income": 4189.0,
+    "op_margin": 13.83,
     "net_margin": 11.77,
     "roe": 2.46,
     "debt_ratio": 19.77,
@@ -2356,15 +2358,15 @@
     "per": 101.07,
     "bps": 73962.0,
     "pbr": 2.33,
-    "dps": 657.0,
-    "op_margin": 0.03887780057909088
+    "dps": 657.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 41625.0,
-    "op_income": 28.07,
+    "op_income": 11685.0,
     "net_income": 10315.0,
+    "op_margin": 28.07,
     "net_margin": 24.78,
     "roe": 5.94,
     "debt_ratio": 28.71,
@@ -2372,15 +2374,15 @@
     "per": 40.71,
     "bps": 74822.0,
     "pbr": 2.31,
-    "dps": 715.0,
-    "op_margin": 0.06743543543543544
+    "dps": 715.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 57761.0,
-    "op_income": 32.95,
+    "op_income": 19034.0,
     "net_income": 13712.0,
+    "op_margin": 32.95,
     "net_margin": 23.74,
     "roe": 7.68,
     "debt_ratio": null,
@@ -2388,8 +2390,7 @@
     "per": 36.43,
     "bps": 80708.0,
     "pbr": 2.62,
-    "dps": 724.0,
-    "op_margin": 0.057045411263655414
+    "dps": 724.0
    }
   ],
   "bands": [
@@ -2429,15 +2430,16 @@
    "div_yield": 0.16,
    "mcap_text": "12조 7,636억",
    "roe": 39.42,
-   "op_margin": 2.2936544696618806
+   "op_margin": 49.52
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 965.0,
-    "op_income": -10.09,
+    "op_income": -97.0,
     "net_income": -36.0,
+    "op_margin": -10.09,
     "net_margin": -3.71,
     "roe": -2.27,
     "debt_ratio": 73.23,
@@ -2445,15 +2447,15 @@
     "per": -1535.17,
     "bps": 2150.0,
     "pbr": 35.25,
-    "dps": null,
-    "op_margin": -1.0455958549222797
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 1029.0,
-    "op_income": 24.7,
+    "op_income": 254.0,
     "net_income": 607.0,
+    "op_margin": 24.7,
     "net_margin": 59.01,
     "roe": 29.52,
     "debt_ratio": 49.23,
@@ -2461,15 +2463,15 @@
     "per": 264.24,
     "bps": 3949.0,
     "pbr": 60.31,
-    "dps": null,
-    "op_margin": 2.4003887269193394
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 2159.0,
-    "op_income": 49.52,
+    "op_income": 1069.0,
     "net_income": 1452.0,
+    "op_margin": 49.52,
     "net_margin": 67.25,
     "roe": 39.42,
     "debt_ratio": 53.76,
@@ -2477,15 +2479,15 @@
     "per": 170.74,
     "bps": 6352.0,
     "pbr": 54.45,
-    "dps": 285.0,
-    "op_margin": 2.2936544696618806
+    "dps": 285.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 4507.0,
-    "op_income": 65.66,
+    "op_income": 2959.0,
     "net_income": 2831.0,
+    "op_margin": 65.66,
     "net_margin": 62.82,
     "roe": 47.55,
     "debt_ratio": null,
@@ -2493,8 +2495,7 @@
     "per": 46.35,
     "bps": 10131.0,
     "pbr": 18.0,
-    "dps": 337.0,
-    "op_margin": 1.4568449079210117
+    "dps": 337.0
    }
   ],
   "bands": [
@@ -2534,15 +2535,16 @@
    "div_yield": 0.8,
    "mcap_text": "5조 5,580억",
    "roe": 8.81,
-   "op_margin": 0.021814689472240006
+   "op_margin": 4.77
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 18590.0,
-    "op_income": 3.07,
+    "op_income": 570.0,
     "net_income": 1342.0,
+    "op_margin": 3.07,
     "net_margin": 7.22,
     "roe": 6.75,
     "debt_ratio": 33.88,
@@ -2550,15 +2552,15 @@
     "per": 41.11,
     "bps": 27358.0,
     "pbr": 2.51,
-    "dps": 430.0,
-    "op_margin": 0.016514254975793438
+    "dps": 430.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 20678.0,
-    "op_income": 2.65,
+    "op_income": 549.0,
     "net_income": 552.0,
+    "op_margin": 2.65,
     "net_margin": 2.67,
     "roe": 3.4,
     "debt_ratio": 36.8,
@@ -2566,15 +2568,15 @@
     "per": 137.59,
     "bps": 28030.0,
     "pbr": 4.26,
-    "dps": 500.0,
-    "op_margin": 0.012815552761388915
+    "dps": 500.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 21866.0,
-    "op_income": 4.77,
+    "op_income": 1044.0,
     "net_income": 1853.0,
+    "op_margin": 4.77,
     "net_margin": 8.48,
     "roe": 8.81,
     "debt_ratio": 36.35,
@@ -2582,15 +2584,15 @@
     "per": 47.05,
     "bps": 30855.0,
     "pbr": 3.64,
-    "dps": 600.0,
-    "op_margin": 0.021814689472240006
+    "dps": 600.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 23476.0,
-    "op_income": 5.86,
+    "op_income": 1376.0,
     "net_income": 1483.0,
+    "op_margin": 5.86,
     "net_margin": 6.32,
     "roe": 6.66,
     "debt_ratio": null,
@@ -2598,8 +2600,7 @@
     "per": 37.09,
     "bps": 32564.0,
     "pbr": 2.3,
-    "dps": 600.0,
-    "op_margin": 0.02496166297495315
+    "dps": 600.0
    }
   ],
   "bands": [
@@ -2639,15 +2640,16 @@
    "div_yield": 3.69,
    "mcap_text": "49조 5,853억",
    "roe": 9.98,
-   "op_margin": 0.0012913836763686637
+   "op_margin": 10.49
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 775064.0,
-    "op_income": 8.24,
+    "op_income": 63850.0,
     "net_income": 45263.0,
+    "op_margin": 8.24,
     "net_margin": 5.84,
     "roe": 8.39,
     "debt_ratio": 1120.62,
@@ -2655,15 +2657,15 @@
     "per": 4.77,
     "bps": 149718.0,
     "pbr": 0.36,
-    "dps": 3060.0,
-    "op_margin": 0.0010631380118287005
+    "dps": 3060.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 850764.0,
-    "op_income": 9.46,
+    "op_income": 80453.0,
     "net_income": 50286.0,
+    "op_margin": 9.46,
     "net_margin": 5.91,
     "roe": 8.86,
     "debt_ratio": 1166.98,
@@ -2671,15 +2673,15 @@
     "per": 6.52,
     "bps": 154949.0,
     "pbr": 0.54,
-    "dps": 3174.0,
-    "op_margin": 0.0011119417370739713
+    "dps": 3174.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 812307.0,
-    "op_income": 10.49,
+    "op_income": 85177.0,
     "net_income": 58407.0,
+    "op_margin": 10.49,
     "net_margin": 7.19,
     "roe": 9.98,
     "debt_ratio": 1211.73,
@@ -2687,15 +2689,15 @@
     "per": 8.25,
     "bps": 164669.0,
     "pbr": 0.76,
-    "dps": 4367.0,
-    "op_margin": 0.0012913836763686637
+    "dps": 4367.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": null,
-    "op_income": null,
+    "op_income": 92599.0,
     "net_income": 67572.0,
+    "op_margin": null,
     "net_margin": null,
     "roe": 11.09,
     "debt_ratio": null,
@@ -2743,15 +2745,16 @@
    "div_yield": 3.75,
    "mcap_text": "38조 6,994억",
    "roe": 8.72,
-   "op_margin": 0.0034216108944090874
+   "op_margin": 15.5
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 613326.0,
-    "op_income": 9.95,
+    "op_income": 61009.0,
     "net_income": 44780.0,
+    "op_margin": 9.95,
     "net_margin": 7.3,
     "roe": 8.36,
     "debt_ratio": 1128.29,
@@ -2759,15 +2762,15 @@
     "per": 4.78,
     "bps": 104769.0,
     "pbr": 0.38,
-    "dps": 2100.0,
-    "op_margin": 0.0016223020057848517
+    "dps": 2100.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 740643.0,
-    "op_income": 8.72,
+    "op_income": 64587.0,
     "net_income": 45582.0,
+    "op_margin": 8.72,
     "net_margin": 6.15,
     "roe": 8.11,
     "debt_ratio": 1157.65,
@@ -2775,15 +2778,15 @@
     "per": 5.45,
     "bps": 112364.0,
     "pbr": 0.42,
-    "dps": 2160.0,
-    "op_margin": 0.0011773553520387015
+    "dps": 2160.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 453003.0,
-    "op_income": 15.5,
+    "op_income": 70234.0,
     "net_income": 50845.0,
+    "op_margin": 15.5,
     "net_margin": 11.22,
     "roe": 8.72,
     "debt_ratio": 1201.94,
@@ -2791,15 +2794,15 @@
     "per": 7.62,
     "bps": 121468.0,
     "pbr": 0.63,
-    "dps": 2590.0,
-    "op_margin": 0.0034216108944090874
+    "dps": 2590.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": null,
-    "op_income": null,
+    "op_income": 77540.0,
     "net_income": 59401.0,
+    "op_margin": null,
     "net_margin": null,
     "roe": 9.81,
     "debt_ratio": null,
@@ -2847,15 +2850,16 @@
    "div_yield": 4.41,
    "mcap_text": "29조 7,069억",
    "roe": 9.17,
-   "op_margin": 0.001125557702237771
+   "op_margin": 7.76
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 696936.0,
-    "op_income": 6.73,
+    "op_income": 46934.0,
     "net_income": 34684.0,
+    "op_margin": 6.73,
     "net_margin": 4.98,
     "roe": 9.01,
     "debt_ratio": 1373.12,
@@ -2863,15 +2867,15 @@
     "per": 3.74,
     "bps": 136601.0,
     "pbr": 0.32,
-    "dps": 3400.0,
-    "op_margin": 0.0009656553829906909
+    "dps": 3400.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 816143.0,
-    "op_income": 5.95,
+    "op_income": 48552.0,
     "net_income": 37685.0,
+    "op_margin": 5.95,
     "net_margin": 4.62,
     "roe": 9.11,
     "debt_ratio": 1363.73,
@@ -2879,15 +2883,15 @@
     "per": 4.41,
     "bps": 151798.0,
     "pbr": 0.37,
-    "dps": 3600.0,
-    "op_margin": 0.0007290389061720802
+    "dps": 3600.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 689436.0,
-    "op_income": 7.76,
+    "op_income": 53509.0,
     "net_income": 40366.0,
+    "op_margin": 7.76,
     "net_margin": 5.85,
     "roe": 9.17,
     "debt_ratio": 1377.89,
@@ -2895,15 +2899,15 @@
     "per": 6.67,
     "bps": 164776.0,
     "pbr": 0.57,
-    "dps": 4105.0,
-    "op_margin": 0.001125557702237771
+    "dps": 4105.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": null,
-    "op_income": null,
+    "op_income": 59116.0,
     "net_income": 44731.0,
+    "op_margin": null,
     "net_margin": null,
     "roe": 9.63,
     "debt_ratio": null,
@@ -2951,15 +2955,16 @@
    "div_yield": 4.91,
    "mcap_text": "21조 6,598억",
    "roe": 8.91,
-   "op_margin": 0.0021300459223459866
+   "op_margin": 8.85
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 419863.0,
-    "op_income": 8.33,
+    "op_income": 34990.0,
     "net_income": 26269.0,
+    "op_margin": 8.33,
     "net_margin": 6.26,
     "roe": 8.29,
     "debt_ratio": 1391.14,
@@ -2967,15 +2972,15 @@
     "per": 3.84,
     "bps": 42116.0,
     "pbr": 0.31,
-    "dps": 1000.0,
-    "op_margin": 0.0019839804888737516
+    "dps": 1000.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 466167.0,
-    "op_income": 9.13,
+    "op_income": 42552.0,
     "net_income": 31715.0,
+    "op_margin": 9.13,
     "net_margin": 6.8,
     "roe": 9.38,
     "debt_ratio": 1364.69,
@@ -2983,15 +2988,15 @@
     "per": 3.71,
     "bps": 45919.0,
     "pbr": 0.33,
-    "dps": 1200.0,
-    "op_margin": 0.0019585255927596764
+    "dps": 1200.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 415484.0,
-    "op_income": 8.85,
+    "op_income": 36748.0,
     "net_income": 32275.0,
+    "op_margin": 8.85,
     "net_margin": 7.77,
     "roe": 8.91,
     "debt_ratio": 1488.67,
@@ -2999,15 +3004,15 @@
     "per": 6.63,
     "bps": 49068.0,
     "pbr": 0.57,
-    "dps": 1360.0,
-    "op_margin": 0.0021300459223459866
+    "dps": 1360.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": null,
-    "op_income": null,
+    "op_income": 43787.0,
     "net_income": 33647.0,
+    "op_margin": null,
     "net_margin": null,
     "roe": 8.64,
     "debt_ratio": null,
@@ -3055,15 +3060,16 @@
    "div_yield": 6.18,
    "mcap_text": "18조 6,487억",
    "roe": 17.78,
-   "op_margin": 0.0043563668435048705
+   "op_margin": 13.04
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 212962.0,
-    "op_income": 1.32,
+    "op_income": 2823.0,
     "net_income": 1449.0,
+    "op_margin": 1.32,
     "net_margin": 0.68,
     "roe": 2.26,
     "debt_ratio": 160.65,
@@ -3071,15 +3077,15 @@
     "per": 38.59,
     "bps": 140052.0,
     "pbr": 0.86,
-    "dps": null,
-    "op_margin": 0.0006198288896610663
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 255386.0,
-    "op_income": 5.62,
+    "op_income": 14341.0,
     "net_income": 14546.0,
+    "op_margin": 5.62,
     "net_margin": 5.7,
     "roe": 11.16,
     "debt_ratio": 159.39,
@@ -3087,15 +3093,15 @@
     "per": 13.76,
     "bps": 156961.0,
     "pbr": 1.45,
-    "dps": 5100.0,
-    "op_margin": 0.0022005904787263204
+    "dps": 5100.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 299332.0,
-    "op_income": 13.04,
+    "op_income": 39045.0,
     "net_income": 29284.0,
+    "op_margin": 13.04,
     "net_margin": 9.78,
     "roe": 17.78,
     "debt_ratio": 133.86,
@@ -3103,15 +3109,15 @@
     "per": 13.28,
     "bps": 187883.0,
     "pbr": 2.17,
-    "dps": 12300.0,
-    "op_margin": 0.0043563668435048705
+    "dps": 12300.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 343289.0,
-    "op_income": 17.66,
+    "op_income": 60620.0,
     "net_income": 48216.0,
+    "op_margin": 17.66,
     "net_margin": 14.04,
     "roe": 25.54,
     "debt_ratio": null,
@@ -3119,8 +3125,7 @@
     "per": 4.76,
     "bps": 227585.0,
     "pbr": 1.11,
-    "dps": 18882.0,
-    "op_margin": 0.005144353591288973
+    "dps": 18882.0
    }
   ],
   "bands": [
@@ -3160,15 +3165,16 @@
    "div_yield": null,
    "mcap_text": "16조 254억",
    "roe": 22.59,
-   "op_margin": 0.007142019008878633
+   "op_margin": 9.13
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 74083.0,
-    "op_income": -2.65,
+    "op_income": -1965.0,
     "net_income": 1600.0,
+    "op_margin": -2.65,
     "net_margin": 2.16,
     "roe": 6.33,
     "debt_ratio": 223.38,
@@ -3176,15 +3182,15 @@
     "per": 33.15,
     "bps": 14061.0,
     "pbr": 1.79,
-    "dps": null,
-    "op_margin": -0.0035770689631899355
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 107760.0,
-    "op_income": 2.21,
+    "op_income": 2379.0,
     "net_income": 5282.0,
+    "op_margin": 2.21,
     "net_margin": 4.9,
     "roe": 11.52,
     "debt_ratio": 266.9,
@@ -3192,15 +3198,15 @@
     "per": 21.67,
     "bps": 15857.0,
     "pbr": 2.36,
-    "dps": null,
-    "op_margin": 0.002050853749072012
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 127835.0,
-    "op_income": 9.13,
+    "op_income": 11676.0,
     "net_income": 12459.0,
+    "op_margin": 9.13,
     "net_margin": 9.75,
     "roe": 22.59,
     "debt_ratio": 226.17,
@@ -3208,15 +3214,15 @@
     "per": 27.94,
     "bps": 20138.0,
     "pbr": 5.64,
-    "dps": null,
-    "op_margin": 0.007142019008878633
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 157054.0,
-    "op_income": 13.41,
+    "op_income": 21061.0,
     "net_income": 16976.0,
+    "op_margin": 13.41,
     "net_margin": 10.81,
     "roe": 23.65,
     "debt_ratio": null,
@@ -3224,8 +3230,7 @@
     "per": 9.57,
     "bps": 26808.0,
     "pbr": 1.98,
-    "dps": 700.0,
-    "op_margin": 0.00853846447718619
+    "dps": 700.0
    }
   ],
   "bands": [
@@ -3265,15 +3270,16 @@
    "div_yield": null,
    "mcap_text": "14조 1,328억",
    "roe": 13.73,
-   "op_margin": 0.0076056338028169
+   "op_margin": 8.1
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 80094.0,
-    "op_income": 2.91,
+    "op_income": 2333.0,
     "net_income": -1556.0,
+    "op_margin": 2.91,
     "net_margin": -1.94,
     "roe": -4.22,
     "debt_ratio": 357.39,
@@ -3281,15 +3287,15 @@
     "per": -46.0,
     "bps": 4027.0,
     "pbr": 1.92,
-    "dps": null,
-    "op_margin": 0.0036332309536294856
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 99031.0,
-    "op_income": 5.08,
+    "op_income": 5027.0,
     "net_income": 539.0,
+    "op_margin": 5.08,
     "net_margin": 0.54,
     "roe": 1.77,
     "debt_ratio": 358.59,
@@ -3297,15 +3303,15 @@
     "per": 155.7,
     "bps": 4443.0,
     "pbr": 2.54,
-    "dps": null,
-    "op_margin": 0.005129706859468247
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 106500.0,
-    "op_income": 8.1,
+    "op_income": 8622.0,
     "net_income": 5358.0,
+    "op_margin": 8.1,
     "net_margin": 5.03,
     "roe": 13.73,
     "debt_ratio": 265.05,
@@ -3313,15 +3319,15 @@
     "per": 38.88,
     "bps": 4857.0,
     "pbr": 4.96,
-    "dps": null,
-    "op_margin": 0.0076056338028169
+    "dps": null
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 127800.0,
-    "op_income": 10.65,
+    "op_income": 13611.0,
     "net_income": 10759.0,
+    "op_margin": 10.65,
     "net_margin": 8.42,
     "roe": 23.08,
     "debt_ratio": null,
@@ -3329,8 +3335,7 @@
     "per": 12.78,
     "bps": 6450.0,
     "pbr": 2.47,
-    "dps": 300.0,
-    "op_margin": 0.008333333333333333
+    "dps": 300.0
    }
   ],
   "bands": [
@@ -3370,15 +3375,16 @@
    "div_yield": 3.67,
    "mcap_text": "29조 1,792억",
    "roe": 18.82,
-   "op_margin": 0.006592493999067153
+   "op_margin": 11.59
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 119639.0,
-    "op_income": 1.49,
+    "op_income": 1786.0,
     "net_income": 247.0,
+    "op_margin": 1.49,
     "net_margin": 0.21,
     "roe": 0.47,
     "debt_ratio": 229.02,
@@ -3386,15 +3392,15 @@
     "per": 463.89,
     "bps": 58660.0,
     "pbr": 2.2,
-    "dps": null,
-    "op_margin": 0.0012454132849656048
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 144865.0,
-    "op_income": 4.87,
+    "op_income": 7052.0,
     "net_income": 6215.0,
+    "op_margin": 4.87,
     "net_margin": 4.29,
     "roe": 11.39,
     "debt_ratio": 239.93,
@@ -3402,15 +3408,15 @@
     "per": 41.06,
     "bps": 64259.0,
     "pbr": 4.47,
-    "dps": 2090.0,
-    "op_margin": 0.0033617505953819076
+    "dps": 2090.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 175806.0,
-    "op_income": 11.59,
+    "op_income": 20375.0,
     "net_income": 14155.0,
+    "op_margin": 11.59,
     "net_margin": 8.05,
     "roe": 18.82,
     "debt_ratio": 180.07,
@@ -3418,15 +3424,15 @@
     "per": 32.42,
     "bps": 89025.0,
     "pbr": 5.72,
-    "dps": 5661.0,
-    "op_margin": 0.006592493999067153
+    "dps": 5661.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 243568.0,
-    "op_income": 15.85,
+    "op_income": 38605.0,
     "net_income": 27847.0,
+    "op_margin": 15.85,
     "net_margin": 11.43,
     "roe": 27.02,
     "debt_ratio": null,
@@ -3434,8 +3440,7 @@
     "per": 10.37,
     "bps": 107437.0,
     "pbr": 2.56,
-    "dps": 10671.0,
-    "op_margin": 0.006507422978387965
+    "dps": 10671.0
    }
   ],
   "bands": [
@@ -3475,15 +3480,16 @@
    "div_yield": 1.12,
    "mcap_text": "36조 944억",
    "roe": 19.14,
-   "op_margin": 0.004332862722775429
+   "op_margin": 11.57
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 78897.0,
-    "op_income": 7.53,
+    "op_income": 5943.0,
     "net_income": 9769.0,
+    "op_margin": 7.53,
     "net_margin": 12.38,
     "roe": 25.6,
     "debt_ratio": 317.21,
@@ -3491,15 +3497,15 @@
     "per": 7.98,
     "bps": 68644.0,
     "pbr": 1.85,
-    "dps": 1771.0,
-    "op_margin": 0.009544089128864215
+    "dps": 1771.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 112401.0,
-    "op_income": 15.41,
+    "op_income": 17319.0,
     "net_income": 25399.0,
+    "op_margin": 15.41,
     "net_margin": 22.6,
     "roe": 53.94,
     "debt_ratio": 279.06,
@@ -3507,15 +3513,15 @@
     "per": 6.96,
     "bps": 108084.0,
     "pbr": 2.97,
-    "dps": 3443.0,
-    "op_margin": 0.013709842439124206
+    "dps": 3443.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 267029.0,
-    "op_income": 11.57,
+    "op_income": 30893.0,
     "net_income": 22020.0,
+    "op_margin": 11.57,
     "net_margin": 8.25,
     "roe": 19.14,
     "debt_ratio": 221.38,
@@ -3523,15 +3529,15 @@
     "per": 32.93,
     "bps": 188244.0,
     "pbr": 5.0,
-    "dps": 7000.0,
-    "op_margin": 0.004332862722775429
+    "dps": 7000.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 309741.0,
-    "op_income": 12.47,
+    "op_income": 38639.0,
     "net_income": 26541.0,
+    "op_margin": 12.47,
     "net_margin": 8.57,
     "roe": 14.78,
     "debt_ratio": null,
@@ -3539,8 +3545,7 @@
     "per": 20.31,
     "bps": 231284.0,
     "pbr": 2.71,
-    "dps": 7675.0,
-    "op_margin": 0.004025944256653139
+    "dps": 7675.0
    }
   ],
   "bands": [
@@ -3580,15 +3585,16 @@
    "div_yield": 0.76,
    "mcap_text": "9조 2,730억",
    "roe": 19.2,
-   "op_margin": 0.017228168752466973
+   "op_margin": 7.42
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 23086.0,
-    "op_income": 8.07,
+    "op_income": 1864.0,
     "net_income": 1750.0,
+    "op_margin": 8.07,
     "net_margin": 7.58,
     "roe": 17.61,
     "debt_ratio": 262.59,
@@ -3596,15 +3602,15 @@
     "per": 16.41,
     "bps": 48286.0,
     "pbr": 2.7,
-    "dps": 1950.0,
-    "op_margin": 0.034956250541453696
+    "dps": 1950.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 32763.0,
-    "op_income": 6.82,
+    "op_income": 2234.0,
     "net_income": 2128.0,
+    "op_margin": 6.82,
     "net_margin": 6.49,
     "roe": 19.4,
     "debt_ratio": 389.91,
@@ -3612,15 +3618,15 @@
     "per": 22.11,
     "bps": 55488.0,
     "pbr": 3.97,
-    "dps": 2400.0,
-    "op_margin": 0.02081616457589354
+    "dps": 2400.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 43069.0,
-    "op_income": 7.42,
+    "op_income": 3194.0,
     "net_income": 2375.0,
+    "op_margin": 7.42,
     "net_margin": 5.51,
     "roe": 19.2,
     "debt_ratio": 446.35,
@@ -3628,15 +3634,15 @@
     "per": 36.56,
     "bps": 65465.0,
     "pbr": 6.43,
-    "dps": 2950.0,
-    "op_margin": 0.017228168752466973
+    "dps": 2950.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 48463.0,
-    "op_income": 8.22,
+    "op_income": 3984.0,
     "net_income": 2567.0,
+    "op_margin": 8.22,
     "net_margin": 5.3,
     "roe": 17.04,
     "debt_ratio": null,
@@ -3644,8 +3650,7 @@
     "per": 31.95,
     "bps": 78797.0,
     "pbr": 4.95,
-    "dps": 3181.0,
-    "op_margin": 0.01696139322782329
+    "dps": 3181.0
    }
   ],
   "bands": [
@@ -3685,15 +3690,16 @@
    "div_yield": 0.89,
    "mcap_text": "7조 6,727억",
    "roe": 30.05,
-   "op_margin": 0.029491351258777186
+   "op_margin": 17.22
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 35874.0,
-    "op_income": 5.85,
+    "op_income": 2100.0,
     "net_income": 1568.0,
+    "op_margin": 5.85,
     "net_margin": 4.37,
     "roe": 10.06,
     "debt_ratio": 218.25,
@@ -3701,15 +3707,15 @@
     "per": 18.03,
     "bps": 15391.0,
     "pbr": 1.73,
-    "dps": 100.0,
-    "op_margin": 0.01630707476166583
+    "dps": 100.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 43766.0,
-    "op_income": 10.43,
+    "op_income": 4566.0,
     "net_income": 4053.0,
+    "op_margin": 10.43,
     "net_margin": 9.26,
     "roe": 21.85,
     "debt_ratio": 163.07,
@@ -3717,15 +3723,15 @@
     "per": 13.33,
     "bps": 18737.0,
     "pbr": 2.65,
-    "dps": 200.0,
-    "op_margin": 0.02383128455878993
+    "dps": 200.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 58390.0,
-    "op_income": 17.22,
+    "op_income": 10056.0,
     "net_income": 7705.0,
+    "op_margin": 17.22,
     "net_margin": 13.2,
     "roe": 30.05,
     "debt_ratio": 206.39,
@@ -3733,15 +3739,15 @@
     "per": 26.64,
     "bps": 28211.0,
     "pbr": 6.66,
-    "dps": 600.0,
-    "op_margin": 0.029491351258777186
+    "dps": 600.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 64851.0,
-    "op_income": 15.14,
+    "op_income": 9818.0,
     "net_income": 7945.0,
+    "op_margin": 15.14,
     "net_margin": 12.25,
     "roe": 23.01,
     "debt_ratio": null,
@@ -3749,8 +3755,7 @@
     "per": 9.33,
     "bps": 34845.0,
     "pbr": 1.94,
-    "dps": 678.0,
-    "op_margin": 0.023345823503107124
+    "dps": 678.0
    }
   ],
   "bands": [
@@ -3790,15 +3795,16 @@
    "div_yield": 0.52,
    "mcap_text": "9조 7,670억",
    "roe": 10.51,
-   "op_margin": 0.019694838220971757
+   "op_margin": 7.28
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 38193.0,
-    "op_income": 6.48,
+    "op_income": 2475.0,
     "net_income": 2214.0,
+    "op_margin": 6.48,
     "net_margin": 5.8,
     "roe": 14.81,
     "debt_ratio": 340.73,
@@ -3806,15 +3812,15 @@
     "per": 21.76,
     "bps": 16388.0,
     "pbr": 3.05,
-    "dps": 500.0,
-    "op_margin": 0.016966459822480563
+    "dps": 500.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 36337.0,
-    "op_income": 6.63,
+    "op_income": 2407.0,
     "net_income": 1709.0,
+    "op_margin": 6.63,
     "net_margin": 4.7,
     "roe": 10.42,
     "debt_ratio": 364.66,
@@ -3822,15 +3828,15 @@
     "per": 31.1,
     "bps": 17500.0,
     "pbr": 3.14,
-    "dps": 500.0,
-    "op_margin": 0.018245865096182954
+    "dps": 500.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 36964.0,
-    "op_income": 7.28,
+    "op_income": 2692.0,
     "net_income": 1873.0,
+    "op_margin": 7.28,
     "net_margin": 5.07,
     "roe": 10.51,
     "debt_ratio": 446.57,
@@ -3838,15 +3844,15 @@
     "per": 59.99,
     "bps": 18776.0,
     "pbr": 6.09,
-    "dps": 500.0,
-    "op_margin": 0.019694838220971757
+    "dps": 500.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 51392.0,
-    "op_income": 6.52,
+    "op_income": 3352.0,
     "net_income": 2014.0,
+    "op_margin": 6.52,
     "net_margin": 3.92,
     "roe": 10.51,
     "debt_ratio": null,
@@ -3854,8 +3860,7 @@
     "per": 46.59,
     "bps": 20578.0,
     "pbr": 4.68,
-    "dps": 626.0,
-    "op_margin": 0.012686799501867994
+    "dps": 626.0
    }
   ],
   "bands": [
@@ -3895,15 +3900,16 @@
    "div_yield": 1.74,
    "mcap_text": "24조 9,616억",
    "roe": 7.36,
-   "op_margin": 0.015247195679268803
+   "op_margin": 18.35
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 96706.0,
-    "op_income": 15.39,
+    "op_income": 14888.0,
     "net_income": 9850.0,
+    "op_margin": 15.39,
     "net_margin": 10.19,
     "roe": 4.41,
     "debt_ratio": 47.45,
@@ -3911,15 +3917,15 @@
     "per": 36.25,
     "bps": 154077.0,
     "pbr": 1.45,
-    "dps": 1205.0,
-    "op_margin": 0.015914214216284406
+    "dps": 1205.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 107377.0,
-    "op_income": 18.43,
+    "op_income": 19793.0,
     "net_income": 19320.0,
+    "op_margin": 18.43,
     "net_margin": 17.99,
     "roe": 7.9,
     "debt_ratio": 41.36,
@@ -3927,15 +3933,15 @@
     "per": 16.7,
     "bps": 170953.0,
     "pbr": 1.16,
-    "dps": 1130.0,
-    "op_margin": 0.017163824655186864
+    "dps": 1130.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 120350.0,
-    "op_income": 18.35,
+    "op_income": 22081.0,
     "net_income": 18187.0,
+    "op_margin": 18.35,
     "net_margin": 15.11,
     "roe": 7.36,
     "debt_ratio": 41.9,
@@ -3943,15 +3949,15 @@
     "per": 19.59,
     "bps": 184396.0,
     "pbr": 1.32,
-    "dps": 2630.0,
-    "op_margin": 0.015247195679268803
+    "dps": 2630.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 136870.0,
-    "op_income": 14.61,
+    "op_income": 20002.0,
     "net_income": 18073.0,
+    "op_margin": 14.61,
     "net_margin": 13.21,
     "roe": 6.26,
     "debt_ratio": null,
@@ -3959,8 +3965,7 @@
     "per": 13.09,
     "bps": 190901.0,
     "pbr": 0.79,
-    "dps": 2624.0,
-    "op_margin": 0.010674362533791188
+    "dps": 2624.0
    }
   ],
   "bands": [
@@ -4000,15 +4005,16 @@
    "div_yield": 0.26,
    "mcap_text": "13조 5,115억",
    "roe": 4.59,
-   "op_margin": 0.011161734019829362
+   "op_margin": 9.04
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 75570.0,
-    "op_income": 6.1,
+    "op_income": 4609.0,
     "net_income": -18167.0,
+    "op_margin": 6.1,
     "net_margin": -24.04,
     "roe": -10.26,
     "debt_ratio": 81.69,
@@ -4016,15 +4022,15 @@
     "per": -23.85,
     "bps": 22281.0,
     "pbr": 2.44,
-    "dps": 61.0,
-    "op_margin": 0.008071986237925101
+    "dps": 61.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 78640.0,
-    "op_income": 6.3,
+    "op_income": 4953.0,
     "net_income": -1619.0,
+    "op_margin": 6.3,
     "net_margin": -2.06,
     "roe": 0.56,
     "debt_ratio": 84.85,
@@ -4032,15 +4038,15 @@
     "per": 306.86,
     "bps": 23100.0,
     "pbr": 1.65,
-    "dps": 68.0,
-    "op_margin": 0.008011190233977618
+    "dps": 68.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 80991.0,
-    "op_income": 9.04,
+    "op_income": 7320.0,
     "net_income": 5180.0,
+    "op_margin": 9.04,
     "net_margin": 6.4,
     "roe": 4.59,
     "debt_ratio": 82.49,
@@ -4048,15 +4054,15 @@
     "per": 54.13,
     "bps": 25625.0,
     "pbr": 2.35,
-    "dps": 75.0,
-    "op_margin": 0.011161734019829362
+    "dps": 75.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 82725.0,
-    "op_income": 11.92,
+    "op_income": 9861.0,
     "net_income": 6043.0,
+    "op_margin": 11.92,
     "net_margin": 7.31,
     "roe": 4.43,
     "debt_ratio": null,
@@ -4064,8 +4070,7 @@
     "per": 25.19,
     "bps": 27571.0,
     "pbr": 1.06,
-    "dps": 79.0,
-    "op_margin": 0.014409187065578723
+    "dps": 79.0
    }
   ],
   "bands": [
@@ -4105,15 +4110,16 @@
    "div_yield": 1.15,
    "mcap_text": "8조 7,418억",
    "roe": 10.6,
-   "op_margin": 0.09529249083147959
+   "op_margin": 31.7
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 19106.0,
-    "op_income": 40.2,
+    "op_income": 7680.0,
     "net_income": 5941.0,
+    "op_margin": 40.2,
     "net_margin": 31.09,
     "roe": 11.16,
     "debt_ratio": 15.86,
@@ -4121,15 +4127,15 @@
     "per": 15.84,
     "bps": 120194.0,
     "pbr": 1.61,
-    "dps": null,
-    "op_margin": 0.21040510834292894
+    "dps": null
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 27098.0,
-    "op_income": 43.64,
+    "op_income": 11825.0,
     "net_income": 13026.0,
+    "op_margin": 43.64,
     "net_margin": 48.07,
     "roe": 21.1,
     "debt_ratio": 15.97,
@@ -4137,15 +4143,15 @@
     "per": 11.51,
     "bps": 150187.0,
     "pbr": 2.08,
-    "dps": null,
-    "op_margin": 0.16104509557900953
+    "dps": null
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 33266.0,
-    "op_income": 31.7,
+    "op_income": 10544.0,
     "net_income": 7337.0,
+    "op_margin": 31.7,
     "net_margin": 22.06,
     "roe": 10.6,
     "debt_ratio": 31.31,
@@ -4153,15 +4159,15 @@
     "per": 15.94,
     "bps": 157747.0,
     "pbr": 1.56,
-    "dps": 2240.0,
-    "op_margin": 0.09529249083147959
+    "dps": 2240.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 46044.0,
-    "op_income": 28.71,
+    "op_income": 13219.0,
     "net_income": 5292.0,
+    "op_margin": 28.71,
     "net_margin": 11.49,
     "roe": 7.44,
     "debt_ratio": null,
@@ -4169,8 +4175,7 @@
     "per": 16.95,
     "bps": 173002.0,
     "pbr": 1.13,
-    "dps": 2409.0,
-    "op_margin": 0.06235340109460516
+    "dps": 2409.0
    }
   ],
   "bands": [
@@ -4210,15 +4215,16 @@
    "div_yield": 3.1,
    "mcap_text": "21조 7,914억",
    "roe": 1.18,
-   "op_margin": 0.0003820831928260986
+   "op_margin": 2.64
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 771272.0,
-    "op_income": 4.58,
+    "op_income": 35314.0,
     "net_income": 18459.0,
+    "op_margin": 4.58,
     "net_margin": 2.39,
     "roe": 3.18,
     "debt_ratio": 69.19,
@@ -4226,15 +4232,15 @@
     "per": 24.88,
     "bps": 714069.0,
     "pbr": 0.7,
-    "dps": 10000.0,
-    "op_margin": 0.0005938242280285036
+    "dps": 10000.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 726881.0,
-    "op_income": 2.99,
+    "op_income": 21736.0,
     "net_income": 9476.0,
+    "op_margin": 2.99,
     "net_margin": 1.3,
     "roe": 2.0,
     "debt_ratio": 68.27,
@@ -4242,15 +4248,15 @@
     "per": 19.39,
     "bps": 732527.0,
     "pbr": 0.35,
-    "dps": 10000.0,
-    "op_margin": 0.0004113465615417104
+    "dps": 10000.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 690949.0,
-    "op_income": 2.64,
+    "op_income": 18271.0,
     "net_income": 5044.0,
+    "op_margin": 2.64,
     "net_margin": 0.73,
     "roe": 1.18,
     "debt_ratio": 68.64,
@@ -4258,15 +4264,15 @@
     "per": 37.73,
     "bps": 736969.0,
     "pbr": 0.41,
-    "dps": 10000.0,
-    "op_margin": 0.0003820831928260986
+    "dps": 10000.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 744873.0,
-    "op_income": 4.15,
+    "op_income": 30935.0,
     "net_income": 19659.0,
+    "op_margin": 4.15,
     "net_margin": 2.64,
     "roe": 2.99,
     "debt_ratio": null,
@@ -4274,8 +4280,7 @@
     "per": 12.91,
     "bps": 764322.0,
     "pbr": 0.36,
-    "dps": 9761.0,
-    "op_margin": 0.0005571419557427912
+    "dps": 9761.0
    }
   ],
   "bands": [
@@ -4315,15 +4320,16 @@
    "div_yield": 0.75,
    "mcap_text": "18조 9,540억",
    "roe": -5.5,
-   "op_margin": 0.0005595203364959658
+   "op_margin": 2.57
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 552498.0,
-    "op_income": 4.58,
+    "op_income": 25292.0,
     "net_income": 20534.0,
+    "op_margin": 4.58,
     "net_margin": 3.72,
     "roe": 4.2,
     "debt_ratio": 89.23,
@@ -4331,15 +4337,15 @@
     "per": 29.2,
     "bps": 411275.0,
     "pbr": 1.21,
-    "dps": 3500.0,
-    "op_margin": 0.0008289622767865222
+    "dps": 3500.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 486998.0,
-    "op_income": 1.8,
+    "op_income": 8749.0,
     "net_income": 5150.0,
+    "op_margin": 1.8,
     "net_margin": 1.06,
     "roe": -2.11,
     "debt_ratio": 95.56,
@@ -4347,15 +4353,15 @@
     "per": -28.33,
     "bps": 425221.0,
     "pbr": 0.59,
-    "dps": 1000.0,
-    "op_margin": 0.00036961137417402124
+    "dps": 1000.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 459322.0,
-    "op_income": 2.57,
+    "op_income": 11809.0,
     "net_income": -9771.0,
+    "op_margin": 2.57,
     "net_margin": -2.13,
     "roe": -5.5,
     "debt_ratio": 114.54,
@@ -4363,15 +4369,15 @@
     "per": -14.33,
     "bps": 419617.0,
     "pbr": 0.79,
-    "dps": 2000.0,
-    "op_margin": 0.0005595203364959658
+    "dps": 2000.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 571578.0,
-    "op_income": 2.43,
+    "op_income": 13895.0,
     "net_income": -8195.0,
+    "op_margin": 2.43,
     "net_margin": -1.43,
     "roe": -2.04,
     "debt_ratio": null,
@@ -4379,8 +4385,7 @@
     "per": -31.19,
     "bps": 419888.0,
     "pbr": 0.64,
-    "dps": 2142.0,
-    "op_margin": 0.00042513882619694954
+    "dps": 2142.0
    }
   ],
   "bands": [
@@ -4420,15 +4425,16 @@
    "div_yield": 1.9,
    "mcap_text": "2조 2,372억",
    "roe": -15.13,
-   "op_margin": -0.0027592923226748903
+   "op_margin": -5.1
   },
   "annual": [
    {
     "year": "2023.12",
     "estimate": false,
     "revenue": 199464.0,
-    "op_income": -1.74,
+    "op_income": -3477.0,
     "net_income": -392.0,
+    "op_margin": -1.74,
     "net_margin": -0.2,
     "roe": -0.33,
     "debt_ratio": 65.46,
@@ -4436,15 +4442,15 @@
     "per": -128.33,
     "bps": 368608.0,
     "pbr": 0.42,
-    "dps": 3500.0,
-    "op_margin": -0.0008723378654794851
+    "dps": 3500.0
    },
    {
     "year": "2024.12",
     "estimate": false,
     "revenue": 198948.0,
-    "op_income": -4.6,
+    "op_income": -9145.0,
     "net_income": -18256.0,
+    "op_margin": -4.6,
     "net_margin": -9.18,
     "roe": -11.44,
     "debt_ratio": 72.87,
@@ -4452,15 +4458,15 @@
     "per": -1.5,
     "bps": 340367.0,
     "pbr": 0.18,
-    "dps": 2000.0,
-    "op_margin": -0.0023121619719725754
+    "dps": 2000.0
    },
    {
     "year": "2025.12",
     "estimate": false,
     "revenue": 184830.0,
-    "op_income": -5.1,
+    "op_income": -9431.0,
     "net_income": -24762.0,
+    "op_margin": -5.1,
     "net_margin": -13.4,
     "roe": -15.13,
     "debt_ratio": 76.52,
@@ -4468,15 +4474,15 @@
     "per": -1.48,
     "bps": 298452.0,
     "pbr": 0.24,
-    "dps": 1000.0,
-    "op_margin": -0.0027592923226748903
+    "dps": 1000.0
    },
    {
     "year": "2026.12",
     "estimate": true,
     "revenue": 206965.0,
-    "op_income": -1.34,
+    "op_income": -2780.0,
     "net_income": -4785.0,
+    "op_margin": -1.34,
     "net_margin": -2.31,
     "roe": -3.36,
     "debt_ratio": null,
@@ -4484,8 +4490,7 @@
     "per": -5.42,
     "bps": 286890.0,
     "pbr": 0.18,
-    "dps": 846.0,
-    "op_margin": -0.0006474524678085667
+    "dps": 846.0
    }
   ],
   "bands": [
@@ -4516,9 +4521,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 14.818658,
-   "fper": 8.504773,
-   "pbr": 12.756722,
+   "per": 14.838574,
+   "fper": 8.516203,
+   "pbr": 12.773868,
    "eps": 9.54,
    "feps": 16.62243,
    "bps": 11.082,
@@ -4526,8 +4531,9 @@
    "div_yield": 0.73,
    "op_margin": 66.082,
    "rev_growth": 103.2,
-   "mcap": 3392879984640,
-   "currency": "USD"
+   "mcap": 3397439979520,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -4623,9 +4629,9 @@
    },
    {
     "year": 2026,
-    "price": 141.4149932861328,
-    "per": 28.860202711455674,
-    "pbr": 21.8506227030203
+    "price": 141.56500244140625,
+    "per": 28.890816824776785,
+    "pbr": 21.873801245674873
    }
   ]
  },
@@ -4636,9 +4642,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 41.894234,
-   "fper": 12.778351,
-   "pbr": 16.659445,
+   "per": 41.962074,
+   "fper": 12.799044,
+   "pbr": 16.686422,
    "eps": 9.36,
    "feps": 30.68706,
    "bps": 23.538,
@@ -4646,8 +4652,9 @@
    "div_yield": 0.74,
    "op_margin": 51.745,
    "rev_growth": 96.7,
-   "mcap": 1875940737024,
-   "currency": "USD"
+   "mcap": 1878978592768,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -4743,8 +4750,8 @@
    },
    {
     "year": 2026,
-    "price": 392.239990234375,
-    "per": 42.13104084150107,
+    "price": 392.6523132324219,
+    "per": 42.17532902603887,
     "pbr": null
    }
   ]
@@ -4756,9 +4763,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 105.843636,
-   "fper": 28.079945,
-   "pbr": 11.878569,
+   "per": 105.99466,
+   "fper": 28.12001,
+   "pbr": 11.895518,
    "eps": 4.68,
    "feps": 17.64064,
    "bps": 41.701,
@@ -4766,8 +4773,9 @@
    "div_yield": null,
    "op_margin": 17.820999,
    "rev_growth": 44.7,
-   "mcap": 819833798656,
-   "currency": "USD"
+   "mcap": 821003550720,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -4876,9 +4884,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 23.092894,
-   "fper": 15.122822,
-   "pbr": 68.04396,
+   "per": 23.129074,
+   "fper": 15.146515,
+   "pbr": 68.150566,
    "eps": 15.34,
    "feps": 23.42453,
    "bps": 5.2061195,
@@ -4886,8 +4894,9 @@
    "div_yield": 1.13,
    "op_margin": 57.961,
    "rev_growth": 50.9,
-   "mcap": 1837282099200,
-   "currency": "USD"
+   "mcap": 1840160571392,
+   "currency": "USD",
+   "fx_mismatch": true
   },
   "annual": [
    {
@@ -4996,9 +5005,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 24.250782,
-   "fper": 19.197224,
-   "pbr": 7.3344536,
+   "per": 24.2393,
+   "fper": 19.188133,
+   "pbr": 7.330981,
    "eps": 19.16,
    "feps": 24.20376,
    "bps": 63.351,
@@ -5006,8 +5015,9 @@
    "div_yield": 0.89,
    "op_margin": 47.104,
    "rev_growth": 18.8,
-   "mcap": 3450544062464,
-   "currency": "USD"
+   "mcap": 3448910381056,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5084,9 +5094,9 @@
    },
    {
     "year": 2026,
-    "price": 464.69000244140625,
-    "per": 25.888022420134053,
-    "pbr": 7.8029402779412305
+    "price": 464.32000732421875,
+    "per": 25.86740987878656,
+    "pbr": 7.796727426820319
    }
   ]
  },
@@ -5097,9 +5107,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 36.925247,
-   "fper": 32.235123,
-   "pbr": 44.187737,
+   "per": 36.84182,
+   "fper": 32.162292,
+   "pbr": 44.087902,
    "eps": 9.23,
    "feps": 10.57294,
    "bps": 7.713,
@@ -5107,8 +5117,9 @@
    "div_yield": 0.33,
    "op_margin": 33.009997,
    "rev_growth": 11.700000000000001,
-   "mcap": 4952858558464,
-   "currency": "USD"
+   "mcap": 4941668155392,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5204,9 +5215,9 @@
    },
    {
     "year": 2026,
-    "price": 340.9801025390625,
-    "per": 37.97105818920517,
-    "pbr": 44.20624984561225
+    "price": 340.1000061035156,
+    "per": 37.87305190462312,
+    "pbr": 44.09215004146441
    }
   ]
  },
@@ -5217,9 +5228,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 15.103983,
-   "fper": 18.960423,
-   "pbr": 5.442344,
+   "per": 15.095964,
+   "fper": 18.950357,
+   "pbr": 5.439455,
    "eps": 19.33,
    "feps": 15.39839,
    "bps": 53.646,
@@ -5227,8 +5238,9 @@
    "div_yield": 0.31,
    "op_margin": 33.321,
    "rev_growth": 24.7,
-   "mcap": 3589356126208,
-   "currency": "USD"
+   "mcap": 3587450339328,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5318,9 +5330,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 21.610348,
-   "fper": 24.454437,
-   "pbr": 4.7099037,
+   "per": 21.642685,
+   "fper": 24.491028,
+   "pbr": 4.7169514,
    "eps": 12.37,
    "feps": 10.93135,
    "bps": 56.757,
@@ -5328,8 +5340,9 @@
    "div_yield": null,
    "op_margin": 13.086999999999998,
    "rev_growth": 12.1,
-   "mcap": 2890568040448,
-   "currency": "USD"
+   "mcap": 2894893416448,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5419,9 +5432,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 24.89833,
-   "fper": 20.523384,
-   "pbr": 6.847993,
+   "per": 24.916496,
+   "fper": 20.538357,
+   "pbr": 6.852989,
    "eps": 29.31,
    "feps": 35.55798,
    "bps": 106.567,
@@ -5429,8 +5442,9 @@
    "div_yield": 30.0,
    "op_margin": 37.777,
    "rev_growth": 26.1,
-   "mcap": 1865468346368,
-   "currency": "USD"
+   "mcap": 1866829266944,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5539,9 +5553,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 438.0278,
-   "fper": 182.09091,
-   "pbr": 17.452852,
+   "per": 438.03336,
+   "fper": 182.09323,
+   "pbr": 17.453074,
    "eps": 0.9,
    "feps": 2.16499,
    "bps": 22.588,
@@ -5549,8 +5563,9 @@
    "div_yield": null,
    "op_margin": 3.4029999999999996,
    "rev_growth": -0.2,
-   "mcap": 1558276079616,
-   "currency": "USD"
+   "mcap": 1558295871488,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5659,9 +5674,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 12.687966,
-   "fper": 11.943878,
-   "pbr": 2.3113148,
+   "per": 12.686514,
+   "fper": 11.942511,
+   "pbr": 2.3110502,
    "eps": 24.1,
    "feps": 25.6014,
    "bps": 132.297,
@@ -5669,8 +5684,9 @@
    "div_yield": 2.19,
    "op_margin": 44.787997000000004,
    "rev_growth": 10.2,
-   "mcap": 812032327680,
-   "currency": "USD"
+   "mcap": 811939332096,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5760,9 +5776,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 42.766678,
-   "fper": 25.698853,
-   "pbr": 28.942064,
+   "per": 42.689827,
+   "fper": 25.652672,
+   "pbr": 28.890057,
    "eps": 30.58,
    "feps": 50.88963,
    "bps": 45.187,
@@ -5770,8 +5786,9 @@
    "div_yield": 0.6,
    "op_margin": 51.254003999999995,
    "rev_growth": 38.6,
-   "mcap": 1164920881152,
-   "currency": "USD"
+   "mcap": 1162827530240,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5880,9 +5897,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 15.555555,
-   "fper": 12.756462,
-   "pbr": 2.3850086,
+   "per": 15.587588,
+   "fper": 12.782731,
+   "pbr": 2.3899198,
    "eps": 9.99,
    "feps": 12.18206,
    "bps": 65.157,
@@ -5890,8 +5907,9 @@
    "div_yield": 2.85,
    "op_margin": 12.875,
    "rev_growth": 32.6,
-   "mcap": 633911181312,
-   "currency": "USD"
+   "mcap": 635216527360,
+   "currency": "USD",
+   "fx_mismatch": false
   },
   "annual": [
    {
@@ -5994,10 +6012,10 @@
   ]
  },
  "_meta": {
-  "updated_utc": "2026-12-21T16:25+00:00",
+  "updated_utc": "2026-12-21T16:39+00:00",
   "count": 56,
   "log": [
-   "  네이버 연간 재무 예시 삼성전자: [{\"year\": \"2025.12\", \"estimate\": false, \"revenue\": 3336059.0, \"op_income\": 13.07, \"net_income\": 452068.0, \"net_margin\": 13.55, \"roe\": 10.85, \"debt_ratio\": 29.94, \"eps\": 6564.0, \"per\": 18.27, \"bps\": 63997.0, \"pbr\": 1.87, \"dps\": 1668.0}, {\"year\": \"2026.12\", \"estimate\": true, \"revenue\": 7195552.0, \"op_income\": 53.03, \"net_income\": 3055931.0, \"net_margin\": 42.47, \"roe\": 53.84, \"debt_ratio\": null, \"eps\": 45308.0, \"per\": 3.93, \"bps\": 107255.0, \"pbr\": 1.66, \"dps\": 10098.0}]"
+   "  네이버 연간 재무 예시 삼성전자: [{\"year\": \"2025.12\", \"estimate\": false, \"revenue\": 3336059.0, \"op_income\": 436011.0, \"net_income\": 452068.0, \"op_margin\": 13.07, \"net_margin\": 13.55, \"roe\": 10.85, \"debt_ratio\": 29.94, \"eps\": 6564.0, \"per\": 18.27, \"bps\": 63997.0, \"pbr\": 1.87, \"dps\": 1668.0}, {\"year\": \"2026.12\", \"estimate\": true, \"revenue\": 7195552.0, \"op_income\": 3815918.0, \"net_income\": 3055931.0, \"op_margin\": 53.03, \"net_margin\": 42.47, \"roe\": 53.84, \"debt_ratio\": null, \"eps\": 45308.0, \"per\": 3.93, \"bps\": 107255.0, \"pbr\": 1.66, \"dps\": 10098.0}]"
   ]
  }
 }
