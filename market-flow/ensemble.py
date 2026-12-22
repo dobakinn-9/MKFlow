@@ -11,6 +11,7 @@
  추세        : 20·60일 이동평균선 위/아래와 배열
  모멘텀      : 최근 20거래일 수익률 방향
  되돌림      : 모멘텀의 반대(과매도 반등·과열 조정)
+ 계절성      : 지난해들의 같은 시기(연말·1월 효과 등)에 실제로 오른 비율
  흐름 점수   : 앱의 흐름 점수(−10~+10)
  위험선호    : 위험선호/회피 게이지
  외국인 수급 : 코스피 외국인 20일 순매수 (코스피만, 2023-09 이후)
@@ -66,6 +67,16 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
     vol = p.pct_change().rolling(60).std() * np.sqrt(20)
     z = (r20 / vol).clip(-3, 3)
     e["모멘텀"] = _clip(0.5 + 0.08 * z)
+    # 계절성: 지난해들의 같은 시기(±7거래일)에 h일 뒤 오른 비율 (그해 것은 빼고, 이미 결과가 난 해만)
+    doy = pd.Series(idx.dayofyear, index=idx)
+    yrs = pd.Series(idx.year, index=idx)
+    seas = pd.Series(np.nan, index=idx)
+    yv, dv, yy = y.values, doy.values, yrs.values
+    for i in range(len(idx)):
+        m = (yy < yy[i]) & (np.abs(dv - dv[i]) <= 10) & ~np.isnan(yv)
+        if m.sum() >= 30:
+            seas.iloc[i] = yv[m].mean()
+    e["계절성"] = _clip(0.5 + (seas - base.fillna(0.55)) * 1.0 + (base.fillna(0.55) - 0.5))
     e["되돌림"] = _clip(0.5 - 0.08 * z)
     try:
         sc = an.flow_score(an.build_factors(prices, t)).reindex(idx)
@@ -137,6 +148,8 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
             mk = "kospi" if t == "^KS11" else "spx"
             o = o[o["market"] == mk]
             cp = (o["p_up"] + 0.5 * o["p_base"]) / 100
+            if "view_up" in o:  # 종합 확률을 보기 전에 적은 독립 판단이 있으면 그걸 써요 (되먹임 방지)
+                cp = (pd.to_numeric(o["view_up"], errors="coerce") / 100).fillna(cp)
             s = pd.Series(cp.values, index=pd.to_datetime(o["asof"])).groupby(level=0).last()
             # Claude는 아침에 쓰므로 그 전 거래일 종가 기준으로 붙여요
             s.index = [idx[idx < d][-1] if (idx < d).any() else d for d in s.index]

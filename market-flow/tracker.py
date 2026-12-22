@@ -30,7 +30,7 @@ OUTLOOK_BAND = 3.0  # ±3% 이내면 '기본(박스권)' 시나리오가 맞은 
 
 PRED_COLS = ["asof", "target", "horizon", "p_lr", "p_gb", "w_lr", "prob", "price", "score", "regime",
              "created_utc", "due_price", "ret_pct", "actual_up", "hit", "hit_lr", "hit_gb", "graded_on"]
-OUTLOOK_COLS = ["asof", "market", "stance", "p_up", "p_base", "p_down", "start_price",
+OUTLOOK_COLS = ["asof", "market", "stance", "p_up", "p_base", "p_down", "start_price", "view_up",
                 "end_price", "ret_pct", "outcome", "prob_on_outcome", "top_hit", "graded_on"]
 
 
@@ -188,7 +188,9 @@ def record_and_grade_outlook(log: pd.DataFrame, prices: pd.DataFrame) -> tuple[p
                 continue
             log = pd.concat([log, pd.DataFrame([{
                 "asof": asof, "market": m["id"], "stance": m["stance"], "p_up": probs["긍정"],
-                "p_base": probs["중립"], "p_down": probs["부정"], "start_price": float(start.iloc[-1])}])], ignore_index=True)
+                "p_base": probs["중립"], "p_down": probs["부정"], "start_price": float(start.iloc[-1]),
+                # Claude가 종합 확률을 보기 전에 적은 '독립 판단'(20거래일 뒤 오를 확률, %)
+                "view_up": m.get("view_up")}])], ignore_index=True)
             added += 1
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
