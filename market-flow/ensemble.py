@@ -36,6 +36,7 @@ LOG = dt.DATA_DIR / "ensemble_pred.csv"
 TARGETS = {"^KS11": "코스피", "^GSPC": "S&P 500"}
 HORIZONS = [5, 20]
 WINDOW = 120   # 최근 몇 거래일 성적으로 비중을 정할지
+SHARE = 0.2    # 늘 고르게 나눠 두는 몫
 ETAS = [0.0, 2.0, 5.0, 10.0, 20.0]  # 몰아주는 세기 후보. 과거 5년(최근 1년 제외) 성적이 가장 좋은 값을 골라요
 LIVE_START = "2026-10-16"
 
@@ -116,6 +117,11 @@ def hedge(e: pd.DataFrame, h: int, eta: float = 5.0) -> tuple[pd.Series, pd.Data
     score = -eta * roll * 100
     w = np.exp(score.sub(score.max(axis=1), axis=0)) * trust
     w = w.where(P.notna(), 0).fillna(0)
+    w = w.div(w.sum(axis=1).replace(0, np.nan), axis=0)
+    # 한 전문가에 다 몰리지 않게 20%는 늘 고르게 나눠요 ('고정 몫' 방식: 국면이 바뀔 때 빨리 갈아탈 수 있어요)
+    avail = P.notna() & (trust > 0)
+    uni = avail.div(avail.sum(axis=1).replace(0, np.nan), axis=0).fillna(0)
+    w = (1 - SHARE) * w.fillna(0) + SHARE * uni
     w = w.div(w.sum(axis=1).replace(0, np.nan), axis=0)
     ens = (P.fillna(0) * w).sum(axis=1).where(w.sum(axis=1) > 0)
     ens = ens.fillna(P["기본률"])
