@@ -19,6 +19,8 @@
  이익 전망   : 코스피 ÷ 추정PER = 시장 예상 이익의 변화 (2026-10-27 이후)
  뉴스 분위기 : Claude 뉴스 점수 (2026-10-21 이후)
  AI 모델     : 매일 기록한 AI 예측 (2026-10-16 이후)
+ AI 부스팅   : AI 중 그래디언트 부스팅만 (회고에서 로지스틱보다 나았어요)
+ AI 보정     : AI 예측에서 지금까지 드러난 낙관 편향을 빼 준 값
  Claude 전망 : 매일 아침 Claude 시나리오의 상승 확률 (20거래일만, 2026-10-21 이후)
 
 GitHub Actions가 평일 하루 2번 실행해요 (tracker.py 다음). 직접 실행: cd market-flow && python ensemble.py
@@ -115,6 +117,17 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
         pr = pr[(pr["target"] == t) & (pr["horizon"] == h)]
         s = pd.Series(pr["prob"].values, index=pd.to_datetime(pr["asof"])).groupby(level=0).last()
         e["AI 모델"] = s.reindex(idx)
+        # AI 부스팅만: 회고에서 로지스틱보다 꾸준히 나았어요
+        sg = pd.Series(pr["p_gb"].values, index=pd.to_datetime(pr["asof"])).groupby(level=0).last()
+        e["AI 부스팅"] = sg.reindex(idx)
+        # AI 편향 보정: 그날까지 채점이 끝난 예측들의 '평균 확률 − 실제 상승 비율'만큼 빼요 (늘 낙관하던 버릇 교정)
+        pr = pr.assign(d=pd.to_datetime(pr["asof"]), g=pd.to_datetime(pr["graded_on"], errors="coerce")).sort_values("d")
+        adj = {}
+        for _, r in pr.iterrows():
+            known = pr[pr["g"] <= r["d"]]
+            bias = float((known["prob"] - known["actual_up"]).mean()) if len(known) >= 5 else 0.0
+            adj[r["d"]] = float(np.clip(r["prob"] - bias, 0.05, 0.95))
+        e["AI 보정"] = pd.Series(adj).groupby(level=0).last().reindex(idx)
     except Exception:
         pass
     # Claude 전망: 1개월 시나리오 → 20거래일만
@@ -226,7 +239,8 @@ def main():
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     if daily:
         dfd = pd.concat(daily, ignore_index=True)
-        dfd.rename(columns={dfd.columns[2]: "date"}).round(4).to_csv(dt.DATA_DIR / "ensemble_daily.csv", index=False)
+        dfd = dfd.rename(columns={dfd.columns[0]: "date"})
+        dfd.round(4).to_csv(dt.DATA_DIR / "ensemble_daily.csv", index=False)
     log = pd.read_csv(LOG) if LOG.exists() else pd.DataFrame(columns=list(rows[0]) if rows else [])
     nw = pd.DataFrame(rows)
     if len(log):

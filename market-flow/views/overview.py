@@ -30,6 +30,15 @@ def today():
     st.title("오늘의 시장")
     st.caption(f"기준일 {p['^KS11'].dropna().index[-1].date()} · 데이터: {cm.price_note()}")
 
+    # 매일 자동 작업이 멈추면 바로 알 수 있게 (2026-11~12월에 6주 멈췄던 일 재발 방지)
+    try:
+        import json as _j
+        _a = pd.Timestamp(_j.loads((dt.DATA_DIR / "ai_outlook.json").read_text(encoding="utf-8"))["asof"])
+        _late = (pd.Timestamp.now(tz="Asia/Seoul").tz_localize(None).normalize() - _a).days
+        if _late >= 2:
+            st.warning(f"⚠️ Claude 매일 전망이 {_late}일째 갱신되지 않았어요 (마지막 {_a:%m/%d}). 뉴스·전망 정보가 오래됐을 수 있어요.")
+    except Exception:
+        pass
     from views import flowmap  # 오늘 바뀐 것 3줄
     flowmap.changes_card(p)
     from views import riskgauge

@@ -72,7 +72,10 @@ def live_weights(preds: pd.DataFrame, target: str, horizon: int, window: int = 6
     raw = inv_lr / (inv_lr + inv_gb)
     trust = min(1.0, n / window)          # 표본이 많을수록 성적을 더 믿어요
     w = 0.5 + (raw - 0.5) * trust * 3     # 차이를 조금 키워서 반영
-    return {"w_lr": float(np.clip(w, 0.2, 0.8)), "n": n, "brier_lr": b_lr, "brier_gb": b_gb}
+    # 2026-12 회고: 로지스틱이 두 달 내내 크게 뒤졌는데도 최소 20%가 남아 발목을 잡았어요.
+    # 채점이 20건 이상 쌓이면 5%까지 줄일 수 있게(사실상 한 모델로) 풀어 줬어요.
+    lo = 0.05 if n >= 20 else 0.2
+    return {"w_lr": float(np.clip(w, lo, 1 - lo)), "n": n, "brier_lr": b_lr, "brier_gb": b_gb}
 
 
 def live_report(preds: pd.DataFrame, target: str, horizon: int) -> dict:
