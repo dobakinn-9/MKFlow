@@ -18,7 +18,7 @@ for _m in [m for m in list(sys.modules) if m.split(".")[0] in _LOCAL]:
     del sys.modules[_m]
 
 from config import FORWARD_DAYS, SCORE_TARGETS  # noqa: E402
-from views import ai, ai2, calendar, eventchart, flowmap, fundamentals, leaders, projection, macroflow, riskgauge, weekly, flows, macro, money, overview, reports, sentiment, strength
+from views import ai, ai2, calendar, ensemble_view, eventchart, flowmap, fundamentals, leaders, projection, macroflow, riskgauge, weekly, flows, macro, money, overview, reports, sentiment, strength
 
 st.set_page_config(page_title="한·미 시장 흐름", page_icon="📈", layout="wide", initial_sidebar_state="auto")
 
@@ -67,7 +67,7 @@ pages = {
         P(projection.page, title="미리 보는 차트", icon="🔭", url_path="projection"),
     ],
     "AI 예측": [
-        G("지수 예측", "🤖", "ai", [("AI 모델", ai.model), ("급락 위험", ai2.crash), ("분야별 순위", ai2.sectors_ai),
+        G("지수 예측", "🤖", "ai", [("종합 확률", ensemble_view.page), ("AI 모델", ai.model), ("급락 위험", ai2.crash), ("분야별 순위", ai2.sectors_ai),
                                   ("성장 기록", ai.growth)]),
         G("금리·환율·물가", "📉", "macro", [("채권 금리", macro.bonds), ("환율", ai2.fx), ("미국 물가", macro.inflation),
                                         ("경기침체 확률", ai2.recession)]),

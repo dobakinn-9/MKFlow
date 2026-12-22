@@ -1,0 +1,191 @@
+"""종합 확률: 여러 '전문가'(흐름 신호·AI·Claude)의 상승 확률을 최근 실제 성적에 따라 자동으로 섞어요.
+
+방법 (온라인 전문가 가중, 'Hedge'):
+- 날마다 각 전문가가 '5·20거래일 뒤 오를 확률'을 내요.
+- 결과가 확정된 과거 예측의 오차(브라이어 점수)를 최근 120거래일만 모아, 오차가 작은 전문가에게 지수적으로 큰 비중을 줘요.
+- 그래서 하락장이 이어지면 '흐름 지속' 쪽, 반등이 잦은 장에서는 '되돌림' 쪽으로 저절로 무게가 옮겨가요.
+- 결과는 그날 이후 정보를 전혀 쓰지 않고(미래 엿보기 없이) 과거 5년 내내 똑같이 계산해 검증해요.
+
+전문가
+ 기본률      : 오랜 기간 실제로 오른 비율 (아무것도 모를 때의 기준)
+ 추세        : 20·60일 이동평균선 위/아래와 배열
+ 모멘텀      : 최근 20거래일 수익률 방향
+ 되돌림      : 모멘텀의 반대(과매도 반등·과열 조정)
+ 흐름 점수   : 앱의 흐름 점수(−10~+10)
+ 위험선호    : 위험선호/회피 게이지
+ 외국인 수급 : 코스피 외국인 20일 순매수 (코스피만, 2023-09 이후)
+ AI 모델     : 매일 기록한 AI 예측 (2026-10-16 이후)
+ Claude 전망 : 매일 아침 Claude 시나리오의 상승 확률 (20거래일만, 2026-10-21 이후)
+
+GitHub Actions가 평일 하루 2번 실행해요 (tracker.py 다음). 직접 실행: cd market-flow && python ensemble.py
+"""
+from __future__ import annotations
+
+import json
+from datetime import datetime, timezone
+
+import numpy as np
+import pandas as pd
+
+import analysis as an
+import data as dt
+import ml
+
+OUT = dt.DATA_DIR / "ensemble.json"
+LOG = dt.DATA_DIR / "ensemble_pred.csv"
+TARGETS = {"^KS11": "코스피", "^GSPC": "S&P 500"}
+HORIZONS = [5, 20]
+WINDOW = 120   # 최근 몇 거래일 성적으로 비중을 정할지
+ETAS = [0.0, 2.0, 5.0, 10.0, 20.0]  # 몰아주는 세기 후보. 과거 5년(최근 1년 제외) 성적이 가장 좋은 값을 골라요
+LIVE_START = "2026-10-16"
+
+
+def _clip(p):
+    return p.clip(0.2, 0.8)
+
+
+def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
+    p = prices[t].dropna()
+    idx = p.index
+    e = pd.DataFrame(index=idx)
+    fwd = p.shift(-h) / p - 1
+    y = (fwd > 0).astype(float).where(fwd.notna())
+    base = y.expanding(min_periods=250).mean().shift(h)  # 그 시점까지 알려진 상승 비율
+    e["기본률"] = base.fillna(0.55)
+    ma20, ma60 = p.rolling(20).mean(), p.rolling(60).mean()
+    tr = ((p > ma20).astype(int) + (p > ma60).astype(int) + (ma20 > ma60).astype(int) - 1.5) / 1.5  # −1~+1
+    e["추세"] = 0.5 + 0.18 * tr
+    r20 = p / p.shift(20) - 1
+    vol = p.pct_change().rolling(60).std() * np.sqrt(20)
+    z = (r20 / vol).clip(-3, 3)
+    e["모멘텀"] = _clip(0.5 + 0.08 * z)
+    e["되돌림"] = _clip(0.5 - 0.08 * z)
+    try:
+        sc = an.flow_score(an.build_factors(prices, t)).reindex(idx)
+        e["흐름 점수"] = _clip(0.5 + sc / 25)
+    except Exception:
+        pass
+    ctx = ml.market_context(prices)
+    if "risk" in ctx:
+        e["위험선호"] = _clip(0.3 + 0.4 * ctx["risk"].reindex(idx))
+    if t == "^KS11":
+        try:
+            fl = pd.read_csv(dt.DATA_DIR / "kr" / "flows_KOSPI.csv", parse_dates=["date"]).set_index("date")["외국인"]
+            f20 = fl.rolling(20).sum()
+            scale = f20.abs().rolling(250, min_periods=60).mean()
+            e["외국인 수급"] = _clip(0.5 + 0.15 * np.tanh(f20 / scale)).reindex(idx).ffill(limit=3)
+        except Exception:
+            pass
+    # AI 모델: 매일 기록한 실제 예측
+    try:
+        pr = pd.read_csv(dt.DATA_DIR / "predictions.csv")
+        pr = pr[(pr["target"] == t) & (pr["horizon"] == h)]
+        s = pd.Series(pr["prob"].values, index=pd.to_datetime(pr["asof"])).groupby(level=0).last()
+        e["AI 모델"] = s.reindex(idx)
+    except Exception:
+        pass
+    # Claude 전망: 1개월 시나리오 → 20거래일만
+    if h == 20:
+        try:
+            o = pd.read_csv(dt.DATA_DIR / "outlook_log.csv")
+            mk = "kospi" if t == "^KS11" else "spx"
+            o = o[o["market"] == mk]
+            cp = (o["p_up"] + 0.5 * o["p_base"]) / 100
+            s = pd.Series(cp.values, index=pd.to_datetime(o["asof"])).groupby(level=0).last()
+            # Claude는 아침에 쓰므로 그 전 거래일 종가 기준으로 붙여요
+            s.index = [idx[idx < d][-1] if (idx < d).any() else d for d in s.index]
+            e["Claude 전망"] = s.groupby(level=0).last().reindex(idx)
+        except Exception:
+            pass
+    e["_y"] = y
+    return e
+
+
+def hedge(e: pd.DataFrame, h: int, eta: float = 5.0) -> tuple[pd.Series, pd.DataFrame]:
+    """날짜마다 '그날까지 결과가 확정된' 예측의 최근 오차로 비중을 정해 섞어요."""
+    cols = [c for c in e.columns if not c.startswith("_")]
+    P = e[cols]
+    y = e["_y"]
+    loss = (P.sub(y, axis=0)) ** 2  # 브라이어 오차 (결과 없는 날은 NaN)
+    # t일에 알 수 있는 결과는 t-h일 예측까지
+    known = loss.shift(h)
+    roll = known.rolling(WINDOW, min_periods=20).mean()
+    n_known = known.notna().rolling(WINDOW, min_periods=1).sum()
+    # 기록이 짧은 전문가(AI·Claude)는 기록 길이만큼만 믿어요
+    trust = (n_known / 40).clip(upper=1.0)
+    score = -eta * roll * 100
+    w = np.exp(score.sub(score.max(axis=1), axis=0)) * trust
+    w = w.where(P.notna(), 0).fillna(0)
+    w = w.div(w.sum(axis=1).replace(0, np.nan), axis=0)
+    ens = (P.fillna(0) * w).sum(axis=1).where(w.sum(axis=1) > 0)
+    ens = ens.fillna(P["기본률"])
+    return ens, w
+
+
+def stats(p: pd.Series, y: pd.Series) -> dict:
+    d = pd.DataFrame({"p": p, "y": y}).dropna()
+    if len(d) < 10:
+        return {"n": int(len(d))}
+    conf = d[(d["p"] - 0.5).abs() >= 0.08]
+    return {"n": int(len(d)), "hit": float(((d["p"] > 0.5) == (d["y"] == 1)).mean() * 100),
+            "brier": float(((d["p"] - d["y"]) ** 2).mean()), "up": float(d["y"].mean() * 100),
+            "conf_hit": float(((conf["p"] > 0.5) == (conf["y"] == 1)).mean() * 100) if len(conf) >= 10 else None,
+            "conf_share": float(len(conf) / len(d) * 100)}
+
+
+def main():
+    prices, _, note = dt.load_prices("10y")
+    if "샘플" in note and not dt.demo_mode():
+        raise SystemExit(f"실제 시세를 불러오지 못해 건너뛰어요: {note}")
+    out, rows = {"updated_utc": datetime.now(timezone.utc).isoformat(timespec="minutes"), "targets": {}}, []
+    for t, nm in TARGETS.items():
+        if t not in prices:
+            continue
+        for h in HORIZONS:
+            e = experts(prices, t, h)
+            y = e["_y"]
+            # 몰아주는 세기 고르기: 5년 전~1년 전 구간의 브라이어 점수로 (최근 1년은 검증용으로 남겨 둬요)
+            tune = (e.index >= e.index[-1] - pd.DateOffset(years=5)) & (e.index < e.index[-1] - pd.DateOffset(years=1))
+            best = min(ETAS, key=lambda k: stats(hedge(e, h, k)[0][tune], y[tune]).get("brier", 9))
+            ens, w = hedge(e, h, best)
+            cols = [c for c in e.columns if not c.startswith("_")]
+            start5 = e.index[-1] - pd.DateOffset(years=5)
+            periods = {"최근 5년": e.index >= start5, "최근 1년": e.index >= e.index[-1] - pd.DateOffset(years=1),
+                       "최근 3개월": e.index >= e.index[-1] - pd.DateOffset(months=3),
+                       "실전 기간(10/16~)": e.index >= pd.Timestamp(LIVE_START)}
+            tbl = {}
+            for pn, m in periods.items():
+                tbl[pn] = {"종합": stats(ens[m], y[m]), **{c: stats(e[c][m], y[m]) for c in cols}}
+            yearly = {}
+            for yr in sorted(set(e.index.year)):
+                m = (e.index.year == yr) & (e.index >= start5)
+                if m.sum() > 50:
+                    yearly[str(yr)] = {"종합": stats(ens[m], y[m]).get("hit"), "추세": stats(e["추세"][m], y[m]).get("hit"),
+                                       "되돌림": stats(e["되돌림"][m], y[m]).get("hit"), "실제 상승": stats(ens[m], y[m]).get("up")}
+            last = e.index[-1]
+            wl = w.loc[last]
+            hist_w = w[w.index >= start5].resample("ME").mean().round(3)
+            out["targets"][f"{t}|{h}"] = {
+                "name": nm, "horizon": h, "asof": str(last.date()), "prob": float(ens.loc[last]), "eta": best,
+                "experts": {c: (None if pd.isna(e.loc[last, c]) else float(e.loc[last, c])) for c in cols},
+                "weights": {c: float(wl.get(c, 0)) for c in cols},
+                "stats": tbl, "yearly": yearly,
+                "weights_monthly": {"index": [d.strftime("%Y-%m") for d in hist_w.index],
+                                    **{c: hist_w[c].fillna(0).tolist() for c in cols}},
+            }
+            rows.append({"asof": str(last.date()), "target": t, "horizon": h, "prob": round(float(ens.loc[last]), 4),
+                         "top_expert": wl.idxmax(), "top_weight": round(float(wl.max()), 3), "price": float(prices[t].dropna().iloc[-1])})
+            s5 = tbl["최근 5년"]["종합"]
+            print(f"{nm} {h}일: 종합 {ens.loc[last] * 100:.0f}% · 5년 검증 적중 {s5.get('hit', 0):.1f}% · 확신 구간 {s5.get('conf_hit') or 0:.1f}% "
+                  f"· 실전기간 {tbl['실전 기간(10/16~)']['종합'].get('hit', float('nan')):.1f}% · 1위 {wl.idxmax()}({wl.max():.0%})")
+    OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    log = pd.read_csv(LOG) if LOG.exists() else pd.DataFrame(columns=list(rows[0]) if rows else [])
+    nw = pd.DataFrame(rows)
+    if len(log):
+        key = set(zip(log["asof"], log["target"], log["horizon"].astype(int)))
+        nw = nw[[(a, b, int(c)) not in key for a, b, c in zip(nw["asof"], nw["target"], nw["horizon"])]]
+    pd.concat([log, nw], ignore_index=True).to_csv(LOG, index=False)
+
+
+if __name__ == "__main__":
+    main()
