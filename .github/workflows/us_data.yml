@@ -45,7 +45,8 @@ jobs:
           if git diff --cached --quiet; then echo "바뀐 내용이 없어요."; exit 0; fi
           git commit -m "미국 공식 통계 갱신 $(TZ=Asia/Seoul date +%Y-%m-%d)"
           for i in 1 2 3 4; do
-            git pull --rebase origin main && git push && exit 0
+            if git pull --rebase -X theirs origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
             echo "저장 재시도 $i"; sleep $((i*15))
           done
           exit 1
