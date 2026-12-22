@@ -310,10 +310,11 @@ def main():
         dfd.round(4).to_csv(dt.DATA_DIR / "ensemble_daily.csv", index=False)
     log = pd.read_csv(LOG) if LOG.exists() else pd.DataFrame(columns=list(rows[0]) if rows else [])
     nw = pd.DataFrame(rows)
-    if len(log):
-        key = set(zip(log["asof"], log["target"], log["horizon"].astype(int)))
-        nw = nw[[(a, b, int(c)) not in key for a, b, c in zip(nw["asof"], nw["target"], nw["horizon"])]]
-    pd.concat([log, nw], ignore_index=True).to_csv(LOG, index=False)
+    if len(log) and len(nw):
+        # 같은 기준일을 하루에 여러 번 계산하면(새 AI 예측·뉴스 점수가 나중에 들어옴) 마지막 계산을 남겨요 — 화면 숫자와 같게
+        key = set(zip(nw["asof"], nw["target"], nw["horizon"].astype(int)))
+        log = log[[(a, b, int(c)) not in key for a, b, c in zip(log["asof"], log["target"], log["horizon"])]]
+    pd.concat([log, nw], ignore_index=True).sort_values(["asof", "target", "horizon"]).to_csv(LOG, index=False)
 
 
 if __name__ == "__main__":
