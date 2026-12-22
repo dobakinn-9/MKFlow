@@ -33,8 +33,9 @@ MODEL_FILE = dt.DATA_DIR / "leaders_model.json"
 HORIZONS = [5, 20]
 BENCH = {"KR": "^KS11", "US": "^GSPC"}
 FX = {"KR": "KRW=X", "US": "DX-Y.NYB"}
-PRED_COLS = ["asof", "market", "sector", "code", "name", "horizon", "p_lr", "p_gb", "prob", "price",
+PRED_COLS = ["asof", "market", "sector", "code", "name", "kind", "horizon", "p_lr", "p_gb", "prob", "price", "bench_price",
              "due_price", "ret_pct", "actual_up", "hit", "graded_on"]
+KINDS = {"y": "abs", "r": "rel"}  # y: 오를 확률, r: 지수보다 강할 확률
 
 
 def _pct(s, n):
@@ -73,8 +74,12 @@ def build_panel(lp: pd.DataFrame, prices: pd.DataFrame, market: str, uni: list[d
             continue
         f = stock_features(lp[u["code"]], bench, ctx, prices, market)
         p = lp[u["code"]].reindex(f.index)
+        b = bench.reindex(f.index).ffill()
         for h in HORIZONS:
-            f[f"y{h}"] = (p.shift(-h) / p - 1 > 0).astype(float).where(p.shift(-h).notna())
+            fr, br = p.shift(-h) / p - 1, b.shift(-h) / b - 1
+            f[f"y{h}"] = (fr > 0).astype(float).where(p.shift(-h).notna())
+            f[f"r{h}"] = (fr > br).astype(float).where(p.shift(-h).notna() & b.shift(-h).notna())
+        f["bench"] = b
         f["price"] = p
         f["code"] = u["code"]
         rows.append(f)
@@ -82,13 +87,13 @@ def build_panel(lp: pd.DataFrame, prices: pd.DataFrame, market: str, uni: list[d
 
 
 def feat_cols(panel: pd.DataFrame) -> list[str]:
-    skip = {"y5", "y20", "price", "code"}
+    skip = {"y5", "y20", "r5", "r20", "price", "code", "bench"}
     return [c for c in panel.columns if c not in skip and panel[c].notna().mean() > 0.6]
 
 
-def _fit(train: pd.DataFrame, cols, h):
+def _fit(train: pd.DataFrame, cols, h, tgt="y"):
     train = train.sort_index()
-    X, y = train[cols].values, train[f"y{h}"].values
+    X, y = train[cols].values, train[f"{tgt}{h}"].values
     # 날짜 기준 최근 가중치 (같은 날 여러 종목은 같은 가중치)
     days = (train.index.max() - train.index).days.values
     sw = 0.5 ** (days / (ml.HALF_LIFE * 365 / 252))
@@ -98,18 +103,18 @@ def _fit(train: pd.DataFrame, cols, h):
     return lr, gb
 
 
-def holdout(panel, cols, h) -> dict:
+def holdout(panel, cols, h, tgt="y") -> dict:
     """최근 1년(250거래일)을 떼어 두고 그 전으로만 학습해 맞혀 본 성적."""
-    d = panel.dropna(subset=cols + [f"y{h}"])
+    d = panel.dropna(subset=cols + [f"{tgt}{h}"])
     dates = np.sort(d.index.unique())
     if len(dates) < 600:
         return {}
     cut = dates[-250]
     tr = d[d.index < cut - pd.Timedelta(days=int(h * 1.5))]
     te = d[d.index >= cut]
-    lr, gb = _fit(tr, cols, h)
+    lr, gb = _fit(tr, cols, h, tgt)
     p = 0.5 * lr.predict_proba(te[cols].values)[:, 1] + 0.5 * gb.predict_proba(te[cols].values)[:, 1]
-    y = te[f"y{h}"].values
+    y = te[f"{tgt}{h}"].values
     from sklearn.metrics import roc_auc_score
     base = float(y.mean())
     # 상위 20% 확률 종목의 실제 상승 비율 (종목 고르기에 쓸모 있는지)
@@ -120,16 +125,16 @@ def holdout(panel, cols, h) -> dict:
             "from": str(pd.Timestamp(cut).date())}
 
 
-def predict_latest(panel, cols, h, market) -> pd.DataFrame:
-    lab = panel.dropna(subset=cols + [f"y{h}"])
-    lr, gb = _fit(lab, cols, h)
+def predict_latest(panel, cols, h, market, tgt="y") -> pd.DataFrame:
+    lab = panel.dropna(subset=cols + [f"{tgt}{h}"])
+    lr, gb = _fit(lab, cols, h, tgt)
     last = panel.dropna(subset=cols).groupby("code").tail(1)
     X = last[cols].values
-    return pd.DataFrame({"code": last["code"].values, "asof": last.index, f"p_lr{h}": lr.predict_proba(X)[:, 1],
-                         f"p_gb{h}": gb.predict_proba(X)[:, 1]})
+    return pd.DataFrame({"code": last["code"].values, "asof": last.index, f"{tgt}_lr{h}": lr.predict_proba(X)[:, 1],
+                         f"{tgt}_gb{h}": gb.predict_proba(X)[:, 1]})
 
 
-def grade(log: pd.DataFrame, lp: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+def grade(log: pd.DataFrame, lp: pd.DataFrame, prices: pd.DataFrame | None = None) -> tuple[pd.DataFrame, int]:
     n = 0
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for i, r in log[log["actual_up"].isna()].iterrows():
@@ -140,8 +145,17 @@ def grade(log: pd.DataFrame, lp: pd.DataFrame) -> tuple[pd.DataFrame, int]:
         after = s[s.index > pd.Timestamp(r["asof"])]
         if len(after) < int(r["horizon"]):
             continue
+        due_day = after.index[int(r["horizon"]) - 1]
         due = float(after.iloc[int(r["horizon"]) - 1])
         up = float(due > r["price"])
+        if r.get("kind") == "rel":
+            if prices is None or pd.isna(r.get("bench_price")):
+                continue
+            bm = prices[BENCH[r["market"]]].dropna()
+            bd = bm[bm.index <= due_day]
+            if bd.empty:
+                continue
+            up = float(due / r["price"] > float(bd.iloc[-1]) / r["bench_price"])
         log.loc[i, ["due_price", "ret_pct", "actual_up", "hit", "graded_on"]] = \
             [due, (due / r["price"] - 1) * 100, up, float((r["prob"] > 0.5) == bool(up)), today]
         n += 1
@@ -166,13 +180,15 @@ def main():
         cols = feat_cols(panel)
         model_info[market] = {"features": cols, "stocks": int(panel["code"].nunique())}
         preds = None
-        for h in HORIZONS:
-            try:
-                model_info[market][f"h{h}"] = holdout(panel, cols, h)
-            except Exception as e:
-                model_info[market][f"h{h}"] = {"error": str(e)[:120]}
-            ph = predict_latest(panel, cols, h, market)
-            preds = ph if preds is None else preds.merge(ph.drop(columns="asof"), on="code")
+        for tgt in ("y", "r"):
+            for h in HORIZONS:
+                key = f"h{h}" if tgt == "y" else f"rel{h}"
+                try:
+                    model_info[market][key] = holdout(panel, cols, h, tgt)
+                except Exception as e:
+                    model_info[market][key] = {"error": str(e)[:120]}
+                ph = predict_latest(panel, cols, h, market, tgt)
+                preds = ph if preds is None else preds.merge(ph.drop(columns="asof"), on="code")
         last = panel.dropna(subset=cols).groupby("code").tail(1)
         for (_, r), (_, pr) in zip(last.iterrows(), preds.set_index("code").loc[last["code"]].reset_index().iterrows()):
             code = r["code"]
@@ -185,31 +201,36 @@ def main():
                    "ma20_gap": float(r["ma20_gap"] * 100), "ma60_gap": float(r["ma60_gap"] * 100),
                    "ma_cross": float(r["ma_cross"] * 100), "rsi": float(r["rsi"] * 100),
                    "high52_gap": float(r["high52_gap"] * 100), "rs20": float(r["rs20"] * 100), "rs60": float(r["rs60"] * 100)}
-            for h in HORIZONS:
-                row[f"p{h}"] = round(0.5 * pr[f"p_lr{h}"] + 0.5 * pr[f"p_gb{h}"], 4)
-                new_preds.append({"asof": r.name.normalize(), "market": market, "sector": u["sector"], "code": code,
-                                  "name": u["name"], "horizon": h, "p_lr": round(pr[f"p_lr{h}"], 4),
-                                  "p_gb": round(pr[f"p_gb{h}"], 4), "prob": row[f"p{h}"], "price": float(r["price"])})
+            for tgt, col in (("y", "p"), ("r", "q")):
+                for h in HORIZONS:
+                    row[f"{col}{h}"] = round(0.5 * pr[f"{tgt}_lr{h}"] + 0.5 * pr[f"{tgt}_gb{h}"], 4)
+                    new_preds.append({"asof": r.name.normalize(), "market": market, "sector": u["sector"], "code": code,
+                                      "name": u["name"], "kind": KINDS[tgt], "horizon": h, "p_lr": round(pr[f"{tgt}_lr{h}"], 4),
+                                      "p_gb": round(pr[f"{tgt}_gb{h}"], 4), "prob": row[f"{col}{h}"], "price": float(r["price"]),
+                                      "bench_price": float(r["bench"])})
             latest_rows.append(row)
 
     pd.DataFrame(latest_rows).to_csv(LATEST_FILE, index=False)
     log = pd.read_csv(PRED_FILE, parse_dates=["asof"], dtype={"code": str}) if PRED_FILE.exists() else pd.DataFrame(columns=PRED_COLS)
-    log, n_graded = grade(log, lp)
+    if "kind" not in log:
+        log["kind"] = "abs"
+    log["kind"] = log["kind"].fillna("abs")
+    log, n_graded = grade(log, lp, prices)
     nw = pd.DataFrame(new_preds)
     if len(nw):
-        key = set(zip(pd.to_datetime(log["asof"]), log["code"].astype(str), log["horizon"].astype(int))) if len(log) else set()
-        nw = nw[[(a, c, h) not in key for a, c, h in zip(nw["asof"], nw["code"], nw["horizon"])]]
+        key = set(zip(pd.to_datetime(log["asof"]), log["code"].astype(str), log["kind"], log["horizon"].astype(int))) if len(log) else set()
+        nw = nw[[(a, c, k, h) not in key for a, c, k, h in zip(nw["asof"], nw["code"], nw["kind"], nw["horizon"])]]
         log = pd.concat([log, nw], ignore_index=True)
     log = log.reindex(columns=PRED_COLS)
     log["asof"] = pd.to_datetime(log["asof"]).dt.strftime("%Y-%m-%d")
-    log.sort_values(["asof", "market", "code", "horizon"]).to_csv(PRED_FILE, index=False)
+    log.sort_values(["asof", "market", "code", "kind", "horizon"]).to_csv(PRED_FILE, index=False)
     model_info["updated_utc"] = datetime.now(timezone.utc).isoformat(timespec="minutes")
     MODEL_FILE.write_text(json.dumps(model_info, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"대장주 {len(latest_rows)}종목 예측 · 새 기록 {len(nw)}건 · 채점 {n_graded}건")
     for m, info in model_info.items():
         if isinstance(info, dict):
-            for h in HORIZONS:
-                print(f"  {m} {h}일 검증: {info.get(f'h{h}')}")
+            for k in ("h5", "h20", "rel5", "rel20"):
+                print(f"  {m} {k} 검증: {info.get(k)}")
 
 
 if __name__ == "__main__":

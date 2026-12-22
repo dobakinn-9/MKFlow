@@ -14,6 +14,10 @@
  흐름 점수   : 앱의 흐름 점수(−10~+10)
  위험선호    : 위험선호/회피 게이지
  외국인 수급 : 코스피 외국인 20일 순매수 (코스피만, 2023-09 이후)
+ 신용 스프레드: 하이일드 채권 ÷ 국채 20일 변화
+ 변동성 구조 : VIX ÷ VIX 3개월 (1보다 크면 단기 공포가 극단적)
+ 이익 전망   : 코스피 ÷ 추정PER = 시장 예상 이익의 변화 (2026-10-27 이후)
+ 뉴스 분위기 : Claude 뉴스 점수 (2026-10-21 이후)
  AI 모델     : 매일 기록한 AI 예측 (2026-10-16 이후)
  Claude 전망 : 매일 아침 Claude 시나리오의 상승 확률 (20거래일만, 2026-10-21 이후)
 
@@ -77,6 +81,34 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
             e["외국인 수급"] = _clip(0.5 + 0.15 * np.tanh(f20 / scale)).reindex(idx).ffill(limit=3)
         except Exception:
             pass
+    # 신용 스프레드: 하이일드 채권이 국채보다 강하면(스프레드 축소) 위험자산에 우호
+    if {"HYG", "IEF"} <= set(prices.columns):
+        cr = np.log(prices["HYG"].ffill() / prices["IEF"].ffill())
+        cz = ((cr - cr.shift(20)) / (cr.diff().rolling(250, min_periods=60).std() * np.sqrt(20))).clip(-3, 3)
+        e["신용 스프레드"] = _clip(0.5 + 0.08 * cz.reindex(idx).ffill(limit=3))
+    # 변동성 구조: 단기 공포(VIX)가 3개월 VIX보다 높으면(역전) 공포 정점 → 과거엔 이후 반등이 많았어요
+    if {"^VIX", "^VIX3M"} <= set(prices.columns):
+        ts = (prices["^VIX"].ffill() / prices["^VIX3M"].ffill()).reindex(idx).ffill(limit=3)
+        e["변동성 구조"] = _clip(0.5 + 0.6 * (ts - 0.9).clip(-0.25, 0.25))
+    # 이익 전망 변화(코스피): 지수 ÷ 추정PER = 시장이 예상하는 이익, 그 20일 변화
+    if t == "^KS11":
+        try:
+            v = pd.read_csv(dt.DATA_DIR / "kr" / "valuation_KOSPI.csv", parse_dates=["date"]).set_index("date")
+            ix = pd.read_csv(dt.DATA_DIR / "kr" / "index_KOSPI.csv", parse_dates=["date"]).set_index("date")["종가"]
+            feps = (ix.reindex(v.index) / v["추정PER"]).dropna()
+            ch = feps / feps.shift(min(20, max(len(feps) // 3, 5))) - 1
+            e["이익 전망"] = _clip(0.5 + 3.0 * ch).reindex(idx).ffill(limit=3)
+        except Exception:
+            pass
+    # 뉴스 분위기(Claude가 매일 매기는 −5~+5)
+    try:
+        ns = pd.read_csv(dt.DATA_DIR / "news_sentiment.csv", parse_dates=["date"]).set_index("date")
+        col = "kr" if t == "^KS11" else "us"
+        s = ns[col].astype(float)
+        s.index = [idx[idx < d][-1] if (idx < d).any() else d for d in s.index]  # 아침에 쓴 점수 → 전 거래일
+        e["뉴스 분위기"] = _clip(0.5 + s.groupby(level=0).last() / 12).reindex(idx)
+    except Exception:
+        pass
     # AI 모델: 매일 기록한 실제 예측
     try:
         pr = pd.read_csv(dt.DATA_DIR / "predictions.csv")

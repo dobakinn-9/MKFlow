@@ -64,8 +64,10 @@ def model_trust() -> dict:
     try:
         info = json.loads(f.read_text(encoding="utf-8"))
         for m in ("KR", "US"):
-            auc = (info.get(m, {}).get("h20") or {}).get("auc")
-            out[m] = {"auc": auc, "w": 0.0 if auc is None or auc < 0.53 else 0.5 if auc < 0.56 else 1.0}
+            for key, name in (("h20", "abs"), ("rel20", "rel")):
+                auc = (info.get(m, {}).get(key) or {}).get("auc")
+                out.setdefault(m, {})[name] = {"auc": auc, "w": 0.0 if auc is None or auc < 0.53 else 0.5 if auc < 0.56 else 1.0}
+            out[m]["auc"], out[m]["w"] = out[m]["abs"]["auc"], out[m]["abs"]["w"]
     except Exception:
         pass
     return out
@@ -90,17 +92,27 @@ def risk_level() -> float | None:
 
 
 # ── 신호 계산 ────────────────────────────────────────────
+def _ai_pts(p):
+    return 2 if p >= 0.62 else 1 if p >= 0.55 else -2 if p <= 0.38 else -1 if p <= 0.45 else 0
+
+
 def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict | None, risk: float | None,
-                trust: float = 1.0, valuation: dict | None = None) -> dict:
+                trust: float | dict = 1.0, valuation: dict | None = None) -> dict:
     parts: list[tuple[str, float, str]] = []  # (항목, 점수, 이유)
-    p20, p5 = r.get("p20"), r.get("p5")
+    tw = trust if isinstance(trust, dict) else {"abs": {"w": trust}, "rel": {"w": 0.0}}
+    p20, p5, q20, q5 = r.get("p20"), r.get("p5"), r.get("q20"), r.get("q5")
+    ai = []
     if pd.notna(p20):
-        raw = 2 if p20 >= 0.62 else 1 if p20 >= 0.55 else -2 if p20 <= 0.38 else -1 if p20 <= 0.45 else 0
-        why = f"20거래일 뒤 오를 확률 {p20 * 100:.0f}% (5거래일 {p5 * 100:.0f}%)"
-        if trust < 1:
-            why += (" — 최근 1년 검증 성적이 동전 던지기 수준이라 점수에 넣지 않았어요" if trust == 0
-                    else " — 검증 성적이 약해 절반만 반영했어요")
-        parts.append(("AI 예측", raw * trust, why))
+        w = tw.get("abs", {}).get("w", 0)
+        ai.append((_ai_pts(p20) * w, w, f"오를 확률 20일 {p20 * 100:.0f}%·5일 {p5 * 100:.0f}%"
+                   + ("" if w == 1 else " (검증 낮아 제외)" if w == 0 else " (절반 반영)")))
+    if q20 is not None and pd.notna(q20):
+        w = tw.get("rel", {}).get("w", 0)
+        ai.append((_ai_pts(q20) * w, w, f"지수보다 강할 확률 20일 {q20 * 100:.0f}%·5일 {q5 * 100:.0f}%"
+                   + ("" if w == 1 else " (검증 낮아 제외)" if w == 0 else " (절반 반영)")))
+    if ai:
+        n_used = max(1, sum(1 for _, w, _ in ai if w > 0))
+        parts.append(("AI 예측", sum(p for p, _, _ in ai) / n_used, " · ".join(t for _, _, t in ai)))
     up = r["ma20_gap"] > 0 and r["ma60_gap"] > 0 and r["ma_cross"] > 0
     dn = r["ma20_gap"] < 0 and r["ma60_gap"] < 0 and r["ma_cross"] < 0
     parts.append(("추세", 1 if up else -1 if dn else 0,
@@ -141,7 +153,7 @@ def build_table(latest: pd.DataFrame, market: str) -> pd.DataFrame:
     flows = stock_flow_stats() if market == "KR" else pd.DataFrame()
     quads = sector_quadrants() if market == "KR" else {}
     risk = risk_level()
-    trust = model_trust().get(market, {}).get("w", 1.0)
+    trust = model_trust().get(market, {"abs": {"w": 0}, "rel": {"w": 0}})
     vals = {}
     try:
         from views import fundamentals as fd
@@ -169,12 +181,13 @@ def _trend_txt(r):
 def _table(df: pd.DataFrame, market: str):
     show = pd.DataFrame({
         "종목": df["name"], "신호": df["signal"], "점수": df["total"], "현재가": df["price"],
-        "1일(%)": df["chg1"], "1개월(%)": df["chg20"], "5일 상승확률": df["p5"] * 100, "20일 상승확률": df["p20"] * 100,
+        "1일(%)": df["chg1"], "1개월(%)": df["chg20"], "20일 상승확률": df["p20"] * 100,
+        "20일 시장보다 강할 확률": (df["q20"] * 100) if "q20" in df else None,
         "추세": df.apply(_trend_txt, axis=1)})
     cfg = {"점수": st.column_config.NumberColumn(format="%+.1f"),
            "현재가": st.column_config.NumberColumn(format="%,.0f" if market == "KR" else "%,.2f"),
            "1일(%)": st.column_config.NumberColumn(format="%+.2f"), "1개월(%)": st.column_config.NumberColumn(format="%+.1f"),
-           "5일 상승확률": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100),
+           "20일 시장보다 강할 확률": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100),
            "20일 상승확률": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)}
     if market == "KR":
         show["외국인 20일(억)"], show["기관 20일(억)"] = df["f20"], df["i20"]
@@ -227,10 +240,10 @@ def _model_record(market: str):
         if f.exists():
             info = json.loads(f.read_text(encoding="utf-8")).get(market, {})
             rows = []
-            for h in (5, 20):
-                m = info.get(f"h{h}") or {}
+            for key, lbl in (("h5", "오를까 5일"), ("h20", "오를까 20일"), ("rel5", "지수보다 강할까 5일"), ("rel20", "지수보다 강할까 20일")):
+                m = info.get(key) or {}
                 if "hit" in m:
-                    rows.append({"기간": f"{h}거래일 뒤", "검증 시작": m["from"], "적중률(%)": m["hit"], "늘 한쪽으로 찍기(%)": m["naive"],
+                    rows.append({"예측": lbl, "검증 시작": m["from"], "적중률(%)": m["hit"], "늘 한쪽으로 찍기(%)": m["naive"],
                                  "AUC": m["auc"], "확률 상위 20% 실제 상승(%)": m["top20_up"], "확률 하위 20% 실제 상승(%)": m["bottom20_up"]})
             if rows:
                 st.markdown("**최근 1년 떼어 놓고 맞혀 보기** — 그 전 데이터로만 학습해 최근 1년을 예측한 결과예요.")
@@ -244,10 +257,11 @@ def _model_record(market: str):
             log = pd.read_csv(f, dtype={"code": str})
             g = log[(log["market"] == market) & log["actual_up"].notna()]
             if len(g):
-                tb = g.groupby("horizon").agg(채점=("hit", "size"), 적중률=("hit", "mean"), 실제상승=("actual_up", "mean"))
+                g = g.assign(kind=g.get("kind", pd.Series("abs", index=g.index)).fillna("abs").map({"abs": "오를까", "rel": "지수보다 강할까"}))
+                tb = g.groupby(["kind", "horizon"]).agg(채점=("hit", "size"), 적중률=("hit", "mean"), 실제상승=("actual_up", "mean"))
                 tb[["적중률", "실제상승"]] *= 100
                 st.markdown("**실전 기록** (매일 기록한 예측을 만기에 채점)")
-                st.dataframe(tb.reset_index().rename(columns={"horizon": "기간(거래일)", "적중률": "적중률(%)", "실제상승": "실제 상승 비율(%)"}),
+                st.dataframe(tb.reset_index().rename(columns={"kind": "예측", "horizon": "기간(거래일)", "적중률": "적중률(%)", "실제상승": "실제 '예' 비율(%)"}),
                              hide_index=True, use_container_width=True)
             else:
                 st.caption(f"실전 기록: {len(log[log['market'] == market])}건 기록 중, 5거래일 뒤부터 채점이 시작돼요.")
@@ -257,7 +271,7 @@ def page():
     st.title("대장주 예측·신호")
     cm.explain(f"""
 - 분야별 **대장주**마다 AI가 **5거래일·20거래일 뒤 오를 확률**을 계산하고, 여기에 **추세·수급·업종 순환·뉴스·시장 환경**을 점수로 더해 **{BUY} / {HOLD} / {SELL}** 신호를 붙여요.
-- 점수: AI 예측 −2~+2(검증 성적이 낮으면 0) · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환(한국)·S&P 500 대비 상대강도(미국) −1~+1 · 뉴스(Claude) −2~+2 · 가치(저평가/고평가) ±1 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
+- 점수: AI 예측 −2~+2(오를 확률·지수보다 강할 확률 중 검증을 통과한 것만) · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환(한국)·S&P 500 대비 상대강도(미국) −1~+1 · 뉴스(Claude) −2~+2 · 가치(저평가/고평가) ±1 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
 - AI는 대장주들을 시장별로 함께 학습하고 **최근 데이터에 더 큰 비중**을 둬요. 매일 예측을 기록하고 만기에 채점해 성적이 쌓여요.
 - 뉴스 점수는 매일 아침 Claude가 분야·종목 소식을 읽고 매겨요.
 - ⚠️ **규칙과 모델이 계산한 참고 신호예요. 투자 권유가 아니고, 저는 금융 자문가가 아니에요.** 개별 종목은 지수보다 훨씬 예측하기 어렵고, 실적 발표·공시 하루에 크게 바뀔 수 있어요.
@@ -280,11 +294,15 @@ def page():
                 st.info("이 시장의 예측이 아직 없어요.")
                 continue
             tr = model_trust().get(market, {})
-            if tr.get("w", 1) < 1 and tr.get("auc") is not None:
-                st.warning(f"⚠️ 이 시장의 대장주 AI는 최근 1년 검증에서 AUC {tr['auc']:.2f}로 동전 던지기(0.50)와 비슷했어요. "
-                           + ("그래서 지금은 AI 확률을 **참고로만 보여 주고 신호 점수에는 넣지 않아요**." if tr["w"] == 0
-                              else "그래서 AI 점수는 **절반만** 반영해요.")
-                           + " 신호는 추세·수급·업종 순환·뉴스로 정해지고, 검증 성적이 좋아지면 자동으로 다시 반영돼요.")
+            msgs = []
+            for k, nm in (("abs", "오를 확률"), ("rel", "지수보다 강할 확률")):
+                t = tr.get(k, {})
+                if t.get("auc") is not None:
+                    state = "신호에 반영" if t["w"] == 1 else "절반만 반영" if t["w"] == 0.5 else "참고만(신호 제외)"
+                    msgs.append(f"{nm} AUC {t['auc']:.2f} → **{state}**")
+            if msgs:
+                (st.info if any(tr.get(k, {}).get("w", 0) > 0 for k in ("abs", "rel")) else st.warning)(
+                    "🧪 최근 1년 떼어 놓고 검증한 AI 성적(0.50 = 동전 던지기, 0.53 이상이어야 반영): " + " · ".join(msgs))
             cnt = df["signal"].value_counts()
             c1, c2, c3 = st.columns(3)
             c1.metric(BUY, f"{cnt.get(BUY, 0)}종목")

@@ -90,12 +90,12 @@ FX = ["KRW=X", "DX-Y.NYB"]
 COMMOD = ["CL=F", "GC=F"]
 MACRO = ["^VIX"] + RATES + FX + COMMOD
 
-HIDDEN_TICKERS = ["HG=F", "HYG", "IEF", "^DJT", "EEM", "JPY=X", "^MOVE", "BTC-USD"]
+HIDDEN_TICKERS = ["HG=F", "HYG", "IEF", "^DJT", "EEM", "JPY=X", "^MOVE", "BTC-USD", "^VIX3M"]
 
 # 채권: 만기별 미국 국채 금리와 채권 ETF
 BOND_TICKERS = {"^IRX": "3개월물", "^FVX": "5년물", "^TNX": "10년물", "^TYX": "30년물"}
 BOND_ETFS = {"SHY": "단기 국채 ETF (1~3년)", "IEF": "중기 국채 ETF (7~10년)", "TLT": "장기 국채 ETF (20년+)",
-             "TIP": "물가연동 국채 ETF"}
+             "TIP": "물가연동 국채 ETF", "^VIX3M": "VIX 3개월"}
 # 대략적인 듀레이션(금리 1%p 변할 때 가격이 몇 % 움직이는지)
 DURATION = {"SHY": 1.9, "IEF": 7.3, "TLT": 16.5, "10년 국채": 8.5}
 
@@ -138,7 +138,7 @@ def name(ticker: str) -> str:
     extra = {"HG=F": "구리", "HYG": "하이일드 채권 ETF", "IEF": "미 중기 국채 ETF", "^DJT": "다우 운송",
              "EEM": "신흥국 주식 ETF", "JPY=X": "엔/달러", "^MOVE": "MOVE 지수", "BTC-USD": "비트코인",
              "^FVX": "미 5년물 금리", "^TYX": "미 30년물 금리", "SHY": "단기 국채 ETF", "TLT": "장기 국채 ETF",
-             "TIP": "물가연동 국채 ETF"}
+             "TIP": "물가연동 국채 ETF", "^VIX3M": "VIX 3개월"}
     return extra.get(ticker, ticker)
 
 
