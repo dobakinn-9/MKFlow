@@ -175,6 +175,7 @@ def main():
     prices, _, note = dt.load_prices("10y")
     if "샘플" in note and not dt.demo_mode():
         raise SystemExit(f"실제 시세를 불러오지 못해 건너뛰어요: {note}")
+    daily = []
     out, rows = {"updated_utc": datetime.now(timezone.utc).isoformat(timespec="minutes"), "targets": {}}, []
     for t, nm in TARGETS.items():
         if t not in prices:
@@ -211,12 +212,21 @@ def main():
                 "weights_monthly": {"index": [d.strftime("%Y-%m") for d in hist_w.index],
                                     **{c: hist_w[c].fillna(0).tolist() for c in cols}},
             }
+            # 날짜별 전문가 확률·실제 결과 저장 (최근 300거래일, 회고 분석·화면용)
+            dd = e.tail(300).copy()
+            dd["종합"] = ens.tail(300)
+            dd.insert(0, "horizon", h)
+            dd.insert(0, "target", t)
+            daily.append(dd.reset_index().rename(columns={"index": "date", "Date": "date"}))
             rows.append({"asof": str(last.date()), "target": t, "horizon": h, "prob": round(float(ens.loc[last]), 4),
                          "top_expert": wl.idxmax(), "top_weight": round(float(wl.max()), 3), "price": float(prices[t].dropna().iloc[-1])})
             s5 = tbl["최근 5년"]["종합"]
             print(f"{nm} {h}일: 종합 {ens.loc[last] * 100:.0f}% · 5년 검증 적중 {s5.get('hit', 0):.1f}% · 확신 구간 {s5.get('conf_hit') or 0:.1f}% "
                   f"· 실전기간 {tbl['실전 기간(10/16~)']['종합'].get('hit', float('nan')):.1f}% · 1위 {wl.idxmax()}({wl.max():.0%})")
     OUT.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
+    if daily:
+        dfd = pd.concat(daily, ignore_index=True)
+        dfd.rename(columns={dfd.columns[2]: "date"}).round(4).to_csv(dt.DATA_DIR / "ensemble_daily.csv", index=False)
     log = pd.read_csv(LOG) if LOG.exists() else pd.DataFrame(columns=list(rows[0]) if rows else [])
     nw = pd.DataFrame(rows)
     if len(log):
