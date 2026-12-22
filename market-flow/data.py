@@ -354,8 +354,11 @@ def load_events() -> tuple[pd.DataFrame | None, str]:
     f = DATA_DIR / "events.csv"
     if not f.exists():
         return None, "data/events.csv 파일이 없어요"
-    df = pd.read_csv(f, parse_dates=["date"]).sort_values("date")
-    return df, "공개 일정 보도를 정리한 파일 (data/events.csv)"
+    try:
+        df = pd.read_csv(f, parse_dates=["date"])
+    except Exception:  # 쉼표가 잘못 들어간 줄이 있어도 나머지는 보여줘요
+        df = pd.read_csv(f, parse_dates=["date"], engine="python", on_bad_lines="skip")
+    return df.sort_values("date"), "공개 일정 보도를 정리한 파일 (data/events.csv)"
 
 
 def load_event_log() -> tuple[pd.DataFrame | None, str]:
@@ -363,7 +366,11 @@ def load_event_log() -> tuple[pd.DataFrame | None, str]:
     f = DATA_DIR / "event_log.csv"
     if not f.exists():
         return None, "사건 기록 파일이 아직 없어요"
-    df = pd.read_csv(f, parse_dates=["date"]).sort_values("date")
+    try:
+        df = pd.read_csv(f, parse_dates=["date"])
+    except Exception:
+        df = pd.read_csv(f, parse_dates=["date"], engine="python", on_bad_lines="skip")
+    df = df.sort_values("date")
     return df, "Claude가 매일 정리하는 사건 기록 (data/event_log.csv)"
 
 
