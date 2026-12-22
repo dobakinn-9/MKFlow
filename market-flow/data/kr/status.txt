@@ -9,4 +9,5 @@
   ✓ 분야별 수급: 10개 분야 · 43종목 · 130거래일
   ✓ valuation_KOSPI: PER 6.49 · PBR 1.41 · 추정PER 4.91 · 배당 2.56% · 160종목 · 41일치
   ✓ valuation_KOSDAQ: PER 20.97 · PBR 3.62 · 추정PER 20.41 · 배당 0.67% · 150종목 · 41일치
+  ✓ deposit: 200일 (2026-02-27 ~ 2026-12-18) · 예탁금 85.3조 · 신용잔고 25.4조
   · VKOSPI: 네이버 증권에 해당 지수 없음 (시도: VKOSPI, VKOSPI200, KPI200VIX, KOSPI200VIX, KVIX, V-KOSPI200) → 앱은 코스피 실제 변동성으로 대신 보여줘요
