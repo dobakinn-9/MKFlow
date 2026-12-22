@@ -4,6 +4,9 @@
         실패하면 야후 파이낸스로 대신 받아요.
 - 미국: 야후 파이낸스(연간 손익·재무상태표, 현재 PER·PBR·예상 EPS 등)
 - 과거 가치 밴드: 각 연도 말 주가 ÷ 그해 EPS(=그해 PER), ÷ BPS(=그해 PBR)
+- 이익 추정치 변화(한국·미국 모두 야후): 올해·내년 예상 EPS의 지금 값과 7·30·60·90일 전 값, 30일간 올린/내린 증권사 수
+  → 날마다 data/revisions_hist.csv 에 한 줄씩 쌓아요 (종합 확률의 '이익 수정' 전문가가 씀)
+- 배당: 다음 배당락 예상일·금액·배당률 (한국 연말 배당은 작년 연말 배당 기준 예상)
 직접 실행:  cd market-flow && python fetch_fund.py
 """
 from __future__ import annotations
@@ -124,6 +127,91 @@ def yahoo(tick: str) -> tuple[dict, list[dict]]:
     return now, ann
 
 
+HIST = dt.DATA_DIR / "revisions_hist.csv"
+
+
+def _f(x):
+    try:
+        x = float(x)
+        return None if np.isnan(x) else x
+    except (TypeError, ValueError):
+        return None
+
+
+def yahoo_extra(tick: str, price: float | None, market: str) -> tuple[dict | None, dict | None]:
+    """이익 추정치 변화와 배당 일정."""
+    import yfinance as yf
+    import mcal
+    t = yf.Ticker(tick)
+    rev = None
+    try:
+        tr = t.eps_trend
+        rv = t.eps_revisions
+        if tr is not None and len(tr):
+            rev = {}
+            for per, key in (("0y", "fy1"), ("+1y", "fy2")):
+                if per not in tr.index:
+                    continue
+                r = tr.loc[per]
+                cur, d7, d30, d90 = (_f(r.get(c)) for c in ("current", "7daysAgo", "30daysAgo", "90daysAgo"))
+                one = {"cur": cur, "d7": d7, "d30": d30, "d60": _f(r.get("60daysAgo")), "d90": d90}
+                if cur and d30 and d30 > 0:
+                    one["ch30"] = (cur / d30 - 1) * 100
+                if cur and d90 and d90 > 0:
+                    one["ch90"] = (cur / d90 - 1) * 100
+                if rv is not None and per in rv.index:
+                    one["up30"] = _f(rv.loc[per].get("upLast30days"))
+                    one["down30"] = _f(rv.loc[per].get("downLast30days"))
+                rev[key] = one
+            rev = rev or None
+    except Exception as e:
+        say(f"  · {tick} 이익 추정치 없음: {type(e).__name__}")
+    div = None
+    try:
+        today = pd.Timestamp.today().normalize()
+        hist = t.dividends
+        hist.index = pd.to_datetime(hist.index).tz_localize(None)
+        last_year = hist[hist.index >= today - pd.DateOffset(days=400)]
+        cal = t.calendar or {}
+        nx = cal.get("Ex-Dividend Date")
+        nx = pd.Timestamp(nx) if nx else None
+        if nx is not None and nx >= today:
+            amt = float(last_year.iloc[-1]) if len(last_year) else None
+            div = {"next_ex": str(nx.date()), "amount": amt, "basis": "회사 일정"}
+        elif market == "KR":
+            ex = pd.Timestamp(mcal.kr_yearend_exdate(today.year))
+            dec = last_year[(last_year.index.month == 12) & (last_year.index.day >= 20)]
+            if ex >= today and len(dec):
+                div = {"next_ex": str(ex.date()), "amount": float(dec.iloc[-1]), "basis": "작년 연말 배당 기준 예상"}
+        if div and price and div.get("amount"):
+            div["yield"] = div["amount"] / price * 100
+        if len(last_year):
+            div = div or {}
+            div["trailing"] = float(last_year.sum())
+            div["count"] = int(len(last_year))
+    except Exception as e:
+        say(f"  · {tick} 배당 정보 없음: {type(e).__name__}")
+    return rev, div
+
+
+def save_history(res: dict):
+    today = pd.Timestamp.now(tz="Asia/Seoul").strftime("%Y-%m-%d")
+    rows = []
+    for code, r in res.items():
+        if code.startswith("_") or not r.get("revision"):
+            continue
+        for key, v in r["revision"].items():
+            rows.append({"date": today, "code": code, "market": r["market"], "period": key, "cur": v.get("cur"),
+                         "d30": v.get("d30"), "ch30": v.get("ch30"), "up30": v.get("up30"), "down30": v.get("down30")})
+    if not rows:
+        return
+    new = pd.DataFrame(rows)
+    old = pd.read_csv(HIST, dtype={"code": str}) if HIST.exists() else pd.DataFrame(columns=new.columns)
+    old = old[old["date"] != today]
+    pd.concat([old, new], ignore_index=True).sort_values(["date", "market", "code", "period"]).to_csv(HIST, index=False)
+    say(f"이익 추정치 기록 {new['code'].nunique()}종목 ({today})")
+
+
 def year_end_prices(tick_list: list[str]) -> dict[str, pd.Series]:
     import yfinance as yf
     raw = yf.download(tick_list, period="7y", interval="1mo", auto_adjust=False, progress=False, threads=True)
@@ -200,6 +288,15 @@ def main():
                 rec["source"], rec["unit"] = "야후 파이낸스", "백만 달러"
                 ye_s = ye.get(u["yf"][0])
             rec["now"] = {k: (None if v is None or (isinstance(v, float) and np.isnan(v)) else v) for k, v in now.items()}
+            try:
+                px_now = float(lp[code].dropna().iloc[-1]) if code in lp else None
+            except Exception:
+                px_now = None
+            for t in u["yf"]:
+                rev, div = yahoo_extra(t, px_now, u["market"])
+                if rev or div:
+                    break
+            rec["revision"], rec["dividend"] = rev, div
             rec["annual"] = ann
             rec["bands"] = bands(ann, ye_s)
             res[code] = rec
@@ -210,6 +307,7 @@ def main():
         time.sleep(0.2)
     res["_meta"] = {"updated_utc": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                     "count": len([k for k in res if not k.startswith("_")]), "log": log[-40:]}
+    save_history(res)
     OUT.write_text(json.dumps(res, ensure_ascii=False, indent=1, default=float), encoding="utf-8")
     say(f"재무 수집 {res['_meta']['count']}/{len(uni)}종목")
 

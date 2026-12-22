@@ -9,6 +9,8 @@ Streamlit Cloud(해외 서버)와 GitHub 서버에서는 한국거래소(pykrx) 
 - breadth_ALL.csv                    : 날짜별 상승·하락·보합 종목 수 (전체 업종 합계) — 수집한 날부터 쌓여요
 - sectors.csv                        : 최근 거래일 업종별 등락률
 - stock_flows.csv / sector_flows.csv : 분야(반도체·2차전지 등) 대표 종목의 순매수와 분야 합계 — 최근 약 130거래일
+- deposit.csv                        : 증시자금동향 — 고객예탁금·신용잔고(신용융자)·주식형 펀드 (억 원), 2010년대부터
+                                       (금융투자협회 집계라 보통 1~2영업일 늦게 나와요)
 - status.txt                         : 마지막 실행 결과
 
 직접 실행:  cd market-flow && python fetch_kr.py
@@ -272,6 +274,47 @@ def update_valuation(code: str, day: pd.Timestamp):
 VK_CODES = ["VKOSPI", "VKOSPI200", "KPI200VIX", "KOSPI200VIX", "KVIX", "V-KOSPI200"]
 
 
+# ── 증시자금동향: 고객예탁금·신용잔고 ────────────────────
+DEPOSIT_API = "https://stock.naver.com/api/domestic/market/trendDeposit"
+DEPOSIT_COLS = {"customerDeposit": "고객예탁금", "creditLoan": "신용잔고", "beneficiaryCertificateStock": "주식형펀드"}
+
+
+def update_deposit():
+    old = read("deposit")
+    want = 3000 if len(old) < 1500 else 60  # 처음엔 끝까지(약 12년), 그다음엔 최근 것만
+    rows, start = [], 0
+    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36",
+           "Referer": "https://stock.naver.com/market/stock/kr/deposit"}
+    while start < want:
+        js = None
+        for k in range(3):
+            try:
+                r = requests.get(DEPOSIT_API, params={"startIdx": start, "pageSize": 200}, headers=hdr, timeout=20)
+                if r.status_code == 200:
+                    js = r.json()
+                    break
+            except Exception:
+                pass
+            time.sleep(1 + k)
+        part = (js or {}).get("content") or []
+        rows += part
+        if len(part) < 200:
+            break
+        start += 200
+        time.sleep(0.2)
+    if not rows:
+        raise RuntimeError("응답 없음")
+    df = pd.DataFrame([{**{"date": pd.Timestamp(r["bizdate"])}, **{v: num(r.get(k)) for k, v in DEPOSIT_COLS.items()}}
+                       for r in rows]).set_index("date")
+    df = df[(df["고객예탁금"] > 0) & (df["신용잔고"] > 0)]
+    if len(old):
+        df = pd.concat([old[~old.index.isin(df.index)], df])
+    df = write(df, "deposit")
+    last = df.iloc[-1]
+    say(f"  ✓ deposit: {len(df)}일 ({df.index.min():%Y-%m-%d} ~ {df.index.max():%Y-%m-%d}) · "
+        f"예탁금 {last['고객예탁금'] / 1e4:.1f}조 · 신용잔고 {last['신용잔고'] / 1e4:.1f}조")
+
+
 def update_vkospi():
     old = read("vkospi")
     for code in VK_CODES:
@@ -314,6 +357,10 @@ def main():
             update_valuation(code, read(f"index_{code}").index.max())
         except Exception as e:
             say(f"  ✗ {code} PER·PBR 실패: {type(e).__name__}: {str(e)[:160]}")
+    try:
+        update_deposit()
+    except Exception as e:
+        say(f"  ✗ 고객예탁금·신용잔고 실패: {type(e).__name__}: {str(e)[:160]}")
     try:
         update_vkospi()
     except Exception as e:

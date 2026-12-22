@@ -147,7 +147,11 @@ def grade(log: pd.DataFrame, lp: pd.DataFrame, prices: pd.DataFrame | None = Non
             continue
         due_day = after.index[int(r["horizon"]) - 1]
         due = float(after.iloc[int(r["horizon"]) - 1])
-        up = float(due > r["price"])
+        # 배당락 보정: 시세는 배당을 반영해 과거 가격까지 고친 값(수정주가)이라, 기록해 둔 그날 가격 대신
+        # 같은 수정주가의 그날 값과 비교해요. 그래야 배당락으로 빠진 만큼을 '하락'으로 잘못 채점하지 않아요.
+        before = s[s.index <= pd.Timestamp(r["asof"])]
+        base = float(before.iloc[-1]) if len(before) and abs(float(before.iloc[-1]) / r["price"] - 1) < 0.15 else float(r["price"])
+        up = float(due > base)
         if r.get("kind") == "rel":
             if prices is None or pd.isna(r.get("bench_price")):
                 continue
@@ -155,9 +159,9 @@ def grade(log: pd.DataFrame, lp: pd.DataFrame, prices: pd.DataFrame | None = Non
             bd = bm[bm.index <= due_day]
             if bd.empty:
                 continue
-            up = float(due / r["price"] > float(bd.iloc[-1]) / r["bench_price"])
+            up = float(due / base > float(bd.iloc[-1]) / r["bench_price"])
         log.loc[i, ["due_price", "ret_pct", "actual_up", "hit", "graded_on"]] = \
-            [due, (due / r["price"] - 1) * 100, up, float((r["prob"] > 0.5) == bool(up)), today]
+            [due, (due / base - 1) * 100, up, float((r["prob"] > 0.5) == bool(up)), today]
         n += 1
     return log, n
 
