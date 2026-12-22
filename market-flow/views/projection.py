@@ -16,7 +16,8 @@ INDICES = {"^KS11": "코스피", "^KQ11": "코스닥", "^GSPC": "S&P 500", "^IXI
 
 
 @st.cache_data(ttl=3600, show_spinner="앞으로의 가격 경로를 시뮬레이션하는 중…")
-def simulate(s: pd.Series, days: int = DAYS, n: int = N_PATHS, drift_daily: float = 0.0, seed: int = 7) -> dict:
+def simulate(s: pd.Series, days: int = DAYS, n: int = N_PATHS, drift_daily: float = 0.0, seed: int = 7,
+             market: str | None = None) -> dict:
     """'필터링한 과거 수익률 재추출' 방식:
     과거 일간 수익률을 그때의 변동성으로 나눠 '모양'만 남긴 뒤, 지금 변동성을 곱해 무작위로 이어 붙여요.
     → 급등락이 잦은 실제 시장의 꼬리 위험을 살리면서, 요즘 출렁임 크기에 맞춘 범위가 나와요."""
@@ -39,7 +40,11 @@ def simulate(s: pd.Series, days: int = DAYS, n: int = N_PATHS, drift_daily: floa
         roll = (c[:, m:] - c[:, :-m]) / m  # 길이 len(full)-m+1
         ma[m] = roll[:, -(days + 1):]  # 오늘 + 앞으로 days일
     last = s.index[-1]
-    fut_idx = pd.bdate_range(last + pd.Timedelta(days=1), periods=days)
+    if market:  # 휴장일을 빼고 실제 거래일로 (연말 휴장·설 연휴 등)
+        import mcal
+        fut_idx = mcal.trading_days(market, last, days)
+    else:
+        fut_idx = pd.bdate_range(last + pd.Timedelta(days=1), periods=days)
     return {"paths": paths, "ma": ma, "idx": fut_idx, "last": last, "price": float(s.iloc[-1]), "sig": sig_now}
 
 
@@ -50,14 +55,23 @@ def cross_level(s: pd.Series, short: int, long: int) -> float:
     return float((b / long - a / short) / (1 / short - 1 / long))
 
 
-def chart(s: pd.Series, name: str, unit: str = "", drift_note: str | None = None, key: str = "pj"):
+def chart(s: pd.Series, name: str, unit: str = "", drift_note: str | None = None, key: str = "pj", market: str | None = None):
     s = s.dropna()
     s = s[s.diff().fillna(1) != 0]
     if len(s) < 260:
         st.info("미리 보는 차트를 그리려면 1년 이상의 시세가 필요해요.")
         return
-    sim = simulate(s)
+    if market is None:
+        market = "KR" if unit == "원" else "US"
+    sim = simulate(s, market=market)
     paths, idx = sim["paths"], sim["idx"]
+    try:
+        import mcal
+        wn = mcal.window_notes(market, sim["last"], len(idx))
+        if wn["notes"]:
+            st.caption("📅 이 20거래일 안에: " + " · ".join(wn["notes"]))
+    except Exception:
+        pass
     q = {p: np.percentile(paths, p, axis=0) for p in (10, 25, 50, 75, 90)}
     show_n = st.radio("과거 표시 기간", ["3개월", "6개월", "1년"], index=1, horizontal=True, key=f"{key}_span")
     back = {"3개월": 66, "6개월": 130, "1년": 252}[show_n]
@@ -168,5 +182,6 @@ def page():
         st.info(f"{name} 시세를 불러오지 못했어요.")
         return
     st.subheader(name)
-    chart(s, name, "원" if g.startswith("🇰🇷") else "", key=f"pj_{code}")
+    mk = "KR" if (g.startswith("🇰🇷") or code in ("^KS11", "^KQ11")) else "US"
+    chart(s, name, "원" if g.startswith("🇰🇷") else "", key=f"pj_{code}", market=mk)
     cm.source(note)

@@ -18,6 +18,10 @@
  신용 스프레드: 하이일드 채권 ÷ 국채 20일 변화
  변동성 구조 : VIX ÷ VIX 3개월 (1보다 크면 단기 공포가 극단적)
  이익 전망   : 코스피 ÷ 추정PER = 시장 예상 이익의 변화 (2026-10-27 이후)
+ 이익 수정   : 대장주 증권사 예상 EPS를 최근 30일 올린 종목 비율 − 내린 비율 (2026-12-23 이후 쌓임)
+ 신용 잔고   : 코스피 신용융자 잔고 20일 변화 (빚투 증감). 방향(오르면 좋은지 나쁜지)은 그 시점까지의 결과로만 배워요
+ 예탁금      : 고객예탁금 20일 변화 (주식 살 대기 자금 증감). 방향은 위와 같은 방식으로 배워요
+ 빚투 비율   : 신용잔고 ÷ 고객예탁금이 지난 몇 년 중 어느 위치인지 (높을수록 과열). 방향은 위와 같이 배워요
  뉴스 분위기 : Claude 뉴스 점수 (2026-10-21 이후)
  AI 모델     : 매일 기록한 AI 예측 (2026-10-16 이후)
  AI 부스팅   : AI 중 그래디언트 부스팅만 (회고에서 로지스틱보다 나았어요)
@@ -36,6 +40,7 @@ import pandas as pd
 
 import analysis as an
 import data as dt
+import mcal
 import ml
 
 OUT = dt.DATA_DIR / "ensemble.json"
@@ -50,6 +55,25 @@ LIVE_START = "2026-10-16"
 
 def _clip(p):
     return p.clip(0.2, 0.8)
+
+
+def _learned(z: pd.Series, y: pd.Series, h: int, base: pd.Series, min_n: int = 500) -> pd.Series:
+    """신호 z가 '오를 확률'을 어느 방향·세기로 바꾸는지를, 그날까지 결과가 확정된 과거만으로 배워요(확장 회귀)."""
+    d = pd.DataFrame({"z": z, "y": y}).dropna()
+    zy = (d["z"] * (d["y"] - d["y"].expanding().mean())).expanding(min_periods=min_n).mean()
+    zz = (d["z"] ** 2).expanding(min_periods=min_n).mean()
+    b = (zy / zz).reindex(z.index).ffill().shift(h)  # t일엔 t-h일까지의 결과만 알아요
+    b = b.clip(-0.12, 0.12)
+    return _clip(base + b * z.clip(-2.5, 2.5))
+
+
+def _deposit(idx: pd.DatetimeIndex) -> pd.DataFrame | None:
+    f = dt.DATA_DIR / "kr" / "deposit.csv"
+    if not f.exists():
+        return None
+    d = pd.read_csv(f, parse_dates=["date"]).set_index("date").sort_index()
+    # 금융투자협회 집계는 1~2영업일 늦게 나오니, 그날 알 수 있었던 값만 쓰게 2거래일 늦춰요
+    return d.reindex(idx.union(d.index)).ffill().reindex(idx).shift(2)
 
 
 def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
@@ -73,7 +97,8 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
     seas = pd.Series(np.nan, index=idx)
     yv, dv, yy = y.values, doy.values, yrs.values
     for i in range(len(idx)):
-        m = (yy < yy[i]) & (np.abs(dv - dv[i]) <= 10) & ~np.isnan(yv)
+        dd = np.abs(dv - dv[i])
+        m = (yy < yy[i]) & (np.minimum(dd, 366 - dd) <= 10) & ~np.isnan(yv)  # 연말↔연초도 이어서 봐요
         if m.sum() >= 30:
             seas.iloc[i] = yv[m].mean()
     e["계절성"] = _clip(0.5 + (seas - base.fillna(0.55)) * 1.0 + (base.fillna(0.55) - 0.5))
@@ -113,6 +138,34 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
             e["이익 전망"] = _clip(0.5 + 3.0 * ch).reindex(idx).ffill(limit=3)
         except Exception:
             pass
+    # 고객예탁금·신용잔고 (코스피)
+    if t == "^KS11":
+        try:
+            dp = _deposit(idx)
+            if dp is not None and dp["신용잔고"].notna().sum() > 600:
+                b0 = base.fillna(0.55)
+                for nm, col in (("신용 잔고", "신용잔고"), ("예탁금", "고객예탁금")):
+                    lv = np.log(dp[col])
+                    ch = lv - lv.shift(20)
+                    z = (ch / ch.rolling(500, min_periods=120).std())
+                    e[nm] = _learned(z, y, h, b0)
+                ratio = dp["신용잔고"] / dp["고객예탁금"]
+                pct = ratio.rolling(750, min_periods=250).rank(pct=True)
+                e["빚투 비율"] = _learned((pct - 0.5) * 3.4, y, h, b0)
+        except Exception as ex:
+            print("신용·예탁금 전문가 건너뜀:", ex)
+    # 이익 수정 비율: 대장주 예상 EPS를 30일간 올린 종목 − 내린 종목
+    try:
+        rh = pd.read_csv(dt.DATA_DIR / "revisions_hist.csv", dtype={"code": str})
+        rh = rh[(rh["market"] == ("KR" if t == "^KS11" else "US")) & rh["ch30"].notna()]
+        # 내년(fy2) 기준, 없으면 올해(fy1)
+        rh = rh.sort_values("period", ascending=False).drop_duplicates(["date", "code"])
+        br = rh.groupby("date")["ch30"].apply(lambda c: float((c > 0.5).mean() - (c < -0.5).mean()))
+        br.index = pd.to_datetime(br.index)
+        br.index = [idx[idx < d][-1] if (idx < d).any() else d for d in br.index]  # 아침·저녁 기록 → 그 전 종가
+        e["이익 수정"] = _clip(0.5 + 0.2 * br.groupby(level=0).last()).reindex(idx)
+    except Exception:
+        pass
     # 뉴스 분위기(Claude가 매일 매기는 −5~+5)
     try:
         ns = pd.read_csv(dt.DATA_DIR / "news_sentiment.csv", parse_dates=["date"]).set_index("date")
@@ -235,6 +288,7 @@ def main():
                 "experts": {c: (None if pd.isna(e.loc[last, c]) else float(e.loc[last, c])) for c in cols},
                 "weights": {c: float(wl.get(c, 0)) for c in cols},
                 "stats": tbl, "yearly": yearly,
+                "calendar": mcal.window_notes("KR" if t == "^KS11" else "US", last, h),
                 "weights_monthly": {"index": [d.strftime("%Y-%m") for d in hist_w.index],
                                     **{c: hist_w[c].fillna(0).tolist() for c in cols}},
             }

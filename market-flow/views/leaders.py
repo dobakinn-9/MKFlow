@@ -96,8 +96,18 @@ def _ai_pts(p):
     return 2 if p >= 0.62 else 1 if p >= 0.55 else -2 if p <= 0.38 else -1 if p <= 0.45 else 0
 
 
+def revision_of(fund: dict | None):
+    """(30일 변화 %, '내년'/'올해', 올린 곳, 내린 곳) — 내년 예상 기준, 없으면 올해."""
+    rev = (fund or {}).get("revision") or {}
+    for key, nm in (("fy2", "내년"), ("fy1", "올해")):
+        v = rev.get(key) or {}
+        if v.get("ch30") is not None and np.isfinite(v["ch30"]):
+            return float(v["ch30"]), nm, v.get("up30"), v.get("down30")
+    return None
+
+
 def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict | None, risk: float | None,
-                trust: float | dict = 1.0, valuation: dict | None = None) -> dict:
+                trust: float | dict = 1.0, valuation: dict | None = None, fund: dict | None = None) -> dict:
     parts: list[tuple[str, float, str]] = []  # (항목, 점수, 이유)
     tw = trust if isinstance(trust, dict) else {"abs": {"w": trust}, "rel": {"w": 0.0}}
     p20, p5, q20, q5 = r.get("p20"), r.get("p5"), r.get("q20"), r.get("q5")
@@ -141,6 +151,26 @@ def score_stock(r: pd.Series, fl: pd.Series | None, quad: str | None, news: dict
         v = valuation
         pts = 1 if v["verdict"].endswith("저평가") else -1 if v["verdict"].endswith("고평가") else 0
         parts.append(("가치", pts, f"재무 기준 {v['verdict'][2:]} (PER {v['per']:.1f}배)" if v.get("per") else f"재무 기준 {v['verdict'][2:]}"))
+    rv = revision_of(fund)
+    if rv:
+        ch, key, up30, dn30 = rv
+        pts = 1.5 if ch >= 10 else 1 if ch >= 3 else -1.5 if ch <= -10 else -1 if ch <= -3 else 0
+        cnt = f" · 30일간 올린 곳 {up30:.0f}·내린 곳 {dn30:.0f}" if up30 is not None and dn30 is not None else ""
+        parts.append(("이익 수정", pts, f"증권사 {key} 예상 EPS 30일 {ch:+.1f}%{cnt}"))
+    dv = (fund or {}).get("dividend") or {}
+    if dv.get("next_ex"):
+        try:
+            import mcal
+            ex = pd.Timestamp(dv["next_ex"])
+            today = pd.Timestamp.now(tz="Asia/Seoul").tz_localize(None).normalize()
+            gap = (ex - today).days
+            if -5 <= gap <= 10:
+                y = f" · 배당률 약 {dv['yield']:.1f}%" if dv.get("yield") else ""
+                when = "예정" if gap >= 0 else "지남"
+                parts.append(("배당락", 0, f"{ex.month}/{ex.day} 배당락 {when}{y} ({dv.get('basis', '')}) — 배당락일에 배당만큼 내리는 건 "
+                                          "자연스러운 일이라, 시세는 배당을 반영한 수정주가로 계산해 추세·과매도 판단에 섞이지 않게 했어요"))
+        except Exception:
+            pass
     if risk is not None and (risk < 25 or risk > 75):
         parts.append(("시장 환경", -1 if risk < 25 else 1, f"위험선호 게이지 {risk:.0f} — {'강한 위험회피' if risk < 25 else '강한 위험선호'}"))
     total = sum(p for _, p, _ in parts)
@@ -154,11 +184,12 @@ def build_table(latest: pd.DataFrame, market: str) -> pd.DataFrame:
     quads = sector_quadrants() if market == "KR" else {}
     risk = risk_level()
     trust = model_trust().get(market, {"abs": {"w": 0}, "rel": {"w": 0}})
-    vals = {}
+    vals, fund = {}, {}
     try:
         from views import fundamentals as fd
         d = fd.load()
-        vals = {c: fd.assess(c, d) for c in d if not c.startswith("_")}
+        fund = {c: v for c, v in d.items() if not c.startswith("_")}
+        vals = {c: fd.assess(c, d) for c in fund}
     except Exception:
         pass
     sec_views = views.get("kr_sectors" if market == "KR" else "us_sectors", {})
@@ -167,7 +198,9 @@ def build_table(latest: pd.DataFrame, market: str) -> pd.DataFrame:
     for _, r in latest[latest["market"] == market].iterrows():
         fl = flows.loc[r["code"]] if r["code"] in flows.index else None
         news = stk_views.get(r["code"]) or sec_views.get(r["sector"])
-        sc = score_stock(r, fl, quads.get(r["sector"]), news, risk, trust, vals.get(r["code"]))
+        sc = score_stock(r, fl, quads.get(r["sector"]), news, risk, trust, vals.get(r["code"]), fund.get(r["code"]))
+        rv = revision_of(fund.get(r["code"]))
+        sc["rev30"] = rv[0] if rv else None
         out.append({**r.to_dict(), **sc, "quad": quads.get(r["sector"]),
                     "f20": None if fl is None else fl["f20"], "i20": None if fl is None else fl["i20"]})
     return pd.DataFrame(out)
@@ -183,10 +216,12 @@ def _table(df: pd.DataFrame, market: str):
         "종목": df["name"], "신호": df["signal"], "점수": df["total"], "현재가": df["price"],
         "1일(%)": df["chg1"], "1개월(%)": df["chg20"], "20일 상승확률": df["p20"] * 100,
         "20일 시장보다 강할 확률": (df["q20"] * 100) if "q20" in df else None,
-        "추세": df.apply(_trend_txt, axis=1)})
+        "추세": df.apply(_trend_txt, axis=1),
+        "이익 수정 30일(%)": df["rev30"] if "rev30" in df else None})
     cfg = {"점수": st.column_config.NumberColumn(format="%+.1f"),
            "현재가": st.column_config.NumberColumn(format="%,.0f" if market == "KR" else "%,.2f"),
            "1일(%)": st.column_config.NumberColumn(format="%+.2f"), "1개월(%)": st.column_config.NumberColumn(format="%+.1f"),
+           "이익 수정 30일(%)": st.column_config.NumberColumn(format="%+.1f", help="증권사 예상 EPS(내년, 없으면 올해)의 30일 변화"),
            "20일 시장보다 강할 확률": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100),
            "20일 상승확률": st.column_config.ProgressColumn(format="%.0f%%", min_value=0, max_value=100)}
     if market == "KR":
@@ -271,9 +306,10 @@ def page():
     st.title("대장주 예측·신호")
     cm.explain(f"""
 - 분야별 **대장주**마다 AI가 **5거래일·20거래일 뒤 오를 확률**을 계산하고, 여기에 **추세·수급·업종 순환·뉴스·시장 환경**을 점수로 더해 **{BUY} / {HOLD} / {SELL}** 신호를 붙여요.
-- 점수: AI 예측 −2~+2(오를 확률·지수보다 강할 확률 중 검증을 통과한 것만) · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환(한국)·S&P 500 대비 상대강도(미국) −1~+1 · 뉴스(Claude) −2~+2 · 가치(저평가/고평가) ±1 · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
+- 점수: AI 예측 −2~+2(오를 확률·지수보다 강할 확률 중 검증을 통과한 것만) · 추세 −1~+1 · 과열/과매도 ±1 · 수급(한국, 외국인+기관) −1~+1 · 업종 순환(한국)·S&P 500 대비 상대강도(미국) −1~+1 · 뉴스(Claude) −2~+2 · 가치(저평가/고평가) ±1 · 이익 수정(증권사 예상 EPS 30일 변화 ±3%↑ ±1, ±10%↑ ±1.5) · 시장 환경 ±1 → **합계 +{TH:g} 이상 매수 우위, −{TH:g} 이하 매도 우위**.
 - AI는 대장주들을 시장별로 함께 학습하고 **최근 데이터에 더 큰 비중**을 둬요. 매일 예측을 기록하고 만기에 채점해 성적이 쌓여요.
 - 뉴스 점수는 매일 아침 Claude가 분야·종목 소식을 읽고 매겨요.
+- **배당락**: 시세는 배당을 반영한 수정주가로 계산해서, 배당락일에 배당만큼 내린 것을 '하락 추세'로 잘못 보지 않아요. 채점도 같은 기준으로 해요. 배당락이 가까운 종목은 이유 칸에 날짜와 예상 배당률을 적어 둬요.
 - ⚠️ **규칙과 모델이 계산한 참고 신호예요. 투자 권유가 아니고, 저는 금융 자문가가 아니에요.** 개별 종목은 지수보다 훨씬 예측하기 어렵고, 실적 발표·공시 하루에 크게 바뀔 수 있어요.
 """)
     latest = load_latest()

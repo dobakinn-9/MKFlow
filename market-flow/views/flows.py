@@ -1,4 +1,4 @@
-"""수급: 투자자별 매매 / 수급 타이밍 신호."""
+"""수급: 투자자별 매매 / 수급 타이밍 신호 / 분야별 / 개인 자금(예탁금·신용잔고)."""
 from __future__ import annotations
 
 import plotly.express as px
@@ -289,3 +289,115 @@ def sectors():
                          | {"외국인 보유율(%)": st.column_config.NumberColumn(format="%.2f")})
     st.caption(f"최근 {len(dates)}거래일 데이터예요. 평일 09:30·16:00에 자동으로 갱신돼요.")
     cm.source(note)
+
+
+@st.cache_data(ttl=1800)
+def _deposit():
+    import data as dt
+    return dt.load_kr_deposit()
+
+
+def _pct_rank(s: pd.Series, n: int = 756) -> float:
+    w = s.dropna().tail(n)
+    return float((w <= w.iloc[-1]).mean() * 100) if len(w) > 20 else float("nan")
+
+
+def personal():
+    st.title("개인 자금: 예탁금·신용잔고")
+    cm.explain("""
+- **고객예탁금**: 증권 계좌에 넣어 두고 아직 주식을 사지 않은 돈이에요. 늘면 '살 준비가 된 돈'이 쌓이는 거예요.
+- **신용잔고(신용융자)**: 증권사에서 빌려 산 주식 금액, 흔히 말하는 **빚투**예요. 빠르게 늘면 과열, 주가가 떨어질 때는
+  반대매매(강제 매도)가 나와 하락을 키울 수 있어요.
+- **빚투 비율 = 신용잔고 ÷ 고객예탁금**: 대기 자금에 비해 빚이 얼마나 많은지예요. 지난 3년 중 높은 쪽일수록 조심할 구간이에요.
+- 금융투자협회 집계라 **1~2영업일 늦게** 나와요. 종합 확률 계산에서도 그만큼 늦춰서 써요.
+""")
+    d, note = _deposit()
+    if d is None or d.empty:
+        st.info("아직 고객예탁금·신용잔고 자료가 없어요. GitHub '한국 시장 데이터 받기'가 한 번 돌면 채워져요.")
+        return
+    d = d.sort_index()
+    jo = d / 1e4  # 억 → 조
+    ratio = d["신용잔고"] / d["고객예탁금"] * 100
+    last = d.index[-1]
+    c1, c2, c3 = st.columns(3)
+    for col, (nm, s) in zip((c1, c2), (("고객예탁금", jo["고객예탁금"]), ("신용잔고", jo["신용잔고"]))):
+        ch = (s.iloc[-1] / s.iloc[-21] - 1) * 100 if len(s) > 21 else float("nan")
+        col.metric(nm, f"{s.iloc[-1]:,.1f}조 원", f"20일 {ch:+.1f}%", delta_color="off")
+    pr = _pct_rank(ratio)
+    c3.metric("빚투 비율", f"{ratio.iloc[-1]:.1f}%", f"지난 3년 중 상위 {100 - pr:.0f}%" if pr == pr else None, delta_color="off")
+    st.caption(f"기준일 {last:%Y-%m-%d} (집계가 늦게 나와 오늘보다 1~2영업일 앞이에요)")
+
+    # 한 줄 판단
+    cr20 = d["신용잔고"].iloc[-1] / d["신용잔고"].iloc[-21] - 1 if len(d) > 21 else 0
+    dp20 = d["고객예탁금"].iloc[-1] / d["고객예탁금"].iloc[-21] - 1 if len(d) > 21 else 0
+    msgs = []
+    if pr >= 85 and cr20 > 0:
+        msgs.append("🔴 빚투가 지난 3년 중 높은 쪽인데 아직 늘고 있어요 — 하락이 나오면 반대매매로 낙폭이 커질 수 있어요.")
+    elif pr >= 85:
+        msgs.append("🟠 빚투 비율은 높지만 신용잔고가 줄고 있어요 — 과열이 식는 중이에요.")
+    elif pr <= 20:
+        msgs.append("🟢 빚투 비율이 지난 3년 중 낮은 쪽이에요 — 개인 레버리지 부담은 크지 않아요.")
+    if cr20 < -0.07:
+        msgs.append(f"🔵 신용잔고가 20일 새 {cr20 * 100:.1f}% 줄었어요 — 반대매매·청산이 나온 흔적일 수 있어요. 바닥 근처에서 자주 보이는 모습이에요.")
+    if dp20 > 0.05:
+        msgs.append(f"🟢 고객예탁금이 20일 새 {dp20 * 100:+.1f}% 늘었어요 — 주식 살 대기 자금이 들어오는 중이에요.")
+    elif dp20 < -0.05:
+        msgs.append(f"🟠 고객예탁금이 20일 새 {dp20 * 100:+.1f}% 줄었어요 — 대기 자금이 빠지거나 주식으로 옮겨 갔어요.")
+    for m in msgs or ["⚪ 예탁금·신용잔고 모두 평소 범위에서 움직이고 있어요."]:
+        st.markdown(m)
+
+    n = cm.span_picker("dep_span", "1년")
+    v = jo.tail(n)
+    fig = go.Figure()
+    fig.add_trace(go.Scatter(x=v.index, y=v["고객예탁금"], name="고객예탁금", line=dict(color=cm.BLUE, width=2)))
+    fig.add_trace(go.Scatter(x=v.index, y=v["신용잔고"], name="신용잔고 (오른쪽)", yaxis="y2", line=dict(color=cm.ORANGE, width=2)))
+    try:
+        ix = cm.kr_index("코스피")[0]["종가"]
+        ix = ix[ix.index >= v.index[0]]
+        if len(ix):
+            fig.add_trace(go.Scatter(x=ix.index, y=ix / ix.iloc[0] * v["고객예탁금"].iloc[0], name="코스피 (예탁금 눈금에 맞춤)",
+                                     line=dict(color=cm.MUTED, width=1, dash="dot")))
+    except Exception:
+        pass
+    fig.update_layout(yaxis=dict(title="조 원"), yaxis2=dict(title="조 원", overlaying="y", side="right", showgrid=False),
+                      legend=dict(orientation="h", y=1.12))
+    st.subheader("고객예탁금과 신용잔고")
+    cm.show(fig, 360)
+
+    r = ratio.tail(max(n, 252))
+    w = ratio.dropna().tail(756)
+    fig2 = go.Figure()
+    fig2.add_hrect(y0=w.quantile(0.85), y1=max(w.max(), r.max()) * 1.02, fillcolor=cm.UP, opacity=0.08, line_width=0)
+    fig2.add_hrect(y0=min(w.min(), r.min()) * 0.98, y1=w.quantile(0.2), fillcolor=cm.DOWN, opacity=0.08, line_width=0)
+    fig2.add_trace(go.Scatter(x=r.index, y=r, name="빚투 비율", line=dict(color=cm.ORANGE, width=2)))
+    fig2.update_layout(yaxis_title="신용잔고 ÷ 예탁금 (%)", showlegend=False)
+    st.subheader("빚투 비율 (빨간 띠: 지난 3년 상위 15% · 파란 띠: 하위 20%)")
+    cm.show(fig2, 300)
+
+    # 종합 확률에서 이 신호들이 얼마나 맞았는지
+    try:
+        import json
+        ens = json.loads((dt_dir() / "ensemble.json").read_text(encoding="utf-8"))
+        rows = []
+        for h in (5, 20):
+            tg = ens["targets"].get(f"^KS11|{h}", {})
+            for nm in ("신용 잔고", "예탁금", "빚투 비율"):
+                stt = tg.get("stats", {}).get("최근 5년", {}).get(nm, {})
+                if stt.get("hit") is not None:
+                    rows.append({"신호": nm, "기간": f"{h}일", "지금 상승 확률": (tg["experts"].get(nm) or float("nan")) * 100,
+                                 "5년 적중률": stt["hit"], "지금 비중": tg["weights"].get(nm, 0) * 100})
+        if rows:
+            st.subheader("종합 확률에 들어간 몫")
+            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
+                         column_config={"지금 상승 확률": st.column_config.NumberColumn(format="%.0f%%"),
+                                        "5년 적중률": st.column_config.NumberColumn(format="%.1f%%"),
+                                        "지금 비중": st.column_config.NumberColumn(format="%.0f%%")})
+            st.caption("'오르면 좋은 신호인지 나쁜 신호인지'는 그 시점까지 결과가 확정된 과거만으로 배워요. 적중률이 낮으면 비중이 저절로 줄어요.")
+    except Exception:
+        pass
+    cm.source(note + " · 금융투자협회 집계")
+
+
+def dt_dir():
+    import data as dt
+    return dt.DATA_DIR

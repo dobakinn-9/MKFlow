@@ -136,6 +136,17 @@ def _detail(code: str, d: dict):
         v = _v(now.get(k))
         col.metric(lbl, f.format(v) if v is not None else "—")
 
+    rv = r.get("revision") or {}
+    bits = []
+    for k, nm in (("fy1", "올해"), ("fy2", "내년")):
+        x = rv.get(k) or {}
+        if x.get("ch30") is not None:
+            bits.append(f"{nm} 예상 EPS 30일 {x['ch30']:+.1f}%" + (f" · 90일 {x['ch90']:+.1f}%" if x.get("ch90") is not None else ""))
+    dv = r.get("dividend") or {}
+    if dv.get("next_ex"):
+        bits.append(f"다음 배당락 {dv['next_ex']}" + (f" (배당률 약 {dv['yield']:.2f}%, {dv.get('basis', '')})" if dv.get("yield") else ""))
+    if bits:
+        st.markdown("**이익 전망·배당** — " + " · ".join(bits))
     ann = pd.DataFrame(r.get("annual", []))
     if len(ann):
         ann["연도"] = ann["year"].astype(str).str[:4] + np.where(ann.get("estimate", False), " (예상)", "")
@@ -174,6 +185,59 @@ def _detail(code: str, d: dict):
     st.caption(f"출처: {r.get('source', '')} · 매출·이익 단위 {unit}. 연간 실적은 회계연도 기준이에요(미국 일부 기업은 연말이 아닌 달에 회계연도가 끝나요).")
 
 
+def _rev_table(d: dict, market: str):
+    rows = []
+    for code, r in d.items():
+        if code.startswith("_") or r.get("market") != market:
+            continue
+        rv = r.get("revision") or {}
+        f1, f2 = rv.get("fy1") or {}, rv.get("fy2") or {}
+        dv = r.get("dividend") or {}
+        rows.append({"종목": r["name"], "분야": r["sector"], "올해 EPS 30일(%)": f1.get("ch30"), "내년 EPS 30일(%)": f2.get("ch30"),
+                     "내년 EPS 90일(%)": f2.get("ch90"), "30일 올린 곳": f2.get("up30", f1.get("up30")),
+                     "30일 내린 곳": f2.get("down30", f1.get("down30")),
+                     "다음 배당락": dv.get("next_ex"), "예상 배당률(%)": dv.get("yield")})
+    return pd.DataFrame(rows)
+
+
+def _revisions(d: dict):
+    st.markdown("증권사들이 **예상 이익(EPS)을 올리고 있는지 내리고 있는지**예요. 주가는 이익 '수준'보다 이익 전망이 "
+                "**바뀌는 방향**에 더 민감하게 반응하는 경우가 많아요. 대장주 신호의 '이익 수정' 점수와 종합 확률의 '이익 수정' 전문가가 이 값을 써요.")
+    for market, flag in (("KR", "🇰🇷 한국"), ("US", "🇺🇸 미국")):
+        tb = _rev_table(d, market)
+        if tb.empty:
+            continue
+        key = "내년 EPS 30일(%)" if tb["내년 EPS 30일(%)"].notna().any() else "올해 EPS 30일(%)"
+        v = tb[key].dropna()
+        up, dn = int((v > 0.5).sum()), int((v < -0.5).sum())
+        st.subheader(f"{flag} 대장주")
+        c1, c2, c3 = st.columns(3)
+        c1.metric("올린 종목", f"{up}개")
+        c2.metric("내린 종목", f"{dn}개")
+        c3.metric("수정 비율", f"{(up - dn) / max(len(v), 1) * 100:+.0f}%p", help="(올린 종목 − 내린 종목) ÷ 전체")
+        st.dataframe(tb.sort_values(key, ascending=False, na_position="last"), hide_index=True, use_container_width=True,
+                     column_config={c: st.column_config.NumberColumn(format="%+.1f") for c in tb.columns if "EPS" in c}
+                     | {"예상 배당률(%)": st.column_config.NumberColumn(format="%.2f"),
+                        "30일 올린 곳": st.column_config.NumberColumn(format="%.0f"),
+                        "30일 내린 곳": st.column_config.NumberColumn(format="%.0f")})
+    # 코스피 전체: 지수 ÷ 추정PER = 시장이 예상하는 이익
+    try:
+        import data as dt
+        v = pd.read_csv(dt.DATA_DIR / "kr" / "valuation_KOSPI.csv", parse_dates=["date"]).set_index("date")
+        ix = pd.read_csv(dt.DATA_DIR / "kr" / "index_KOSPI.csv", parse_dates=["date"]).set_index("date")["종가"]
+        feps = (ix.reindex(v.index) / v["추정PER"]).dropna()
+        if len(feps) > 5:
+            st.subheader("🇰🇷 코스피 전체 예상 이익 (지수 ÷ 추정 PER)")
+            fig = go.Figure(go.Scatter(x=feps.index, y=feps / feps.iloc[0] * 100, line=dict(color=cm.ORANGE, width=2)))
+            fig.update_layout(yaxis_title=f"{feps.index[0]:%m/%d} = 100")
+            cm.show(fig, 260)
+            st.caption(f"{feps.index[0]:%Y-%m-%d} 대비 {(feps.iloc[-1] / feps.iloc[0] - 1) * 100:+.1f}% · 시가총액 상위 종목의 추정 PER로 계산한 어림값이에요.")
+    except Exception:
+        pass
+    st.caption("출처: 야후 파이낸스 증권사 예상치(eps_trend). 한국 종목은 참여 증권사가 적어 한두 곳의 수정에도 크게 움직일 수 있어요. "
+               "배당락 예상일은 회사 발표가 없으면 작년 연말 배당을 기준으로 어림했어요.")
+
+
 def page():
     st.title("재무·가치평가")
     cm.explain("""
@@ -181,6 +245,7 @@ def page():
 - 판단은 네 가지를 점수로 더해요: ① 같은 분야 대장주와 PER 비교 ② 그 종목의 과거 PER과 비교 ③ 이익 성장에 비해 비싼지(PEG) ④ ROE에 비해 PBR이 적정한지.
 - **+2 이상 🟢 저평가, −2 이하 🔴 고평가**, 그 사이는 🟡 적정 범위예요.
 - 반도체·조선처럼 이익이 크게 출렁이는 업종은 PER이 낮을 때가 오히려 이익 정점인 경우가 많아요. **'싸다 = 오른다'는 아니에요.**
+- **이익 전망 변화**: 증권사들이 예상 이익을 30·90일 동안 얼마나 올리고 내렸는지, 그리고 다음 배당락 예상일이에요.
 - 재무 자료는 매일 GitHub 자동 작업이 네이버 증권(한국)·야후 파이낸스(미국)에서 받아요. 참고용이며 투자 권유가 아니에요.
 """)
     d = load()
@@ -190,8 +255,10 @@ def page():
     meta = d.get("_meta", {})
     st.caption(f"재무 자료 갱신 {meta.get('updated_utc', '')[:10]} · {meta.get('count', 0)}종목")
     df = all_assessments()
-    view = st.radio("보기", ["한눈에 비교", "종목 자세히"], horizontal=True, key="fd_view", label_visibility="collapsed")
-    if view == "한눈에 비교":
+    view = st.radio("보기", ["한눈에 비교", "이익 전망 변화", "종목 자세히"], horizontal=True, key="fd_view", label_visibility="collapsed")
+    if view == "이익 전망 변화":
+        _revisions(d)
+    elif view == "한눈에 비교":
         t1, t2 = st.tabs(["🇰🇷 한국 대장주", "🇺🇸 미국 대장주"])
         with t1:
             _overview(df, "KR")

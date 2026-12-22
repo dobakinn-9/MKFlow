@@ -285,6 +285,18 @@ def load_kr_sectors(days: int = 20):
 
 
 # ── 한국: PER·PBR ────────────────────────────────────────
+def load_kr_deposit() -> tuple[pd.DataFrame | None, str]:
+    """고객예탁금·신용잔고·주식형 펀드 (억 원). 금융투자협회 집계(네이버 증권 증시자금동향)."""
+    if demo_mode():
+        rng = np.random.default_rng(4)
+        idx = _bdays(1500)
+        dep = 600000 * np.exp(np.cumsum(rng.normal(0, 0.01, len(idx))))
+        cr = 200000 * np.exp(np.cumsum(rng.normal(0, 0.006, len(idx))))
+        return pd.DataFrame({"고객예탁금": dep, "신용잔고": cr, "주식형펀드": dep * 3}, index=idx), SAMPLE
+    df, note = _kr_cache("deposit")
+    return df, note
+
+
 def load_kr_fundamental(name: str = "코스피", days: int = 1250):
     """지수 PER·PBR·배당수익률."""
     if demo_mode():

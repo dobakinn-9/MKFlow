@@ -281,11 +281,11 @@ DEPOSIT_COLS = {"customerDeposit": "고객예탁금", "creditLoan": "신용잔�
 
 def update_deposit():
     old = read("deposit")
-    want = 3000 if len(old) < 1500 else 60  # 처음엔 끝까지(약 12년), 그다음엔 최근 것만
-    rows, start = [], 0
+    pages = 20 if len(old) < 1500 else 1  # 처음엔 끝까지(약 12년·200일씩), 그다음엔 최근 200일만
+    rows, start = [], 0  # startIdx는 '몇 번째 쪽'(0부터)이에요
     hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36",
            "Referer": "https://stock.naver.com/market/stock/kr/deposit"}
-    while start < want:
+    while start < pages:
         js = None
         for k in range(3):
             try:
@@ -300,7 +300,7 @@ def update_deposit():
         rows += part
         if len(part) < 200:
             break
-        start += 200
+        start += 1
         time.sleep(0.2)
     if not rows:
         raise RuntimeError("응답 없음")

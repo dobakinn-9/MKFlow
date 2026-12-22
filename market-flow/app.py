@@ -80,7 +80,7 @@ pages = {
         G("시장의 체력", "📊", "strength", [("추세", strength.trend), ("시장의 폭", strength.breadth),
                                         ("거래대금", strength.turnover), ("변동성", strength.volatility),
                                         ("업종 등락", strength.sectors)]),
-        G("수급", "👥", "flows", [("투자자별", flows.investors), ("타이밍 신호", flows.timing), ("분야별", flows.sectors)]),
+        G("수급", "👥", "flows", [("투자자별", flows.investors), ("타이밍 신호", flows.timing), ("분야별", flows.sectors), ("개인 자금", flows.personal)]),
         G("심리·가격 수준", "🌡️", "mood", [("공포·탐욕", sentiment.fear_greed), ("과열·과매도", sentiment.overheat),
                                        ("지수 밸류에이션", sentiment.valuation), ("시장 간 연결", sentiment.links)]),
     ],
