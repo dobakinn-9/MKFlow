@@ -1,33 +1,33 @@
 {
-  "asof": "2026-12-22",
-  "summary": "주말을 지나 12/21(월) 세계 시장은 '반등 이어가기'였어요. S&P 500은 7,349.16(+0.66%)으로 나흘 연속 올랐고 코스피도 수출 호조(12월 1~20일 +83.5%)와 기관 매수로 5,290.34(+2.72%)를 기록했어요. 하지만 미 10년물이 5.01%로 5%를 넘었고, 이란이 걸프 밖 해상 환적 유조선까지 공격 범위를 넓혀 브렌트가 90.61달러로 나흘째 올랐어요. 중국은 대출우대금리를 19개월째 동결했고, 금은 금리 인상 전망에 3,635.90달러(−1.14%)로 밀렸어요. 오늘(현지 12/22) 트럼프-아이젠코트 회담이 중동 흐름의 갈림길이에요.",
+  "asof": "2026-12-23",
+  "summary": "12/22(화) 세계 시장은 '반도체 규제 충격'이었어요. 미 하원이 대중국 AI칩·장비 수출통제 법안을 331대 0으로 통과시켜 트럼프 대통령 서명만 남았고, 엔비디아 −4.62%·코스피 −2.21%(5,173.41)로 반도체가 크게 밀렸어요. S&P 500은 12월 소비자신뢰 급락(92.2)까지 겹쳐 7,318.07(−0.42%)로 나흘 상승을 멈췄고, 10년물은 5.02%에 머물렀어요. 호르무즈 인근 유조선 피격 주장에 WTI는 85.23달러(+3.34%)로 뛰었고 금은 3,615.40달러(−0.56%)로 더 내렸어요. 트럼프-아이젠코트 회담은 열렸지만 이란 공습 재개 여부는 아직 나오지 않았고, 오늘 밤 미국 PCE가 다음 재료예요.",
   "items": [
     {
       "id": "mideast",
       "region": "중동·원유",
       "icon": "🛢️",
       "tone": "부정",
-      "title": "이란, 걸프 밖 환적 유조선까지 공격 확대…브렌트 90.61달러, 오늘 트럼프-아이젠코트 회담",
+      "title": "호르무즈 인근 유조선 4척 피격 주장에 WTI +3.3%…트럼프-아이젠코트 첫 회담, 결정은 아직",
       "points": [
-        "이란은 주말 사이 걸프 밖에서 해상 환적(선박 간 원유 옮겨 싣기) 중인 유조선까지 공격 대상을 넓혔고, 후티는 사우디 지잔의 정유시설 인근 부두를 공격했어요. 이란 정부는 연료 절약을 위해 12/22 관공서를 닫기로 했어요.",
-        "브렌트는 12/21 90.61달러(+0.66%)·WTI 81.67달러(+1.21%)로 마쳐 나흘 연속 올랐어요. 12/17에는 하루 유조선 8척이 공격받아 개전 이후 최다였어요.",
-        "미군의 이란 항구 봉쇄는 이어지고 있고, 이란은 봉쇄가 풀릴 때까지 호르무즈를 닫겠다는 입장이에요. 카타르 중재 협상은 멈춰 있어요.",
-        "트럼프 대통령은 '새 이스라엘 총리도 이란 핵무기를 허용하지 않을 것'이라며 마러라고 회담에서 이란 대응을 맞추겠다고 했어요. 회담은 현지 12/22로 예정돼 있어요."
+        "12/22 이란 혁명수비대는 호르무즈 해협 근처에서 유조선 4척에 불이 났다고 주장했고, 미 중부사령부는 오만만에서 선박 'M/V Ken G'를 무력화했다고 밝혔어요.",
+        "WTI는 12/22 85.23달러(+3.34%)로 뛰었고 브렌트도 약 3% 올랐어요. 브렌트는 12/21 90.61달러로 이미 나흘 연속 오른 상태였어요.",
+        "트럼프 대통령과 아이젠코트 이스라엘 신임 총리는 현지 12/22 마러라고에서 첫 회담을 했어요. 이스라엘 총리실은 회담 전 '이란 정권은 공습만으로 무너뜨릴 수 없다'는 뜻을 전하겠다고 밝혔어요.",
+        "아이젠코트 총리는 연 38억 달러 미국 군사원조를 5년 더 연장해 달라고 요청할 예정이었고, 한국 시간 오늘 아침까지 공습 재개 여부 결정은 보도되지 않았어요."
       ],
-      "hidden": "공격은 늘었지만 걸프 산유국 대부분이 선적을 전쟁 전 수준 가까이 유지해 유가는 90달러 안팎에 묶여 있어요. 회담에서 '공습 재개'로 기울면 유가 급등, '협상 압박'이면 80달러대 하락이라는 양갈래는 그대로예요.",
-      "korea": "유가가 90달러대에 머물면 한국 물가·무역수지에 부담이지만, 12/21 원/달러는 수출 호조에 1,332.4원으로 내려왔어요. 공습 재개 시엔 다시 1,350원 위로 오를 수 있어요.",
+      "hidden": "이스라엘 새 정부가 '정권 교체'보다 '핵 저지'에 초점을 두면 전면 공습 재개 가능성은 낮아질 수 있어요. 다만 이란의 유조선 공격이 계속되는 한 유가는 85~95달러대에서 흔들릴 가능성이 커요.",
+      "korea": "유가 재상승은 한국 물가·무역수지에 부담이고, 12/22 원/달러는 1,339.3원(+6.9원)으로 다시 올랐어요. 중동 긴장에 방산주는 강해(한화에어로스페이스 +3.86%) 업종 간 차별이 커졌어요.",
       "sources": [
         {
-          "title": "Brent rises 0.6% on Dec 21 as Iran steps up tanker attacks (The Nation)",
-          "url": "https://www.nationthailand.com/news/world/40074861"
+          "title": "Financial & Forex Market Recap: Dec. 22, 2026 (Babypips)",
+          "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-22"
         },
         {
-          "title": "Trump says Eisenkot 'equal with Netanyahu' on Iran's nuclear threat (Al-Monitor)",
-          "url": "https://www.al-monitor.com/originals/2026/12/trump-says-eisenkot-equal-netanyahu-irans-nuclear-threat"
+          "title": "Israeli leader to pivot away from Iran regime change strategy in first meeting with Trump (CBS News)",
+          "url": "https://www.cbsnews.com/news/gadi-eisenkot-president-trump-iran-regime-change-funding-first-meeting/"
         },
         {
-          "title": "Market Review: December 21, 2026 (Investrade)",
-          "url": "https://investrade.com/market-review-december-21-2026/"
+          "title": "Trump welcomes Eisenkot to his Mar-a-Lago resort for their first meeting (Times of Israel)",
+          "url": "https://www.timesofisrael.com/liveblog-december-22-2026/"
         }
       ]
     },
@@ -35,28 +35,32 @@
       "id": "ai-debt",
       "region": "미국·AI 투자",
       "icon": "🤖",
-      "tone": "중립",
-      "title": "S&P 500 나흘 연속 상승…다만 10년물 5.01%, 미 상원은 대중국 AI칩 통제 강화",
+      "tone": "부정",
+      "title": "미 하원, 대중국 AI칩·장비 수출통제 331대 0 통과…엔비디아 −4.62%, S&P 500 나흘 상승 멈춰",
       "points": [
-        "S&P 500은 12/21 7,349.16(+0.66%)으로 나흘 연속 올라 10월 고점 이후 가장 긴 상승을 이었어요. 나스닥 25,017.28(+0.52%), 다우 49,799.83(+0.45%), VIX 17.00이에요.",
-        "마이크로소프트·알파벳·메타·아마존이 상승을 이끌었고, 알파벳은 새 AI 모델 공개로 올랐어요. 반면 최근 상장한 앤트로픽은 6일간 30% 넘게 오른 뒤 장중 최대 −11%였어요.",
-        "미 상원이 엔비디아 등 고성능 AI칩의 중국 수출을 막는 조항을 담은 법안을 통과시켰다는 소식에 반도체지수는 50일 평균선 아래로 밀렸어요.",
-        "10년물 금리는 5.01%로 5%를 넘었고, 오라클 채권 가산금리(3개월 새 +178bp) 등 AI 투자 '빚' 부담은 그대로예요."
+        "미 하원은 현지 12/21 저녁 대중국 AI칩·반도체 장비 수출통제 법안(MATCH 법 포함)을 331대 0으로 통과시켰어요. 상원은 이미 통과해 트럼프 대통령 서명만 남았고, 중국은 대응 조치를 예고했어요.",
+        "S&P글로벌은 엔비디아 신용등급을 AA에서 AA−로 낮추고 전망을 '부정적'으로 뒀어요(수출통제 위반 가능성·조사·경영 감독 미흡). 엔비디아는 −4.62%(134.91달러), 반도체 ETF SMH는 −4.71%였어요.",
+        "S&P 500은 7,318.07(−0.42%), 나스닥 24,745.98(−1.08%), 다우 49,781.23(−0.04%)로 마쳤고 VIX는 17.18이에요.",
+        "10년물은 5.02%, 30년물은 약 5.39%로 빚으로 데이터센터를 짓는 회사의 조달 부담은 그대로예요."
       ],
-      "hidden": "지수는 대형 기술주 덕에 오르지만 금리가 5%를 넘으면서 빚으로 데이터센터를 짓는 회사의 조달 비용 부담은 더 커지고 있어요. 칩 수출통제가 법으로 굳어지면 엔비디아의 중국 매출 기대는 더 줄어요.",
-      "korea": "12/21 삼성전자 +4.21%(18만 5,600원)·SK하이닉스 +1.80%(124만 7,000원)로 수출 호조에 올랐지만, 외국인은 반도체 분야를 −4,394억 원 순매도했어요. 미국 칩 수출통제는 중국향 메모리 수요에 간접 부담이에요.",
+      "hidden": "ASML은 이 법이 중국 고객 장비 서비스 능력을 약하게 할 수 있다고 밝혔어요. 규제가 장비 '유지보수'까지 넓어지면 칩 설계사뿐 아니라 장비·소재 회사 매출에도 영향이 갈 수 있어요.",
+      "korea": "12/22 삼성전자 −3.61%(17만 8,900원)·SK하이닉스 −5.21%(118만 2,000원), 외국인은 반도체 분야를 −7,346억 원 팔았어요. 다만 중국 내 기존 공장 예외 조항으로 메모리 업체의 직접 부담은 제한적일 수 있다는 분석도 있어요.",
       "sources": [
         {
-          "title": "How major US stock indexes fared Monday 12/21/2026 (AP via Yahoo Finance)",
-          "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-211854375.html"
+          "title": "Financial & Forex Market Recap: Dec. 22, 2026 (Babypips)",
+          "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-22"
         },
         {
-          "title": "Market Review: December 21, 2026 (Investrade)",
-          "url": "https://investrade.com/market-review-december-21-2026/"
+          "title": "Wall Street Slips as Chip Curbs, Nvidia Downgrade, Higher Oil and Weak Confidence End Four-Day Rally (Vista Partners)",
+          "url": "https://vistapglobal.com/wall-street-slips-as-chip-curbs-nvidia-downgrade-higher-oil-and-weak-confidence-end-four-day-rally-tuesday-december-22-2026-amrz-ant-cibr-eprx-hstxf-modd-nvda-ser-spcx-tenb-well/"
         },
         {
-          "title": "Congress Nears Adoption of Curbs on Nvidia, ASML China Sales (Bloomberg Government)",
-          "url": "https://news.bgov.com/artificial-intelligence/new-export-controls-put-on-fast-track-after-jensen-huang-hearing"
+          "title": "코스피, 美 반도체 수출통제 강화에 5200선 붕괴…외국인 13거래일째 '팔자' (MTN)",
+          "url": "https://news.mtn.co.kr/article/2026122216021964873"
+        },
+        {
+          "title": "외국인, 13거래일 연속 팔았다…코스피, 2%대 하락 마감 (서울경제)",
+          "url": "https://m.sedaily.com/article/20129796"
         }
       ]
     },
@@ -144,9 +148,9 @@
       "region": "중앙은행·금",
       "icon": "🥇",
       "tone": "중립",
-      "title": "금, 연준 추가 인상 전망에 3,635.90달러로 밀려…중국 인민은행 25개월 연속 매수",
+      "title": "금, 10년물 5% 속 3,615.40달러로 이틀째 하락…중국 인민은행 25개월 연속 매수",
       "points": [
-        "금 선물은 12/21 온스당 3,635.90달러(−1.14%)로 마쳤어요. 11/6(약 4,050달러)보다 낮고, 11월 말엔 3,500달러 아래까지 빠졌다가 회복했었어요.",
+        "금 선물은 12/22 온스당 3,615.40달러(−0.56%)로 이틀째 내렸어요. 12/21엔 3,635.90달러(−1.14%)였고, 11/6(약 4,050달러)보다 낮아요.",
         "연준이 12/9 금리를 4.00~4.25%로 올리고 2027년 추가 인상을 시사해 이자 없는 금에는 부담이에요. 발표 당일 금 선물은 3,776.10달러로 마쳤어요.",
         "중국 인민은행은 11월에도 약 20톤을 사들여 25개월 연속 매수했어요(올해 누적 149톤, 공식 보유 2,455톤). 세계금협회 집계로 10월 중앙은행 순매수는 40톤이었어요.",
         "가격이 내리자 인도 실물 수요와 ETF 유입이 늘었어요."
@@ -154,6 +158,10 @@
       "hidden": "금리 인상 국면에서 금값이 빠졌지만 중앙은행 매수는 끊기지 않아 바닥을 받치고 있어요. 금리 정점 신호가 나오면 금이 먼저 반응할 가능성이 커요.",
       "korea": "한국은행의 금 비중은 낮아 직접 영향은 작아요. 다만 금값 약세는 '달러·금리 강세' 신호라 원화와 신흥국 자산에 부담 쪽이에요.",
       "sources": [
+        {
+          "title": "Wall Street Slips as Chip Curbs, Nvidia Downgrade, Higher Oil and Weak Confidence End Four-Day Rally (Vista Partners)",
+          "url": "https://vistapglobal.com/wall-street-slips-as-chip-curbs-nvidia-downgrade-higher-oil-and-weak-confidence-end-four-day-rally-tuesday-december-22-2026-amrz-ant-cibr-eprx-hstxf-modd-nvda-ser-spcx-tenb-well/"
+        },
         {
           "title": "China extends gold-buying streak to 25 months as central bank demand remains strong (Kitco)",
           "url": "https://kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
@@ -165,10 +173,6 @@
         {
           "title": "FOMC December 2026: Fed Hikes Rates, 2 More in 2027 (Journal Arta)",
           "url": "https://journalarta.com/en/2026/12/10/fomc-december-2026-fed-rate-hike-dot-plot/"
-        },
-        {
-          "title": "Market Review: December 21, 2026 (Investrade)",
-          "url": "https://investrade.com/market-review-december-21-2026/"
         }
       ]
     }

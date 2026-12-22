@@ -1,19 +1,19 @@
 {
-  "asof": "2026-12-22",
-  "author": "Claude (12/14~12/21 뉴스·수급 기준)",
+  "asof": "2026-12-23",
+  "author": "Claude (12/14~12/22 뉴스·수급 기준)",
   "scale": "tone: -2 매우 부정 · -1 부정 · 0 중립 · +1 긍정 · +2 매우 긍정 (앞으로 1~4주 주가에 주는 영향 기준)",
   "kr_sectors": {
     "반도체": {
-      "tone": 0,
-      "summary": "12월 1~20일 반도체 수출이 392.8억 달러(+237.3%)로 전체 수출의 49.8%를 차지하며 실적 기대를 키웠어요. 다만 외국인은 12/21에도 반도체 분야를 −4,394억 원 팔아 12거래일 연속 매도 중이고, 미 상원의 대중국 AI칩 수출통제 강화도 부담이라 −1→0으로 조정했어요.",
+      "tone": -1,
+      "summary": "미 하원이 대중국 AI칩·장비 수출통제 법안을 331대 0으로 통과시켜(트럼프 서명 대기) 기존 장비 유지보수까지 막힐 수 있다는 우려가 나왔어요. 12/22 외국인은 반도체 분야를 −7,346억 원 팔았고, 중국 내 기존 공장 예외 조항으로 메모리 직접 부담은 제한적이라는 분석도 있어 −1로 뒀어요.",
       "sources": [
         {
-          "title": "[마감] 코스피, 기관 1조원대 매수에 2.72% 상승…현대차 15% 급등 (알파경제)",
-          "url": "https://www.alphabiz.co.kr/news/articleView.html?idxno=204820"
+          "title": "외국인, 13거래일 연속 팔았다…코스피, 2%대 하락 마감 (서울경제)",
+          "url": "https://m.sedaily.com/article/20129796"
         },
         {
-          "title": "코스피 등진 외국인, 11거래일 '팔자'…하이닉스 자사주 매입도 종료 (네이트 뉴스)",
-          "url": "https://m.news.nate.com/view/20261218n24283"
+          "title": "코스피, 美 반도체 수출통제 강화에 5200선 붕괴…외국인 13거래일째 '팔자' (MTN)",
+          "url": "https://news.mtn.co.kr/article/2026122216021964873"
         }
       ]
     },
@@ -80,20 +80,30 @@
           "url": "https://www.etoday.co.kr/news/view/2662881"
         }
       ]
+    },
+    "방산": {
+      "tone": 1,
+      "summary": "중동 긴장과 세계적 방공 무기 공급 부족, 여러 나라의 국방 예산 확대로 수출 기대가 커졌다는 분석에 12/22 한화에어로스페이스 +3.86%·현대로템 +2.14%였어요. 기관은 방산 분야를 +480억 원 샀어요.",
+      "sources": [
+        {
+          "title": "외국인, 13거래일 연속 팔았다…코스피, 2%대 하락 마감 (서울경제)",
+          "url": "https://m.sedaily.com/article/20129796"
+        }
+      ]
     }
   },
   "us_sectors": {
     "AI·반도체": {
-      "tone": 0,
-      "summary": "12/17 청문회 안도로 엔비디아가 주간 +10.7% 반등했지만, 미 상원이 엔비디아 고성능 칩의 중국 수출을 막는 조항을 담은 법안을 통과시켰다는 소식에 12/21 반도체지수는 50일 평균선 아래로 밀렸어요. 호재와 규제가 엇갈려 +1→0으로 낮췄어요.",
+      "tone": -1,
+      "summary": "미 하원이 대중국 AI칩·장비 수출통제 법안을 331대 0으로 통과시켜 트럼프 서명만 남았고, 중국은 대응을 예고했어요. S&P글로벌의 엔비디아 신용등급 하향(AA−)까지 겹쳐 12/22 SMH −4.71%였어요.",
       "sources": [
         {
-          "title": "Market Review: December 21, 2026 (Investrade)",
-          "url": "https://investrade.com/market-review-december-21-2026/"
+          "title": "Financial & Forex Market Recap: Dec. 22, 2026 (Babypips)",
+          "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-22"
         },
         {
-          "title": "Congress Nears Adoption of Curbs on Nvidia, ASML China Sales (Bloomberg Government)",
-          "url": "https://news.bgov.com/artificial-intelligence/new-export-controls-put-on-fast-track-after-jensen-huang-hearing"
+          "title": "Wall Street Slips as Chip Curbs, Nvidia Downgrade, Higher Oil and Weak Confidence End Four-Day Rally (Vista Partners)",
+          "url": "https://vistapglobal.com/wall-street-slips-as-chip-curbs-nvidia-downgrade-higher-oil-and-weak-confidence-end-four-day-rally-tuesday-december-22-2026-amrz-ant-cibr-eprx-hstxf-modd-nvda-ser-spcx-tenb-well/"
         }
       ]
     },
@@ -119,14 +129,14 @@
   },
   "stocks": {
     "005930": {
-      "tone": 0,
-      "note": "12월 1~20일 반도체 수출 +237.3%에 12/21 +4.21%(18만 5,600원). 외국인은 −3,364억 원 순매도를 이어가 −1→0",
-      "url": "https://www.alphabiz.co.kr/news/articleView.html?idxno=204820"
+      "tone": -1,
+      "note": "대중국 장비 수출통제 법안 하원 통과(시안 낸드 공장 장비 우려)에 12/22 −3.61%(17만 8,900원), 외국인 −4,311억 원 순매도",
+      "url": "https://news.mtn.co.kr/article/2026122216021964873"
     },
     "000660": {
       "tone": -1,
-      "note": "외국인 매도를 받아주던 20조 원 자사주 매입이 끝났고, 외국인은 12/10~16 2.54조 원 순매도. 마이크론 전망 실망도 부담",
-      "url": "https://m.news.nate.com/view/20261218n24283"
+      "note": "수출통제 법안(우시 D램·다롄 낸드 공장 장비 우려)에 12/22 −5.21%(118만 2,000원), 외국인 −3,002억 원. 자사주 매입 종료 뒤 외국인 매도 부담도 여전",
+      "url": "https://seoul.co.kr/news/economy/securities/2026/12/22/20261222500197"
     },
     "373220": {
       "tone": 1,
@@ -144,9 +154,9 @@
       "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612210188"
     },
     "NVDA": {
-      "tone": 0,
-      "note": "12/17 청문회 안도로 주간 +10.7% 반등했지만 미 상원이 대중국 고성능 칩 수출통제 강화안 통과",
-      "url": "https://investrade.com/market-review-december-21-2026/"
+      "tone": -1,
+      "note": "S&P글로벌이 수출통제 위반 가능성·조사·감독 미흡을 이유로 신용등급을 AA→AA−(전망 부정적)로 낮췄고 칩 통제 법안도 하원 통과, 12/22 −4.62%(134.91달러)",
+      "url": "https://vistapglobal.com/wall-street-slips-as-chip-curbs-nvidia-downgrade-higher-oil-and-weak-confidence-end-four-day-rally-tuesday-december-22-2026-amrz-ant-cibr-eprx-hstxf-modd-nvda-ser-spcx-tenb-well/"
     },
     "AVGO": {
       "tone": 0,
@@ -157,6 +167,11 @@
       "tone": 1,
       "note": "CES 2027에서 PBV와 AI·로봇 사업 전략 공개 예고, 12/21 +7.17%",
       "url": "https://www.alphabiz.co.kr/news/articleView.html?idxno=204820"
+    },
+    "012450": {
+      "tone": 1,
+      "note": "중동 긴장·방공 무기 공급 부족·국방 예산 확대 기대에 12/22 +3.86%",
+      "url": "https://m.sedaily.com/article/20129796"
     }
   }
 }
