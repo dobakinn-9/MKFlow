@@ -1,33 +1,29 @@
 {
-  "asof": "2026-12-23",
-  "summary": "12/22(화) 세계 시장은 '반도체 규제 충격'이었어요. 미 하원이 대중국 AI칩·장비 수출통제 법안을 331대 0으로 통과시켜 트럼프 대통령 서명만 남았고, 엔비디아 −4.62%·코스피 −2.21%(5,173.41)로 반도체가 크게 밀렸어요. S&P 500은 12월 소비자신뢰 급락(92.2)까지 겹쳐 7,318.07(−0.42%)로 나흘 상승을 멈췄고, 10년물은 5.02%에 머물렀어요. 호르무즈 인근 유조선 피격 주장에 WTI는 85.23달러(+3.34%)로 뛰었고 금은 3,615.40달러(−0.56%)로 더 내렸어요. 트럼프-아이젠코트 회담은 열렸지만 이란 공습 재개 여부는 아직 나오지 않았고, 오늘 밤 미국 PCE가 다음 재료예요.",
+  "asof": "2026-12-24",
+  "summary": "12/23(수) 세계 시장은 '휴전 연장과 유가 하락에 숨 고르기'였어요. 미·중이 무역 휴전을 2027년 7월 10일까지 6개월 연장했고 엔비디아가 +4.36% 반등해 S&P 500 7,378.44(+0.82%)·다우 50,106.46(+0.65%)으로 올랐어요. 트럼프 대통령이 이란 '즉각 공격 계획 없음'을 밝혀 브렌트는 90.65달러(−3.5%)로 내렸고, 코스피도 5,223.44(+0.97%)로 반등하며 외국인이 14거래일 만에 순매수했어요. 다만 11월 근원 PCE 3.4%로 3년 만에 최고였고, 칩 수출통제 법안 서명 여부(1/1 시한)와 중국의 희토류 수출 금지 검토가 남은 불씨예요.",
   "items": [
     {
       "id": "mideast",
       "region": "중동·원유",
       "icon": "🛢️",
       "tone": "부정",
-      "title": "호르무즈 인근 유조선 4척 피격 주장에 WTI +3.3%…트럼프-아이젠코트 첫 회담, 결정은 아직",
+      "title": "트럼프 '이란 즉각 공격 계획 없다'에 브렌트 −3.5%(90.65달러)…바스라 앞바다 유조선 3척 피격",
       "points": [
-        "12/22 이란 혁명수비대는 호르무즈 해협 근처에서 유조선 4척에 불이 났다고 주장했고, 미 중부사령부는 오만만에서 선박 'M/V Ken G'를 무력화했다고 밝혔어요.",
-        "WTI는 12/22 85.23달러(+3.34%)로 뛰었고 브렌트도 약 3% 올랐어요. 브렌트는 12/21 90.61달러로 이미 나흘 연속 오른 상태였어요.",
-        "트럼프 대통령과 아이젠코트 이스라엘 신임 총리는 현지 12/22 마러라고에서 첫 회담을 했어요. 이스라엘 총리실은 회담 전 '이란 정권은 공습만으로 무너뜨릴 수 없다'는 뜻을 전하겠다고 밝혔어요.",
-        "아이젠코트 총리는 연 38억 달러 미국 군사원조를 5년 더 연장해 달라고 요청할 예정이었고, 한국 시간 오늘 아침까지 공습 재개 여부 결정은 보도되지 않았어요."
+        "트럼프 대통령은 12/23 이란에 대해 '당장 무언가를 하려는 건 아니다'라며 즉각적인 공습 계획이 없다고 밝혔지만, 이란이 1월 시한까지 사실상 굴복하지 않으면 다음 조치를 정하겠다고 했어요.",
+        "이 발언과 달러 강세·미국 원유 재고 증가에 브렌트(2월물)는 90.65달러(−3.25달러, −3.5%), WTI는 81.29달러(−3.6%)로 내렸어요.",
+        "같은 날 이라크 바스라 앞바다에서 유조선 3척이 드론에 맞아 1척에 불이 났고(사상자 없음), 배후를 밝힌 곳은 없어요. 이라크 남부 터미널 수출 중단 여부는 엇갈리게 보도됐어요.",
+        "이란 혁명수비대는 호르무즈 해협에서 유조선들이 기뢰에 부딪혔다고 주장했지만 독립적으로 확인되지 않았어요."
       ],
-      "hidden": "이스라엘 새 정부가 '정권 교체'보다 '핵 저지'에 초점을 두면 전면 공습 재개 가능성은 낮아질 수 있어요. 다만 이란의 유조선 공격이 계속되는 한 유가는 85~95달러대에서 흔들릴 가능성이 커요.",
-      "korea": "유가 재상승은 한국 물가·무역수지에 부담이고, 12/22 원/달러는 1,339.3원(+6.9원)으로 다시 올랐어요. 중동 긴장에 방산주는 강해(한화에어로스페이스 +3.86%) 업종 간 차별이 커졌어요.",
+      "hidden": "미국이 공습을 미루면서 '1월 시한'이 새 기준점이 됐어요. 그 전까지는 걸프 밖 유조선 공격 같은 국지적 충돌이 유가를 85~95달러대에서 흔들 가능성이 커요.",
+      "korea": "유가 하락은 한국 물가·무역수지에 숨통을 틔워 주고, 12/23 원/달러는 1,338.9원(−0.4원) 안팎으로 안정됐어요. 정유·방산 등 중동 민감 업종은 유가 방향에 따라 엇갈릴 수 있어요.",
       "sources": [
         {
-          "title": "Financial & Forex Market Recap: Dec. 22, 2026 (Babypips)",
-          "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-22"
+          "title": "Brent Crude Price: $90.65 Close as Tankers Are Hit Off Iraq (Global Oil Shock)",
+          "url": "https://globaloilshock.com/en/news/brent-crude-price-trump-iran-tankers-basra-23-december-2026/"
         },
         {
-          "title": "Israeli leader to pivot away from Iran regime change strategy in first meeting with Trump (CBS News)",
-          "url": "https://www.cbsnews.com/news/gadi-eisenkot-president-trump-iran-regime-change-funding-first-meeting/"
-        },
-        {
-          "title": "Trump welcomes Eisenkot to his Mar-a-Lago resort for their first meeting (Times of Israel)",
-          "url": "https://www.timesofisrael.com/liveblog-december-22-2026/"
+          "title": "Oil price today: Trump's Iran remarks pushes brent towards $90 (Invezz)",
+          "url": "https://invezz.com/sg/news/2026/12/23/oil-price-today-trumps-iran-remarks-pushes-brent-towards-dollar90/"
         }
       ]
     },
@@ -35,32 +31,28 @@
       "id": "ai-debt",
       "region": "미국·AI 투자",
       "icon": "🤖",
-      "tone": "부정",
-      "title": "미 하원, 대중국 AI칩·장비 수출통제 331대 0 통과…엔비디아 −4.62%, S&P 500 나흘 상승 멈춰",
+      "tone": "중립",
+      "title": "미·중 무역 휴전 2027년 7월까지 연장…엔비디아 +4.36% 반등, 칩 법안 서명은 미정",
       "points": [
-        "미 하원은 현지 12/21 저녁 대중국 AI칩·반도체 장비 수출통제 법안(MATCH 법 포함)을 331대 0으로 통과시켰어요. 상원은 이미 통과해 트럼프 대통령 서명만 남았고, 중국은 대응 조치를 예고했어요.",
-        "S&P글로벌은 엔비디아 신용등급을 AA에서 AA−로 낮추고 전망을 '부정적'으로 뒀어요(수출통제 위반 가능성·조사·경영 감독 미흡). 엔비디아는 −4.62%(134.91달러), 반도체 ETF SMH는 −4.71%였어요.",
-        "S&P 500은 7,318.07(−0.42%), 나스닥 24,745.98(−1.08%), 다우 49,781.23(−0.04%)로 마쳤고 VIX는 17.18이에요.",
-        "10년물은 5.02%, 30년물은 약 5.39%로 빚으로 데이터센터를 짓는 회사의 조달 부담은 그대로예요."
+        "베선트 재무장관과 그리어 무역대표는 12/23 부산 합의(2025년 10월)로 시작된 무역 휴전을 1월 10일에서 2027년 7월 10일까지 6개월 연장한다고 밝혔어요. 미국의 고율 관세 유예와 중국의 희토류 수출통제 유예가 이어져요.",
+        "엔비디아는 140.81달러(+4.36%)로 하루 만에 반등했고 브로드컴 +2.75%·AMD +2.52%, 앤트로픽 +10.92%였어요. 나스닥은 25,028.96(+1.14%), VIX는 15.70(−9.5%)으로 내렸어요.",
+        "트럼프 대통령은 상·하원을 만장일치로 통과한 칩 수출통제 법안에 대해 '대규모 무역전쟁을 부를 수 있다', 반도체 시장이 '무너지고 있다'고 말했지만 서명·거부는 정하지 않았어요. 거부권 시한은 1/1 자정으로 보도됐어요.",
+        "새 의회가 1/3 열리면 민주당이 상·하원 다수당이 돼요. 거부권을 행사해도 양원 3분의 2로 뒤집을 수 있어요."
       ],
-      "hidden": "ASML은 이 법이 중국 고객 장비 서비스 능력을 약하게 할 수 있다고 밝혔어요. 규제가 장비 '유지보수'까지 넓어지면 칩 설계사뿐 아니라 장비·소재 회사 매출에도 영향이 갈 수 있어요.",
-      "korea": "12/22 삼성전자 −3.61%(17만 8,900원)·SK하이닉스 −5.21%(118만 2,000원), 외국인은 반도체 분야를 −7,346억 원 팔았어요. 다만 중국 내 기존 공장 예외 조항으로 메모리 업체의 직접 부담은 제한적일 수 있다는 분석도 있어요.",
+      "hidden": "법안이 만장일치로 통과돼 거부권을 써도 재의결 가능성이 높아요. 트럼프 대통령이 '블랙웰 등 최상위 칩만 막고 나머지는 팔자'는 입장이라 시행 범위를 둘러싼 협상이 이어질 수 있어요.",
+      "korea": "12/23 삼성전자 +1.06%(18만 800원), SK하이닉스 −0.42%(117만 7,000원)로 반도체는 엇갈렸어요. 외국인은 반도체 분야를 약 +2,646억 원 순매수해 전날(−7,346억 원)과 달리 사들였어요.",
       "sources": [
         {
-          "title": "Financial & Forex Market Recap: Dec. 22, 2026 (Babypips)",
-          "url": "https://www.babypips.com/news/daily-financial-forex-market-recap-2026-12-22"
+          "title": "미·중 무역 휴전 내년 7월까지 연장했지만…반도체 갈등 불씨 (이데일리)",
+          "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02679766645681800"
         },
         {
-          "title": "Wall Street Slips as Chip Curbs, Nvidia Downgrade, Higher Oil and Weak Confidence End Four-Day Rally (Vista Partners)",
-          "url": "https://vistapglobal.com/wall-street-slips-as-chip-curbs-nvidia-downgrade-higher-oil-and-weak-confidence-end-four-day-rally-tuesday-december-22-2026-amrz-ant-cibr-eprx-hstxf-modd-nvda-ser-spcx-tenb-well/"
+          "title": "트럼프, 대중 반도체 수출통제법에 '대규모 무역전쟁 우려'…거부권 행사 여부는 유보 (파이낸셜뉴스)",
+          "url": "https://fnnews.com/news/202612240003426730"
         },
         {
-          "title": "코스피, 美 반도체 수출통제 강화에 5200선 붕괴…외국인 13거래일째 '팔자' (MTN)",
-          "url": "https://news.mtn.co.kr/article/2026122216021964873"
-        },
-        {
-          "title": "외국인, 13거래일 연속 팔았다…코스피, 2%대 하락 마감 (서울경제)",
-          "url": "https://m.sedaily.com/article/20129796"
+          "title": "[뉴욕증시] 기술주 반등에 하루 만에 상승 전환…엔비디아, 4.4% 급등 (파이낸셜뉴스)",
+          "url": "https://www.fnnews.com/news/202612240623455105"
         }
       ]
     },
@@ -69,27 +61,23 @@
       "region": "중국",
       "icon": "🇨🇳",
       "tone": "부정",
-      "title": "중국 11월 지표 모두 예상 하회…소매판매 +0.5%, 부동산 투자 −22.1%",
+      "title": "중국, 미 칩 법안 맞서 희토류 수출 전면 금지 검토…무역 휴전은 6개월 연장",
       "points": [
-        "12/15 발표된 11월 산업생산은 전년비 +4.6%(예상 5.0%, 10월 4.8%), 소매판매는 +0.5%(예상 0.7%)로 모두 예상보다 약했어요.",
-        "1~11월 고정자산투자는 −8.9%(예상 −8.3%), 부동산 개발 투자는 −22.1%로 감소 폭이 더 커졌어요. 도시 실업률은 5.1%로 그대로였어요.",
-        "반면 11월 수출은 위안화 기준 +23.4%로 강해, '밖은 강하고 안은 약한' 구도가 이어졌어요.",
-        "중앙경제공작회의는 2027년 내수 확대·고용을 최우선으로 꼽았지만 큰 새 부양책은 없었고, 12월 대출우대금리(LPR)도 1년 3.0%·5년 3.5%로 19개월째 동결됐어요."
+        "로이터는 12/23 소식통 2명을 인용해 중국이 미국 칩 수출통제 법안에 맞서 희토류 수출 전면 금지를 포함한 광범위한 제한을 검토한다고 보도했어요. 실제 시행 여부는 아직 정해지지 않았어요.",
+        "중국산 희토류가 들어간 해외 반도체 장비에까지 통제를 넓히는 방안도 거론돼, 시행되면 미국을 포함한 세계 칩 제조사에 영향을 줄 수 있어요.",
+        "중국 상무부는 12/22 구체적이지 않은 '대응 조치'를 경고했어요. 국제에너지기구에 따르면 2024년 자석용 정제 희토류의 91%를 중국이 생산했어요.",
+        "같은 날 미·중은 무역 휴전을 2027년 7월 10일까지 연장해, 0.1% 함량 규정 같은 중국의 2025년 10월 희토류 규정 유예도 일단 이어져요."
       ],
-      "hidden": "수출이 성장을 떠받치는 동안 내수·부동산은 계속 가라앉고 있어요. 큰 부양책이 없다는 건 중국 수요 회복을 기대한 업종(철강·화학·소비재)의 반등이 늦어질 수 있다는 뜻이에요.",
-      "korea": "중국 내수 부진은 석유화학·철강·화장품 수출에 부담이에요. 다만 중국의 강한 수출(AI·전자)은 한국 반도체·부품 수요를 받쳐 줘요.",
+      "hidden": "휴전 연장과 희토류 보복 검토가 동시에 나온 건 칩 법안의 시행 범위를 두고 협상 지렛대를 쥐려는 움직임으로 볼 수 있어요. 트럼프 대통령의 서명 여부가 중국의 다음 수를 정할 가능성이 커요.",
+      "korea": "12/23 고려아연이 +9.18%로 급등하는 등 희토류 관련주가 강했어요. 중국 희토류 금지가 현실화하면 한국 반도체·2차전지 공급망에도 부담이에요.",
       "sources": [
         {
-          "title": "National Economy in November 2026 (National Bureau of Statistics of China)",
-          "url": "https://www.stats.gov.cn/english/PressRelease/202612/t20261215_1966085.html"
+          "title": "China weighs broader rare earth export curbs in showdown over U.S. chip bill (Reuters via CP24)",
+          "url": "https://www.cp24.com/news/world/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/"
         },
         {
-          "title": "China's November data misses across the board as property investment slumps 22% (investingLive)",
-          "url": "https://investinglive.com/news/china-s-november-data-misses-across-the-board-as-property-investment-slumps-22/"
-        },
-        {
-          "title": "China Leaves LPR Rates at Record Lows for 19th Straight Month (Trading Economics)",
-          "url": "https://tradingeconomics.com/china/interest-rate/news/611230"
+          "title": "China Considers Rare Earth Export Ban As Trump Declines To Commit To Signing AI Chip Restrictions (Forbes)",
+          "url": "https://www.forbes.com/sites/siladityaray/2026/12/23/china-reportedly-weighs-rare-earth-export-ban-as-trump-expresses-doubts-about-ai-chip-bill/"
         }
       ]
     },
@@ -148,31 +136,27 @@
       "region": "중앙은행·금",
       "icon": "🥇",
       "tone": "중립",
-      "title": "금, 10년물 5% 속 3,615.40달러로 이틀째 하락…중국 인민은행 25개월 연속 매수",
+      "title": "금 3,638.20달러(+0.86%)로 반등…다만 1월 인상 기대에 연초 고점 대비 약 35% 낮아",
       "points": [
-        "금 선물은 12/22 온스당 3,615.40달러(−0.56%)로 이틀째 내렸어요. 12/21엔 3,635.90달러(−1.14%)였고, 11/6(약 4,050달러)보다 낮아요.",
-        "연준이 12/9 금리를 4.00~4.25%로 올리고 2027년 추가 인상을 시사해 이자 없는 금에는 부담이에요. 발표 당일 금 선물은 3,776.10달러로 마쳤어요.",
-        "중국 인민은행은 11월에도 약 20톤을 사들여 25개월 연속 매수했어요(올해 누적 149톤, 공식 보유 2,455톤). 세계금협회 집계로 10월 중앙은행 순매수는 40톤이었어요.",
-        "가격이 내리자 인도 실물 수요와 ETF 유입이 늘었어요."
+        "금은 12/23 3,638.20달러(+0.86%)로 사흘 만에 올랐어요. 12/21엔 3,612.89달러까지 밀려 12/2 이후 최저였어요.",
+        "CME 페드워치 기준 1월 25bp 인상 확률은 약 85%, 3월 추가 인상 확률도 약 60%로 반영돼 금리가 붙지 않는 금에는 부담이에요.",
+        "금은 올해 15% 넘게 내렸고 1월 사상 최고치(약 5,595달러)보다 약 35% 낮아요.",
+        "중국 인민은행은 25개월 연속 금을 사들이는 등 중앙은행 수요는 꾸준해요."
       ],
-      "hidden": "금리 인상 국면에서 금값이 빠졌지만 중앙은행 매수는 끊기지 않아 바닥을 받치고 있어요. 금리 정점 신호가 나오면 금이 먼저 반응할 가능성이 커요.",
+      "hidden": "10년물 5%대와 연준 추가 인상 기대가 이어지는 한 금은 반등해도 힘이 약할 수 있어요. 반대로 칩·희토류 갈등이 커지면 안전자산 수요가 다시 붙을 수 있어요.",
       "korea": "한국은행의 금 비중은 낮아 직접 영향은 작아요. 다만 금값 약세는 '달러·금리 강세' 신호라 원화와 신흥국 자산에 부담 쪽이에요.",
       "sources": [
         {
-          "title": "Wall Street Slips as Chip Curbs, Nvidia Downgrade, Higher Oil and Weak Confidence End Four-Day Rally (Vista Partners)",
-          "url": "https://vistapglobal.com/wall-street-slips-as-chip-curbs-nvidia-downgrade-higher-oil-and-weak-confidence-end-four-day-rally-tuesday-december-22-2026-amrz-ant-cibr-eprx-hstxf-modd-nvda-ser-spcx-tenb-well/"
+          "title": "Stock Market Today, Dec. 23: Dow Tops 50,000, Nasdaq Surges as Falling Oil Prices Fuel a Holiday Market Rebound (Motley Fool)",
+          "url": "https://fool.com/coverage/stock-market-today/2026/12/23/stock-market-today-dec-23-dow-tops-50-000-nasdaq-surges-as-falling-oil-prices-fuel-a-holiday-market-rebound"
+        },
+        {
+          "title": "Gold slips to near three-week low as rate-hike bets lift yields (Khaleej Times/Reuters)",
+          "url": "https://www.khaleejtimes.com/business/gold-slips-to-near-three-week-low-as-rate-hike-bets-lift-yields"
         },
         {
           "title": "China extends gold-buying streak to 25 months as central bank demand remains strong (Kitco)",
           "url": "https://kitco.com/news/article/2026-12-07/china-extends-gold-buying-streak-25-months-central-bank-demand-remains"
-        },
-        {
-          "title": "Gold Focus December 2026 (World Gold Council)",
-          "url": "https://www.gold.org/goldhub/gold-focus/2026/12"
-        },
-        {
-          "title": "FOMC December 2026: Fed Hikes Rates, 2 More in 2027 (Journal Arta)",
-          "url": "https://journalarta.com/en/2026/12/10/fomc-december-2026-fed-rate-hike-dot-plot/"
         }
       ]
     }
