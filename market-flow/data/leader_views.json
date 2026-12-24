@@ -1,19 +1,19 @@
 {
-  "asof": "2026-12-24",
-  "author": "Claude (12/14~12/22 뉴스·수급 기준)",
+  "asof": "2026-12-25",
+  "author": "Claude (12/17~12/24 뉴스·수급 기준)",
   "scale": "tone: -2 매우 부정 · -1 부정 · 0 중립 · +1 긍정 · +2 매우 긍정 (앞으로 1~4주 주가에 주는 영향 기준)",
   "kr_sectors": {
     "반도체": {
       "tone": -1,
-      "summary": "미·중 무역 휴전이 2027년 7월까지 연장됐지만 칩 수출통제 법안 서명 여부(시한 1/1)가 남았고 중국은 희토류 수출 금지까지 검토 중이에요. 12/23 외국인은 반도체를 약 +2,646억 원 사들였지만 대신증권은 법안 영향이 전날 대부분 반영됐다고 봤어요.",
+      "summary": "트럼프 대통령이 12/24 칩 수출통제 법안 서명을 예고했어요(동맹 장비 수출 제한 '매치법' 포함). 삼성 시안·SK하이닉스 우시·다롄 공장 장비 부담이 남고 중국은 보복을 경고했어요. 12/24 외국인은 반도체를 약 −2,532억 원 팔았어요.",
       "sources": [
         {
-          "title": "미·중 무역 휴전 내년 7월까지 연장했지만…반도체 갈등 불씨 (이데일리)",
-          "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02679766645681800"
+          "title": "트럼프, 대중 칩 수출통제법 서명키로…中 \"단호한 대응\" 경고 (이데일리)",
+          "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01298886645682128"
         },
         {
-          "title": "[마감시황] 코스피, 0.95% 상승…외국인, 14거래일 만에 매수로 복귀 (아주경제)",
-          "url": "https://ajunews.com/view/20261223154832999"
+          "title": "\"5300선 눈앞에서 밀렸다\"…코스피, 외국인 매도에 5240선 마감 (디지털데일리)",
+          "url": "https://www.ddaily.co.kr/page/view/2026122417424269462"
         }
       ]
     },
@@ -29,35 +29,35 @@
     },
     "자동차": {
       "tone": 1,
-      "summary": "기아가 CES 2027(1/6~9)에서 PBV와 보스턴다이내믹스 휴머노이드 '아틀라스'를 묶은 로봇·물류 전략을 공개한다고 밝혀 12/21 현대차 +15.23%(31만 4,000원)·기아 +7.17%·현대모비스 +8.50%로 급등했어요. 외국인도 자동차 분야를 +694억 원 샀지만, 하루 급등 뒤 차익실현 가능성이 있어 +1을 유지했어요.",
+      "summary": "CES 2027(1/6~9) 로봇·PBV 전략 기대가 이어져 12/24에도 현대모비스 +3.60%·현대차 +3.16%·기아 +1.46%였어요. 기관이 자동차 분야를 약 +1,296억 원 샀지만 외국인은 −652억 원으로 차익실현 중이에요.",
       "sources": [
+        {
+          "title": "\"5300선 눈앞에서 밀렸다\"…코스피, 외국인 매도에 5240선 마감 (디지털데일리)",
+          "url": "https://www.ddaily.co.kr/page/view/2026122417424269462"
+        },
         {
           "title": "현대차 끌고 삼성전자 밀고...코스피 5,300 턱밑 마감 (한국경제TV)",
           "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612210188"
-        },
-        {
-          "title": "[e마켓클로징] 로봇 기대 현대차 15% 급등 (시사저널e)",
-          "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425920"
         }
       ]
     },
     "바이오": {
-      "tone": 1,
-      "summary": "실적 개선과 주주환원 확대 기대로 외국인 주요 매수 대상에 올랐다는 분석이 나왔어요. 다만 12/18에는 삼성바이오로직스 −1.99%, 셀트리온 −0.94%로 약했어요.",
+      "tone": 0,
+      "summary": "외국인 매수 기대 분석이 있었지만 12/24 제약 업종 −1.33%, 셀트리온 −1.85%로 약했고 새 재료는 없어 중립으로 낮췄어요.",
       "sources": [
         {
-          "title": "오늘의 프리미엄9 콘텐츠 다이제스트 12/18 (한국경제)",
-          "url": "https://www.hankyung.com/article/202612189298i"
+          "title": "\"5300선 눈앞에서 밀렸다\"…코스피, 외국인 매도에 5240선 마감 (디지털데일리)",
+          "url": "https://www.ddaily.co.kr/page/view/2026122417424269462"
         }
       ]
     },
     "금융": {
-      "tone": -1,
-      "summary": "12/10~16 코스피 업종 중 은행 −12.6%, 보험 −9.9%로 낙폭이 가장 컸어요. 배당 매력이 높은 손해보험주만 외국인이 사들였어요.",
+      "tone": 0,
+      "summary": "12/24 증권 업종이 +1.69%로 강했지만 은행·보험의 12월 중순 급락(은행 −12.6%) 뒤 새 소식은 없어 중립으로 낮췄어요.",
       "sources": [
         {
-          "title": "[주간증시전망] 외국인 7.9조 매도에도 5000선 지킨 코스피 (이투데이)",
-          "url": "https://www.etoday.co.kr/news/view/2662881"
+          "title": "\"5300선 눈앞에서 밀렸다\"…코스피, 외국인 매도에 5240선 마감 (디지털데일리)",
+          "url": "https://www.ddaily.co.kr/page/view/2026122417424269462"
         }
       ]
     },
@@ -99,53 +99,44 @@
   "us_sectors": {
     "AI·반도체": {
       "tone": -1,
-      "summary": "무역 휴전 연장에 12/23 엔비디아 +4.36%·브로드컴 +2.75%로 반등했지만, 트럼프 대통령은 칩 법안 서명·거부를 유보했고 중국은 희토류 수출 금지와 해외 장비 통제를 검토 중이에요. S&P글로벌의 엔비디아 등급 하향(AA−)도 남아 있어요.",
+      "summary": "트럼프 대통령이 12/24 칩 법안 서명·거부권 포기를 밝혀 반도체지수가 −0.90%로 돌아섰고 AMD·브로드컴이 약세 전환했어요. 블랙웰급 이상 칩의 대중 판매가 최소 18개월 막히고 중국은 희토류 보복을 검토 중이에요.",
       "sources": [
         {
-          "title": "China weighs broader rare earth export curbs in showdown over U.S. chip bill (Reuters via CP24)",
-          "url": "https://www.cp24.com/news/world/2026/12/23/china-weighs-broader-rare-earth-export-curbs-in-showdown-over-us-chip-bill-sources-say-reuters-exclusive/"
+          "title": "Stock Market Today, December 24, 2026 (StockTitan)",
+          "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
         },
         {
-          "title": "[뉴욕증시] 기술주 반등에 하루 만에 상승 전환…엔비디아, 4.4% 급등 (파이낸셜뉴스)",
-          "url": "https://www.fnnews.com/news/202612240623455105"
+          "title": "트럼프, 첨단 AI칩 수출통제법 서명 예고…中 보복 경고 (블로터)",
+          "url": "https://www.bloter.net/news/articleView.html?idxno=682435"
         }
       ]
     },
     "빅테크": {
       "tone": 1,
-      "summary": "S&P 500이 12/21 7,349.16(+0.66%)으로 나흘 연속 올랐고 마이크로소프트·알파벳·메타·아마존이 상승을 이끌었어요. 알파벳은 새 AI 모델(빠르고 싼 코딩·에이전트) 공개로 올랐어요. 다만 10년물이 5.01%로 5%를 넘은 건 부담이에요.",
+      "summary": "S&P 500이 12/24 7,430.93(+0.71%)으로 11/13 이후 최고 마감했고 VIX 14.82로 불안이 줄었어요. 다만 10년물 5.03%는 성장주 밸류에이션에 부담이에요.",
       "sources": [
         {
-          "title": "Market Review: December 21, 2026 (Investrade)",
-          "url": "https://investrade.com/market-review-december-21-2026/"
-        },
-        {
-          "title": "Friday, December 18, 2026 (Closing Look)",
-          "url": "https://closinglook.substack.com/p/friday-december-18-2026"
+          "title": "U.S. Stock Market Wrap 12/24/26 (베가스풍류객)",
+          "url": "https://www.vegastooza.com/post/us-stock-market-wrap-2026-12-24"
         }
       ]
-    },
-    "전기차": {
-      "tone": 0,
-      "summary": "12/18 테슬라 +4.6%로 반등했지만 업종 고유 뉴스보다 시장 전체 반등 영향이 커요.",
-      "sources": []
     }
   },
   "stocks": {
     "005930": {
       "tone": -1,
-      "note": "대중국 장비 수출통제 법안 하원 통과(시안 낸드 공장 장비 우려)에 12/22 −3.61%(17만 8,900원), 외국인 −4,311억 원 순매도",
-      "url": "https://news.mtn.co.kr/article/2026122216021964873"
+      "note": "칩 법안 서명 예고로 시안 낸드 공장 장비 반입 부담. 12/24 18만 3,700원(+1.60%)이지만 외국인 −957억 원 순매도",
+      "url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01298886645682128"
     },
     "000660": {
       "tone": -1,
-      "note": "수출통제 법안(우시 D램·다롄 낸드 공장 장비 우려)에 12/22 −5.21%(118만 2,000원), 외국인 −3,002억 원. 자사주 매입 종료 뒤 외국인 매도 부담도 여전",
-      "url": "https://seoul.co.kr/news/economy/securities/2026/12/22/20261222500197"
+      "note": "법안 서명 예고로 우시 D램·다롄 낸드 공장 부담. 12/24 장중 120만 원 넘었다가 117만 8,000원(+0.08%)으로 반납, 외국인 −1,475억 원",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=426024"
     },
     "373220": {
-      "tone": 1,
-      "note": "생산시설 재가동 공시 뒤 반등, 이번 주 +6.8%. ESS 수주 지연 우려 완화",
-      "url": "https://www.kdfnews.com/news/articleView.html?idxno=192521"
+      "tone": 0,
+      "note": "생산 재가동 공시 뒤 반등했지만 12/24 −3.15%로 되밀림. 새 재료 없음",
+      "url": "https://www.ddaily.co.kr/page/view/2026122417424269462"
     },
     "006400": {
       "tone": 1,
@@ -154,18 +145,18 @@
     },
     "005380": {
       "tone": 1,
-      "note": "기아의 CES 2027 로봇·PBV 전략 발표 기대에 12/21 +15.23%(31만 4,000원), 외국인 +1,063억 원 순매수. 급등 뒤 차익실현 주의",
-      "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612210188"
+      "note": "CES 2027 로봇 기대 지속, 12/24 32만 6,500원(+3.16%). 기관 +276억 원 순매수",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=426024"
     },
     "NVDA": {
       "tone": -1,
-      "note": "12/23 140.81달러(+4.36%)로 반등했지만 S&P글로벌 등급 AA− 하향과 칩 법안 서명 여부(1/1 시한)·중국 희토류 보복 검토가 남음",
-      "url": "https://www.fnnews.com/news/202612240623455105"
+      "note": "칩 법안 서명 예고(블랙웰급 이상 대중 판매 18개월 이상 금지)에 12/24 상승폭이 +0.4%로 줄고 시간외 −0.68%",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026"
     },
     "AVGO": {
-      "tone": 0,
-      "note": "1,250억 달러 매출 전망은 긍정적이지만 AI 칩 사업 관련 불확실성(스페이스X 부인 보도)으로 등락, 12/18 +0.51%",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/18/stock-market-today-dec-18-broadcom-stock-shrugs-off-elon-musk-s-spacex-denial-and-micron-s-earnings-sell-off/"
+      "tone": -1,
+      "note": "칩 법안 서명 예고 뒤 12/24 장 후반 약세 전환. 블로터는 AMD·브로드컴·ASML 매출 타격 가능성을 지적",
+      "url": "https://www.bloter.net/news/articleView.html?idxno=682435"
     },
     "000270": {
       "tone": 1,
@@ -181,6 +172,11 @@
       "tone": 1,
       "note": "EU의 체코 두코바니 원전 금융 지원 승인과 미국 신규 원전 검토 소식에 12/23 +7.71%",
       "url": "https://www.kdfnews.com/news/articleView.html?idxno=192706"
+    },
+    "AMD": {
+      "tone": -1,
+      "note": "칩 법안 서명 예고 뒤 12/24 장 후반 하락 전환, 대중 AI칩 매출 타격 우려",
+      "url": "https://www.bloter.net/news/articleView.html?idxno=682435"
     }
   }
 }
