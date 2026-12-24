@@ -82,11 +82,19 @@ def status():
 
     p = cm.prices()
     rows = []
-    try:
-        fred, _ = dt.load_fred(["ICSA"])
-        fred_last = fred["ICSA"].dropna().index.max()
-    except Exception:
-        fred_last = pd.NaT
+    def _us_last(*keys):
+        out = pd.NaT
+        for k in keys:
+            try:
+                s, _ = dt.load_us_cache(k)
+                if s is not None and len(s.dropna()):
+                    d = s.dropna().index.max()
+                    out = d if pd.isna(out) or d > out else out
+            except Exception:
+                pass
+        return out
+
+    fred_last = _us_last("CPIAUCSL", "UNRATE", "PAYEMS")
     items = [
         # (분류, 이름, 마지막 날짜, 갱신 방식, 늦음 계산, 허용(일))
         ("시세", "세계 지수·금리·환율·원자재 (야후 파이낸스)", p.index.max(), "앱을 열 때마다 (1시간 캐시)", bday_lag, 1),
@@ -96,7 +104,13 @@ def status():
         ("한국", "지수 거래대금", _last_csv(K / "index_KOSPI.csv"), "평일 09:30·16:00 자동 수집", bday_lag, 1),
         ("한국", "코스피·코스닥 PER·PBR", _last_csv(K / "valuation_KOSPI.csv"), "평일 09:30·16:00 자동 수집", bday_lag, 1),
         ("한국", "VKOSPI", _last_csv(K / "vkospi.csv"), "해외에서 받을 곳이 없어 실제 변동성으로 대체", bday_lag, 1),
-        ("미국", "미국 경제 지표 (BLS·노동부·BEA·연준·미시간대)", fred_last, "매일 07:15·23:15 자동 수집 (발표 주기: 주간·월간)", cal_lag, 40),
+        ("미국", "미국 월간 지표 (고용·CPI — BLS)", fred_last, "매일 06:41·23:15 자동 수집 (월간 발표)", cal_lag, 45),
+        ("미국", "근원 PCE 물가 (BEA)", _us_last("PCEPILFE"), "BEA 공식 파일 (월간 발표)", cal_lag, 70),
+        ("미국", "산업생산 (연준 G.17)", _us_last("INDPRO"), "연준 공식 파일 (월간 발표)", cal_lag, 70),
+        ("미국", "신규 실업수당 청구 (주간)", _us_last("ICSA", "ICSA_SA"), "DOL 차단 시 Claude가 원문 확인값 기록", cal_lag, 12),
+        ("미국", "연준 총자산 (H.4.1, 주간)", _us_last("WALCL_B"), "DBnomics + 연준 보고서 직접", cal_lag, 12),
+        ("미국", "WTI 유가 (일별)", _us_last("DCOILWTICO"), "EIA, 막히면 야후 근월물", cal_lag, 6),
+        ("한국", "고객예탁금·신용잔고", _last_csv(K / "deposit.csv"), "평일 자동 수집 (금투협 집계 1~2영업일 늦음)", bday_lag, 3),
         ("미국", "달러 유동성 (연준 자산·TGA·역레포)", _last_csv(D / "us" / "TGA_B.csv"), "매일 07:15·23:15 자동 수집", bday_lag, 1),
         ("세계", "경기선행지수 (OECD)", _last_csv(D / "us" / "CLI_USA.csv"), "매일 확인 (OECD 월 1회 발표, 약 1~2개월 지연)", cal_lag, 75),
         ("기록", "사건 기록", _last_csv(D / "event_log.csv"), "매일 08:18 Claude", cal_lag, 3),

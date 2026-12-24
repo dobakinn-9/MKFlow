@@ -30,7 +30,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: 패키지 설치
-        run: pip install pandas requests
+        run: pip install pandas requests yfinance
       - name: 미국 통계 받기
         if: always()
         continue-on-error: true

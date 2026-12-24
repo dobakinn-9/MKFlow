@@ -151,6 +151,22 @@ def us_reports():
     if "샘플" in fnote:
         st.warning(fnote)
     rows = []
+    # 주간 실업수당: DOL이 GitHub 서버를 막은 뒤로는 계절조정 발표치(Claude가 원문 확인)를 이어 써요
+    try:
+        sa, _ = dt.load_us_cache("ICSA_SA")
+        nsa = fred.get("ICSA")
+        if sa is not None and len(sa.dropna()) and (nsa is None or nsa.dropna().empty or sa.dropna().index[-1] > nsa.dropna().index[-1]):
+            sa = sa.dropna()
+            last = float(sa.iloc[-1]) / 1000
+            prev = float(sa.iloc[-2]) / 1000 if len(sa) >= 2 else None
+            rows.append({"지표": "신규 실업수당 청구 (주간·계절조정 발표치)", "최신값": last, "단위": "천 건",
+                         "직전": prev, "변화": f"{'⬆️' if prev and last > prev else '⬇️' if prev and last < prev else '➡️'} "
+                                             + (f"{last - prev:+.2f}" if prev else "(쌓이는 중)"),
+                         "판단": ("🟢 개선" if last < prev else "🔴 악화" if last > prev else "⚪ 보합") if prev else "⚪ —",
+                         "기준 시점": sa.index[-1].strftime("%Y-%m-%d")})
+            fred = {k: v for k, v in fred.items() if k != "ICSA"}
+    except Exception:
+        pass
     for code, nm, how, unit, good in US_AUTO:
         s = fred.get(code)
         if s is None or s.dropna().empty:
@@ -168,7 +184,7 @@ def us_reports():
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
                      column_config={"최신값": st.column_config.NumberColumn(format="%.2f"),
                                     "직전": st.column_config.NumberColumn(format="%.2f")})
-        st.caption("미국 노동통계국·경제분석국·연준 통계가 발표되면 FRED를 통해 자동으로 최신값이 들어와요. "
+        st.caption("미국 노동통계국·경제분석국·연준 통계가 발표되면 기관 공식 파일에서 자동으로 최신값이 들어와요. "
                    "실업수당 청구는 매주 목요일, 나머지는 매월 발표돼요. 출처: " + fnote)
 
     # ── 발표 예정 ────────────────────────────

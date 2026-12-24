@@ -5,7 +5,11 @@ FRED(세인트루이스 연은)는 해외 클라우드 서버에서 접속이 �
 
 - 미 노동통계국(BLS) API  : UNRATE, PAYEMS, CPIAUCSL, CPILFESL
 - 미 노동부(DOL)          : ICSA (주간 신규 실업수당 청구, 계절조정 전 전국 합계)
-- 미 경제분석국(BEA)·연준 : PCEPILFE, INDPRO (DBnomics 거울)
+                            ※ 2026-12부터 DOL이 GitHub 서버 접속을 막아요(403). 그때는 Claude가 매일 아침 원문으로 확인해
+                              us_reports.json 에 적은 '주간 신규 실업수당 청구 (M/D 주)' 값(계절조정)을 ICSA_SA.csv 에 쌓아요.
+- 미 경제분석국(BEA)        : PCEPILFE — BEA 공식 월간 자료 파일(NipaDataM.txt), 실패 시 DBnomics 거울
+- 연준 산업생산(G.17)       : INDPRO — 연준 공식 파일(ip_sa.txt), 실패 시 DBnomics 거울
+- WTI 유가                 : EIA(막히면 야후 WTI 근월물 선물로 대신)
 - 미시간대               : UMCSENT, MICH
 - 미 재무부              : T10YIE, T5YIE (명목 − 실질 국채금리), TGA_B (재무부 현금잔고)
 - 연준·뉴욕 연은          : WALCL_B (연준 총자산), RRP_B (역레포)
@@ -17,6 +21,9 @@ from __future__ import annotations
 
 import io
 import json
+import csv
+import json
+import re
 import time
 from datetime import date
 from pathlib import Path
@@ -99,8 +106,35 @@ def bls():
 
 
 # ── DOL 주간 실업수당 ─────────────────────────────────────
+def icsa_from_reports():
+    """DOL 접속이 막혔을 때: Claude가 원문으로 확인한 주간 청구 건수(계절조정, 천 건)를 쌓아요."""
+    f = Path(__file__).parent / "data" / "us_reports.json"
+    if not f.exists():
+        raise RuntimeError("us_reports.json 없음")
+    got = {}
+    for x in json.loads(f.read_text(encoding="utf-8")):
+        if "실업수당" not in str(x.get("report", "")) or x.get("value") is None:
+            continue
+        m = re.search(r"(\d{1,2})/(\d{1,2})\s*주", x["report"])
+        rel = pd.Timestamp(x["released"])
+        if not m:
+            continue
+        wk = pd.Timestamp(rel.year, int(m.group(1)), int(m.group(2)))
+        if wk > rel:
+            wk = wk - pd.DateOffset(years=1)
+        v = float(x["value"])
+        got[wk] = v * 1000 if v < 5000 else v  # 천 건 → 건
+    if not got:
+        raise RuntimeError("보고서에 주간 청구 값 없음")
+    save("ICSA_SA", pd.Series(got), "미 노동부 발표 (계절조정, Claude가 원문 확인)")
+
+
 def icsa():
     r = get("https://oui.doleta.gov/unemploy/csv/ar539.csv")
+    if r is None:
+        say("  · DOL 접속 실패(GitHub 서버 차단) → 원문 확인 값으로 대신해요")
+        icsa_from_reports()
+        return
     df = pd.read_csv(io.BytesIO(r.content), usecols=["st", "c2", "c3"], dtype={"c3": float})
     df["c2"] = pd.to_datetime(df["c2"], errors="coerce")
     s = df.dropna(subset=["c2"]).groupby("c2")["c3"].sum()
@@ -110,14 +144,60 @@ def icsa():
 
 
 # ── BEA·연준 (DBnomics) ──────────────────────────────────
+def _cached(key: str) -> pd.Series | None:
+    f = OUT / f"{key}.csv"
+    if not f.exists():
+        return None
+    return pd.read_csv(f, parse_dates=["date"]).set_index("date")["value"]
+
+
 def pce():
+    """BEA 공식 월간 자료 파일 — DBnomics 거울은 한 달 넘게 늦을 때가 있어요."""
+    old = _cached("PCEPILFE")
+    r = get("https://apps.bea.gov/national/Release/TXT/NipaDataM.txt")
+    best = None
+    if r is not None:
+        rows = {}
+        for ln in r.text.splitlines():
+            if ln.startswith("DPCCRG"):
+                code, per, val = next(csv.reader([ln]))
+                rows.setdefault(code, {})[pd.Timestamp(f"{per[:4]}-{per[5:]}-01")] = float(val.replace(",", ""))
+        # 근원 PCE '물가지수'(퍼센트 변화가 아닌 지수 수준)를 고르려고, 예전 값과 같은 날 값이 거의 같은 줄을 골라요
+        for code, d in rows.items():
+            sr = pd.Series(d).sort_index()
+            if old is not None:
+                common = sr.index.intersection(old.index)
+                if len(common) >= 6 and (abs(sr[common] / old[common] - 1) < 0.003).mean() > 0.9:
+                    best = (code, sr)
+                    break
+            elif sr.median() > 50:
+                best = (code, sr)
+    if best is not None:
+        save("PCEPILFE", best[1], f"미 경제분석국(BEA) 공식 파일 ({best[0]})")
+        return
     s = dbn("BEA/NIPA-T20804/DPCCRG-M")
-    save("PCEPILFE", s, "미 경제분석국(BEA)")
+    save("PCEPILFE", s, "미 경제분석국(BEA) · DBnomics")
 
 
 def indpro():
+    """연준 G.17 공식 파일(B50001 = 전체 산업생산 지수, 계절조정)."""
+    r = get("https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt")
+    if r is not None:
+        old = _cached("INDPRO")
+        month_end = old is not None and len(old) and old.index[-1].day > 1
+        d = {}
+        for ln in r.text.splitlines():
+            if ln.startswith('"B50001"'):
+                parts = ln.split()
+                yr = int(parts[1])
+                for m, v in enumerate(parts[2:14], start=1):
+                    ts = pd.Timestamp(yr, m, 1)
+                    d[ts + pd.offsets.MonthEnd(0) if month_end else ts] = float(v)
+        if d:
+            save("INDPRO", pd.Series(d), "연준 산업생산(G.17) 공식 파일")
+            return
     s = dbn("FED/G17_IP_MAJOR_INDUSTRY_GROUPS/IP.B50001.S")
-    save("INDPRO", s, "연준 산업생산(G.17)")
+    save("INDPRO", s, "연준 산업생산(G.17) · DBnomics")
 
 
 # ── 미시간대 ─────────────────────────────────────────────
@@ -175,6 +255,32 @@ def tga():
 
 
 # ── 연준 총자산 · 역레포 ─────────────────────────────────
+def walcl_h41() -> bool:
+    """연준 H.4.1 이번 주 보고서에서 '총자산(Wednesday level)'을 직접 읽어요 — DBnomics 거울이 늦을 때."""
+    r = get("https://www.federalreserve.gov/releases/h41/current/h41.htm")
+    if r is None:
+        return False
+    t = r.text
+    m = re.search(r"Total assets(?:&#xa0;|&nbsp;|\s|<[^>]+>)*?([\d]{1,3}(?:,\d{3}){2,})", t)
+    if not m:
+        return False
+    val = float(m.group(1).replace(",", "")) / 1000  # 백만 → 10억 달러
+    # 표 머리글에 여러 번 나오는 날짜 = 그 주 수요일 (발표일은 한두 번만 나와요)
+    ds = re.findall(r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.? (\d{1,2}), (20\d\d)", t)
+    if not ds:
+        return False
+    cnt = pd.Series([f"{a} {b} {c}" for a, b, c in ds]).value_counts()
+    wed = [pd.Timestamp(x) for x in cnt.index if pd.Timestamp(x).dayofweek == 2]
+    if not wed:
+        return False
+    day = max(wed, key=lambda d: cnt[f"{d:%b} {d.day} {d.year}"] if f"{d:%b} {d.day} {d.year}" in cnt else 0)
+    old = _cached("WALCL_B")
+    if old is not None and len(old) and abs(val / old.iloc[-1] - 1) > 0.08:
+        raise RuntimeError(f"H.4.1 값이 이상해요 ({val:,.0f} vs 이전 {old.iloc[-1]:,.0f})")
+    save("WALCL_B", pd.Series({day: val}), "연준 H.4.1 총자산 (보고서 직접)")
+    return True
+
+
 def walcl():
     tried = []
     for code in ["FED/H41/RESPPA_N.WW", "FED/H41/RESPPMA_N.WW", "FED/H41/RESPPT_N.WW"]:
@@ -183,9 +289,13 @@ def walcl():
             tried.append(f"{code}→{s.index.max():%Y-%m-%d}")
             if s.index.max() > pd.Timestamp.today() - pd.Timedelta(days=21):
                 save("WALCL_B", pd.to_numeric(s, errors="coerce") / 1000, "연준 H.4.1 총자산")
+                if s.index.max() < pd.Timestamp.today() - pd.Timedelta(days=8):
+                    walcl_h41()  # 거울이 한 주 늦으면 이번 주 값은 보고서에서 직접
                 return
         except Exception as e:
             tried.append(f"{code}→{type(e).__name__}")
+    if walcl_h41():
+        return
     # 검색으로 후보를 찾아 기록 (다음 수정용)
     r = get(f"{DBN}/FED/H41", params={"q": "Total assets Wednesday level", "limit": 10, "observations": 0})
     cands = []
@@ -255,6 +365,18 @@ def oecd_cli():
 
 def wti():
     r = get("https://api.eia.gov/v2/seriesid/PET.RWTC.D", params={"api_key": "DEMO_KEY"})
+    if r is None:  # EIA가 GitHub 서버를 막을 때(403)는 야후 WTI 근월물 선물로 이어 붙여요(현물과 보통 1달러 안쪽 차이)
+        import yfinance as yf
+        c = yf.download("CL=F", period="3mo", interval="1d", progress=False, auto_adjust=False)["Close"]
+        c = (c.iloc[:, 0] if hasattr(c, "columns") else c).dropna()
+        c.index = pd.to_datetime(c.index).tz_localize(None)
+        old = _cached("DCOILWTICO")
+        if old is not None:
+            c = c[c.index > old.index.max()]
+        if c.empty:
+            raise RuntimeError("EIA·야후 모두 새 값 없음")
+        save("DCOILWTICO", c, "EIA 현물 + 최근은 야후 WTI 근월물 선물(EIA 접속 막힘)")
+        return
     js = r.json()["response"]["data"]
     s = pd.Series({pd.Timestamp(x["period"]): x["value"] for x in js})
     save("DCOILWTICO", s, "미 에너지정보청(EIA)")
