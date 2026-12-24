@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
+import numpy as np
 import pandas as pd
 
 KR_HOLIDAYS = {
@@ -119,3 +120,53 @@ if __name__ == "__main__":
     print(window_notes("KR", "2026-12-22", 5))
     print(window_notes("KR", "2026-12-22", 20))
     print(window_notes("US", "2026-12-21", 20))
+
+
+# ── 장중 데이터 걸러내기 ──────────────────────────────────
+KR_CLOSE_MIN = 15 * 60 + 50   # 한국 15:30 마감 + 시세 확정 여유
+US_CLOSE_MIN = 16 * 60 + 20   # 미국 16:00 마감 + 여유 (조기 마감일도 이 시각이면 충분)
+
+
+def market_of(ticker: str) -> str:
+    t = str(ticker)
+    if t in ("^KS11", "^KQ11", "^KS200") or t.endswith((".KS", ".KQ")) or (t.isdigit() and len(t) == 6):
+        return "KR"
+    return "US"
+
+
+def last_closed_day(market: str, now=None) -> date:
+    """지금 기준으로 종가가 확정된 가장 최근 날짜(그 시장 시간 기준)."""
+    tz = "Asia/Seoul" if market == "KR" else "America/New_York"
+    now = pd.Timestamp.now(tz=tz) if now is None else pd.Timestamp(now).tz_convert(tz)
+    today = now.date()
+    cut = KR_CLOSE_MIN if market == "KR" else US_CLOSE_MIN
+    if now.hour * 60 + now.minute >= cut:
+        return today
+    return today - timedelta(days=1)  # 그 전날까지만 확정(주말·휴장이면 어차피 그날 행이 없어요)
+
+
+def drop_partial(close: pd.DataFrame, now=None) -> pd.DataFrame:
+    """아직 장이 끝나지 않은 오늘 행(장중 가격)을 시장별로 지워요. 모델 계산·기록·채점용."""
+    if close is None or close.empty:
+        return close
+    close = close.copy()
+    cut = {m: pd.Timestamp(last_closed_day(m, now)) for m in ("KR", "US")}
+    for c in close.columns:
+        close.loc[close.index > cut[market_of(c)], c] = np.nan
+    return close.dropna(how="all")
+
+
+def was_intraday(market: str, asof, created_utc) -> bool:
+    """기록 시각이 그날 그 시장 장중(또는 마감 직후 확정 전)이었는지."""
+    try:
+        c = pd.Timestamp(created_utc)
+        c = c.tz_localize("UTC") if c.tzinfo is None else c
+    except Exception:
+        return False
+    tz = "Asia/Seoul" if market == "KR" else "America/New_York"
+    loc = c.tz_convert(tz)
+    if loc.date() != pd.Timestamp(asof).date():
+        return False
+    mins = loc.hour * 60 + loc.minute
+    start = 9 * 60 if market == "KR" else 9 * 60 + 30
+    return start <= mins < (KR_CLOSE_MIN if market == "KR" else US_CLOSE_MIN)

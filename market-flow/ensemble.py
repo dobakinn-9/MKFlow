@@ -78,6 +78,7 @@ def _deposit(idx: pd.DatetimeIndex) -> pd.DataFrame | None:
 
 def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
     p = prices[t].dropna()
+    p = p[p.diff().fillna(1) != 0]  # 다른 시장만 열린 날을 직전 값으로 채운 행은 빼요 (그 시장의 거래일만)
     idx = p.index
     e = pd.DataFrame(index=idx)
     fwd = p.shift(-h) / p - 1
@@ -163,7 +164,7 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
         br = rh.groupby("date")["ch30"].apply(lambda c: float((c > 0.5).mean() - (c < -0.5).mean()))
         br.index = pd.to_datetime(br.index)
         br.index = [idx[idx < d][-1] if (idx < d).any() else d for d in br.index]  # 아침·저녁 기록 → 그 전 종가
-        e["이익 수정"] = _clip(0.5 + 0.2 * br.groupby(level=0).last()).reindex(idx)
+        e["이익 수정"] = _clip(0.5 + 0.2 * br.groupby(level=0).last()).reindex(idx).ffill(limit=3)
     except Exception:
         pass
     # 뉴스 분위기(Claude가 매일 매기는 −5~+5)
@@ -172,7 +173,7 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
         col = "kr" if t == "^KS11" else "us"
         s = ns[col].astype(float)
         s.index = [idx[idx < d][-1] if (idx < d).any() else d for d in s.index]  # 아침에 쓴 점수 → 전 거래일
-        e["뉴스 분위기"] = _clip(0.5 + s.groupby(level=0).last() / 12).reindex(idx)
+        e["뉴스 분위기"] = _clip(0.5 + s.groupby(level=0).last() / 12).reindex(idx).ffill(limit=3)
     except Exception:
         pass
     # AI 모델: 매일 기록한 실제 예측
@@ -206,7 +207,8 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
             s = pd.Series(cp.values, index=pd.to_datetime(o["asof"])).groupby(level=0).last()
             # Claude는 아침에 쓰므로 그 전 거래일 종가 기준으로 붙여요
             s.index = [idx[idx < d][-1] if (idx < d).any() else d for d in s.index]
-            e["Claude 전망"] = s.groupby(level=0).last().reindex(idx)
+            # 아침에 쓴 전망은 그날 종가가 나온 뒤에도 '최신 판단'이니 최대 3거래일까지 이어서 써요
+            e["Claude 전망"] = s.groupby(level=0).last().reindex(idx).ffill(limit=3)
         except Exception:
             pass
     e["_y"] = y
@@ -251,7 +253,7 @@ def stats(p: pd.Series, y: pd.Series) -> dict:
 
 
 def main():
-    prices, _, note = dt.load_prices("10y")
+    prices, _, note = dt.load_prices("10y", complete_only=True)
     if "샘플" in note and not dt.demo_mode():
         raise SystemExit(f"실제 시세를 불러오지 못해 건너뛰어요: {note}")
     daily = []

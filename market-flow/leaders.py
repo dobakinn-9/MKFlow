@@ -137,7 +137,9 @@ def predict_latest(panel, cols, h, market, tgt="y") -> pd.DataFrame:
 def grade(log: pd.DataFrame, lp: pd.DataFrame, prices: pd.DataFrame | None = None) -> tuple[pd.DataFrame, int]:
     n = 0
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    for i, r in log[log["actual_up"].isna()].iterrows():
+    # 이미 채점한 줄도 매번 다시 계산해요: 기준 가격을 '그날 종가(수정주가)'로 통일해서,
+    # 장중에 기록된 줄(예약 실행 지연)과 배당락 영향을 모두 바로잡기 위해서예요. 결과가 같으면 그대로예요.
+    for i, r in log.iterrows():
         if r["code"] not in lp:
             continue
         s = lp[r["code"]].dropna()
@@ -156,21 +158,25 @@ def grade(log: pd.DataFrame, lp: pd.DataFrame, prices: pd.DataFrame | None = Non
             if prices is None or pd.isna(r.get("bench_price")):
                 continue
             bm = prices[BENCH[r["market"]]].dropna()
+            bm = bm[bm.diff().fillna(1) != 0]
             bd = bm[bm.index <= due_day]
+            b0 = bm[bm.index <= pd.Timestamp(r["asof"])]
             if bd.empty:
                 continue
-            up = float(due / base > float(bd.iloc[-1]) / r["bench_price"])
+            bbase = float(b0.iloc[-1]) if len(b0) and abs(float(b0.iloc[-1]) / r["bench_price"] - 1) < 0.15 else float(r["bench_price"])
+            up = float(due / base > float(bd.iloc[-1]) / bbase)
+        was = pd.notna(r.get("actual_up"))
         log.loc[i, ["due_price", "ret_pct", "actual_up", "hit", "graded_on"]] = \
-            [due, (due / base - 1) * 100, up, float((r["prob"] > 0.5) == bool(up)), today]
-        n += 1
+            [due, (due / base - 1) * 100, up, float((r["prob"] > 0.5) == bool(up)), r["graded_on"] if was else today]
+        n += 0 if was else 1
     return log, n
 
 
 def main():
-    prices, _, note = dt.load_prices("6y")
+    prices, _, note = dt.load_prices("6y", complete_only=True)
     if "샘플" in note and not dt.demo_mode():
         raise SystemExit(f"실제 시세를 불러오지 못해 건너뛰어요: {note}")
-    lp, lnote = dt.load_leader_prices("6y")
+    lp, lnote = dt.load_leader_prices("6y", complete_only=True)
     if lp.empty:
         raise SystemExit(lnote)
     print(lnote)

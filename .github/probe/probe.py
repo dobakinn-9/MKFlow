@@ -1,33 +1,23 @@
-import requests, re, time, io
+import requests, re, json
 S=requests.Session(); S.headers.update({"User-Agent":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36"})
-def show(name,url,n=600,**kw):
-    t0=time.time()
-    try:
-        r=S.get(url,timeout=40,**kw); t=r.content[:200000].decode("utf-8","replace")
-        print(f"### {name} {r.status_code} {time.time()-t0:.1f}s len={len(r.content)}"); print(re.sub(r"\s+"," ",t)[:n]); return r
-    except Exception as e: print(f"### {name} ERR {type(e).__name__} {e}"[:300])
-show("dol ar539","https://oui.doleta.gov/unemploy/csv/ar539.csv",300)
-show("dol claims page","https://oui.doleta.gov/unemploy/claims.asp",300)
-show("dol wkclaims","https://www.dol.gov/ui/data.pdf",200)
-r=show("eia demo","https://api.eia.gov/v2/seriesid/PET.RWTC.D?api_key=DEMO_KEY",300)
-show("eia leaf","https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=RWTC&f=D",300)
-r=show("h41 current","https://www.federalreserve.gov/releases/h41/current/h41.htm",200)
-if r is not None and r.status_code==200:
-    t=r.text
-    for m in list(re.finditer(r"Total assets",t))[:3]: print("  TA:", re.sub(r"<[^>]+>"," ",t[m.start():m.start()+700]).split()[:30])
-    m=re.search(r"Week ended[^<]{0,80}|(January|February|March|April|May|June|July|August|September|October|November|December) \d+, 20\d\d",t); print("  date:", m.group(0) if m else None)
-r=show("g17 ip_sa","https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt",300)
-if r is not None and r.status_code==200:
-    for ln in r.text.splitlines():
-        if ln.startswith("B50001"): last=ln
-    print("  B50001 last:", last[:200])
-r=show("bea nipa register","https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt",200)
-if r is not None and r.status_code==200:
-    for ln in r.text.splitlines():
-        if "excluding food and energy" in ln.lower() and "price index" in ln.lower(): print("  REG:", ln[:220])
-r=show("bea nipa M","https://apps.bea.gov/national/Release/TXT/NipaDataM.txt",200)
-if r is not None and r.status_code==200:
-    for code in ["DPCCRG","DPCERG"]:
-        ls=[l for l in r.text.splitlines() if l.startswith(code)]
-        print("  ",code, ls[-2:] if ls else None)
-show("dbn pce","https://api.db.nomics.world/v22/series/BEA/NIPA-T20804/DPCCRG-M?observations=1",300)
+def g(u,**kw):
+    try: r=S.get(u,timeout=60,**kw); print("###",u[:110],r.status_code,len(r.content)); return r
+    except Exception as e: print("###",u[:110],"ERR",e)
+r=g("https://www.federalreserve.gov/releases/g17/ipdisk/ip_sa.txt")
+if r is not None: 
+    ls=r.text.splitlines(); print(ls[:3]); print([l[:160] for l in ls if "B50001" in l][-2:])
+for u in ["https://apps.bea.gov/national/Release/TXT/SeriesRegister.txt","https://apps.bea.gov/national/Release/TXT/NipaDataM.txt"]:
+    r=g(u)
+    if r is not None and r.status_code==200:
+        t=r.text; ls=t.splitlines(); print(ls[:2])
+        if "Register" in u: print([l[:200] for l in ls if "food and energy" in l.lower()][:6])
+        else:
+            for c in ["DPCCRG","DPCERG","DPCCRC"]: print(c,[l for l in ls if l.startswith(c)][-2:])
+for q in ["initial claims","unemployment insurance weekly","WTI spot"]:
+    r=g("https://api.db.nomics.world/v22/search",params={"q":q,"limit":8})
+    if r is not None and r.status_code==200:
+        js=r.json(); print(q, [(d.get("provider_code"),d.get("code"),d.get("name","")[:60],d.get("nb_matching_series")) for d in js.get("results",{}).get("docs",[])][:8])
+r=g("https://api.db.nomics.world/v22/series/EIA/PET/PET.RWTC.D?observations=1")
+if r is not None and r.status_code==200: d=r.json()["series"]["docs"]; print([ (x["series_code"], x["period"][-1], x["value"][-1]) for x in d])
+r=g("https://www.federalreserve.gov/releases/h41/")
+if r is not None: print(sorted(set(re.findall(r'/releases/h41/(\d{8})/',r.text)))[-4:])

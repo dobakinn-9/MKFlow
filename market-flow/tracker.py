@@ -29,7 +29,7 @@ OUTLOOK_DAYS = 21   # Claude 전망은 약 1개월(21거래일) 뒤 채점
 OUTLOOK_BAND = 3.0  # ±3% 이내면 '기본(박스권)' 시나리오가 맞은 것으로 봐요
 
 PRED_COLS = ["asof", "target", "horizon", "p_lr", "p_gb", "w_lr", "prob", "price", "score", "regime",
-             "created_utc", "due_price", "ret_pct", "actual_up", "hit", "hit_lr", "hit_gb", "graded_on"]
+             "created_utc", "due_price", "ret_pct", "actual_up", "hit", "hit_lr", "hit_gb", "graded_on", "base_fix"]
 OUTLOOK_COLS = ["asof", "market", "stance", "p_up", "p_base", "p_down", "start_price", "view_up",
                 "end_price", "ret_pct", "outcome", "prob_on_outcome", "top_hit", "graded_on"]
 
@@ -117,6 +117,36 @@ def _due(prices: pd.Series, asof: pd.Timestamp, n: int):
     return after.iloc[n - 1]
 
 
+def repair_intraday(preds: pd.DataFrame, prices: pd.DataFrame) -> tuple[pd.DataFrame, int]:
+    """장중(마감 전)에 기록돼 '그날 종가' 대신 장중 가격이 들어간 예측을 바로잡아요.
+
+    GitHub 예약 실행이 몇 시간씩 늦게 돌면서 장이 열려 있을 때 기록된 날이 있었어요(2026-11~12월).
+    확률은 그때 계산한 그대로 두고, 채점 기준 가격만 그날 공식 종가로 고쳐 다시 채점해요. 한 번 고친 줄은 base_fix=1.
+    """
+    import mcal
+    if "base_fix" not in preds:
+        preds["base_fix"] = np.nan
+    fixed = 0
+    for i, r in preds[preds["base_fix"].isna()].iterrows():
+        t = r["target"]
+        if t not in prices or not mcal.was_intraday(mcal.market_of(t), r["asof"], r.get("created_utc")):
+            continue
+        s = trading_days(prices[t])
+        day = s[s.index.normalize() == pd.Timestamp(r["asof"]).normalize()]
+        if day.empty:
+            continue
+        close = float(day.iloc[-1])
+        preds.loc[i, ["price", "base_fix"]] = [round(close, 4), 1.0]
+        if pd.notna(r.get("due_price")):
+            up = float(r["due_price"] > close)
+            preds.loc[i, ["ret_pct", "actual_up"]] = [(r["due_price"] / close - 1) * 100, up]
+            preds.loc[i, "hit"] = float((r["prob"] > 0.5) == bool(up))
+            preds.loc[i, "hit_lr"] = float((r["p_lr"] > 0.5) == bool(up))
+            preds.loc[i, "hit_gb"] = float((r["p_gb"] > 0.5) == bool(up))
+        fixed += 1
+    return preds, fixed
+
+
 def grade_predictions(preds: pd.DataFrame, prices: pd.DataFrame) -> tuple[pd.DataFrame, int]:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     graded = 0
@@ -183,7 +213,9 @@ def record_and_grade_outlook(log: pd.DataFrame, prices: pd.DataFrame) -> tuple[p
             probs = {"긍정": 0, "중립": 0, "부정": 0}
             for s in m["scenarios"]:
                 probs[s["tone"]] += s["prob"]
-            start = prices[tk].loc[:asof].dropna()
+            # Claude는 아침(한국 08시대, 한국 장 시작 전·미국 장 마감 후)에 쓰므로 그 전 거래일 종가가 출발점이에요
+            start = trading_days(prices[tk])
+            start = start[start.index < asof]
             if start.empty:
                 continue
             log = pd.concat([log, pd.DataFrame([{
@@ -192,6 +224,19 @@ def record_and_grade_outlook(log: pd.DataFrame, prices: pd.DataFrame) -> tuple[p
                 # Claude가 종합 확률을 보기 전에 적은 '독립 판단'(20거래일 뒤 오를 확률, %)
                 "view_up": m.get("view_up")}])], ignore_index=True)
             added += 1
+
+    # 예전 기록 중 장중 가격이 출발점으로 들어간 줄 바로잡기(전 거래일 종가로) — 이미 맞는 줄은 그대로
+    for i, r in log.iterrows():
+        tk = OUTLOOK_TICKERS.get(r["market"])
+        if tk not in prices:
+            continue
+        s0 = trading_days(prices[tk])
+        s0 = s0[s0.index < pd.Timestamp(r["asof"])]
+        if s0.empty or abs(float(s0.iloc[-1]) / r["start_price"] - 1) < 1e-6:
+            continue
+        log.loc[i, "start_price"] = float(s0.iloc[-1])
+        if pd.notna(r.get("end_price")):
+            log.loc[i, "outcome"] = np.nan  # 아래에서 새 출발점으로 다시 채점
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     for i, r in log[log["outcome"].isna()].iterrows():
@@ -210,10 +255,13 @@ def record_and_grade_outlook(log: pd.DataFrame, prices: pd.DataFrame) -> tuple[p
 
 
 def main():
-    prices, _, note = dt.load_prices("6y")
+    prices, _, note = dt.load_prices("6y", complete_only=True)
     if "샘플" in note and not dt.demo_mode():
         raise SystemExit(f"실제 시세를 불러오지 못해 기록을 건너뛰어요: {note}")
     preds = load_predictions()
+    preds, n_fixed = repair_intraday(preds, prices)
+    if n_fixed:
+        print(f"장중 가격으로 기록됐던 예측 {n_fixed}건을 그날 종가 기준으로 바로잡았어요")
     preds, n_graded = grade_predictions(preds, prices)
     preds, n_added = record_predictions(preds, prices)
     _save(preds, PRED_FILE, PRED_COLS)

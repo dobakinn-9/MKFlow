@@ -88,8 +88,12 @@ def _synthetic_volume(prices: pd.DataFrame, seed: int = 11) -> pd.DataFrame:
     return pd.DataFrame(out, index=prices.index)
 
 
-def load_prices(period: str = "6y") -> tuple[pd.DataFrame, pd.DataFrame, str]:
-    """(종가 표, 거래량 표, 출처 설명). 열 = 티커."""
+def load_prices(period: str = "6y", complete_only: bool = False) -> tuple[pd.DataFrame, pd.DataFrame, str]:
+    """(종가 표, 거래량 표, 출처 설명). 열 = 티커.
+
+    complete_only=True: 아직 장이 끝나지 않은 오늘 행(장중 가격)을 빼요 — 예측 기록·채점·모델 계산용.
+    (화면에서는 장중 가격도 보여주는 게 좋아서 기본값은 False)
+    """
     if demo_mode():
         p = _synthetic_prices()
         return p, _synthetic_volume(p), SAMPLE
@@ -105,6 +109,9 @@ def load_prices(period: str = "6y") -> tuple[pd.DataFrame, pd.DataFrame, str]:
         for df in (close, vol):
             df.index = pd.to_datetime(df.index).tz_localize(None)
         close = close.dropna(how="all")
+        if complete_only:
+            import mcal
+            close = mcal.drop_partial(close)
         # 비트코인처럼 주말에도 거래되는 자산 때문에 생긴 토·일요일 행은 빼요.
         close = close[close.index.dayofweek < 5].ffill()
         vol = vol.reindex(close.index)
@@ -136,7 +143,8 @@ def leader_universe() -> list[dict]:
     return out
 
 
-def load_leader_prices(period: str = "6y", codes: list[str] | None = None) -> tuple[pd.DataFrame, str]:
+def load_leader_prices(period: str = "6y", codes: list[str] | None = None,
+                       complete_only: bool = False) -> tuple[pd.DataFrame, str]:
     """대장주 종가 표 (열 = 종목코드/티커)."""
     uni = [u for u in leader_universe() if codes is None or u["code"] in codes]
     if demo_mode():
@@ -163,6 +171,9 @@ def load_leader_prices(period: str = "6y", codes: list[str] | None = None) -> tu
                 out[u["code"]] = best
         df = pd.DataFrame(out)
         df = df[df.index.dayofweek < 5].dropna(how="all")
+        if complete_only:
+            import mcal
+            df = mcal.drop_partial(df)
         return df, "야후 파이낸스 (수정주가)" + (f" · 못 받은 종목: {', '.join(miss)}" if miss else "")
     except Exception as e:
         return pd.DataFrame(), f"대장주 시세를 불러오지 못했어요 ({e})"
