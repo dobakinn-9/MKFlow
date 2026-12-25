@@ -7517,7 +7517,7 @@
   ]
  },
  "_meta": {
-  "updated_utc": "2026-12-25T01:46+00:00",
+  "updated_utc": "2026-12-25T01:53+00:00",
   "count": 56,
   "log": [
    "  네이버 연간 재무 예시 삼성전자: [{\"year\": \"2025.12\", \"estimate\": false, \"revenue\": 3336059.0, \"op_income\": 436011.0, \"net_income\": 452068.0, \"op_margin\": 13.07, \"net_margin\": 13.55, \"roe\": 10.85, \"debt_ratio\": 29.94, \"eps\": 6564.0, \"per\": 18.27, \"bps\": 63997.0, \"pbr\": 1.87, \"dps\": 1668.0}, {\"year\": \"2026.12\", \"estimate\": true, \"revenue\": 7184987.0, \"op_income\": 3806449.0, \"net_income\": 3048241.0, \"op_margin\": 52.98, \"net_margin\": 42.43, \"roe\": 53.82, \"debt_ratio\": null, \"eps\": 45205.0, \"per\": 4.06, \"bps\": 106923.0, \"pbr\": 1.72, \"dps\": 10521.0}]",
