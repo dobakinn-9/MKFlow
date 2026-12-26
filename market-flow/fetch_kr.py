@@ -9,6 +9,8 @@ Streamlit Cloud(해외 서버)와 GitHub 서버에서는 한국거래소(pykrx) 
 - breadth_ALL.csv                    : 날짜별 상승·하락·보합 종목 수 (전체 업종 합계) — 수집한 날부터 쌓여요
 - sectors.csv                        : 최근 거래일 업종별 등락률
 - stock_flows.csv / sector_flows.csv : 분야(반도체·2차전지 등) 대표 종목의 순매수와 분야 합계 — 최근 약 130거래일
+- flows_FUT.csv                      : 코스피200 선물 투자자별 순매수 (개인·외국인·기관) — 외국인은 선물로 먼저 움직일 때가 많아요
+- dram.csv                           : D램 현물가 (DRAMeXchange, 매일 한 줄씩 쌓임)
 - deposit.csv                        : 증시자금동향 — 고객예탁금·신용잔고(신용융자)·주식형 펀드 (억 원), 2010년대부터
                                        (금융투자협회 집계라 보통 1~2영업일 늦게 나와요)
 - status.txt                         : 마지막 실행 결과
@@ -315,6 +317,72 @@ def update_deposit():
         f"예탁금 {last['고객예탁금'] / 1e4:.1f}조 · 신용잔고 {last['신용잔고'] / 1e4:.1f}조")
 
 
+# ── 코스피200 선물 투자자별 순매수 ─────────────────────────
+def _fut_day(d: pd.Timestamp):
+    js = get("index/FUT/trend", bizdate=d.strftime("%Y%m%d"))
+    if not js or js.get("bizdate") != d.strftime("%Y%m%d"):
+        return None
+    return {"date": d, "개인": num(js.get("personalValue")), "외국인": num(js.get("foreignValue")),
+            "기관": num(js.get("institutionalValue"))}
+
+
+def update_futures_flows():
+    from concurrent.futures import ThreadPoolExecutor
+    old = read("flows_FUT")
+    # 날짜 목록: 고객예탁금 표(영업일, 2010~)와 코스피 종가 표의 날짜
+    days = set(read("index_KOSPI").index) | set(read("deposit").index)
+    days = sorted(d for d in days if d >= pd.Timestamp.today() - pd.DateOffset(years=6))
+    want = [d for d in days if d not in old.index]
+    recent = [d for d in days[-5:]]  # 최근 며칠은 값이 확정되며 바뀔 수 있어 다시 받아요
+    todo = sorted(set(want) | set(recent))
+    if len(todo) > 1600:
+        todo = todo[-1600:]
+    with ThreadPoolExecutor(6) as ex:
+        rows = [r for r in ex.map(_fut_day, todo) if r]
+    if not rows and old.empty:
+        raise RuntimeError("응답 없음")
+    df = pd.DataFrame(rows).set_index("date") if rows else pd.DataFrame()
+    if len(old):
+        df = pd.concat([old[~old.index.isin(df.index)], df]) if len(df) else old
+    df = write(df, "flows_FUT")
+    say(f"  ✓ flows_FUT: {len(df)}일 ({df.index.min():%Y-%m-%d} ~ {df.index.max():%Y-%m-%d}) · 이번에 {len(rows)}일 받음 · "
+        f"외국인 최근 {df['외국인'].iloc[-1]:+,.0f}")
+
+
+# ── D램 현물가 (DRAMeXchange 첫 화면 표) ─────────────────────
+DRAM_ITEMS = {"DDR5 16Gb (2Gx8) 4800/5600": "DDR5_16Gb", "DDR4 16Gb (2Gx8) 3200": "DDR4_16Gb",
+              "DDR4 8Gb (1Gx8) 3200": "DDR4_8Gb"}
+
+
+def update_dram():
+    import re as _re
+    r = requests.get("https://www.dramexchange.com/", timeout=30,
+                     headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36"})
+    r.raise_for_status()
+    txt = _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", r.text).replace("&nbsp;", " "))
+    m = _re.search(r"Last Update:\s*([A-Za-z]{3})\.?\s*(\d{1,2})\s+(\d{4})", txt)
+    if not m:
+        raise RuntimeError("갱신 날짜를 못 찾았어요")
+    day = pd.Timestamp(f"{m.group(1)} {m.group(2)} {m.group(3)}")
+    row = {}
+    for label, key in DRAM_ITEMS.items():
+        i = txt.find(label)
+        if i < 0:
+            continue
+        nums = _re.findall(r"-?\d+(?:\.\d+)?", txt[i + len(label): i + len(label) + 120])
+        # 표 순서: 일간 고가, 일간 저가, 세션 고가, 세션 저가, 세션 평균, 세션 변화(%)
+        if len(nums) >= 5:
+            row[key] = float(nums[4])
+    if not row:
+        raise RuntimeError("D램 가격 표를 못 읽었어요")
+    old = read("dram")
+    df = pd.DataFrame([row], index=pd.DatetimeIndex([day], name="date"))
+    if len(old):
+        df = pd.concat([old[old.index != day], df])
+    df = write(df, "dram")
+    say(f"  ✓ dram: {len(df)}일 · {day:%Y-%m-%d} · " + " · ".join(f"{k} {v:g}달러" for k, v in row.items()))
+
+
 def update_vkospi():
     old = read("vkospi")
     for code in VK_CODES:
@@ -361,6 +429,14 @@ def main():
         update_deposit()
     except Exception as e:
         say(f"  ✗ 고객예탁금·신용잔고 실패: {type(e).__name__}: {str(e)[:160]}")
+    try:
+        update_futures_flows()
+    except Exception as e:
+        say(f"  ✗ 선물 투자자별 순매수 실패: {type(e).__name__}: {str(e)[:160]}")
+    try:
+        update_dram()
+    except Exception as e:
+        say(f"  ✗ D램 현물가 실패: {type(e).__name__}: {str(e)[:160]}")
     try:
         update_vkospi()
     except Exception as e:
