@@ -33,7 +33,8 @@ def _expert_rows(names: list[str]) -> pd.DataFrame:
             stt = tg.get("stats", {}).get("최근 5년", {}).get(nm, {})
             p = tg["experts"].get(nm)
             rows.append({"신호": nm, "기간": f"{h}일", "지금 상승 확률": None if p is None else p * 100,
-                         "5년 적중률": stt.get("hit"), "채점 수": stt.get("n"), "지금 비중": tg["weights"].get(nm, 0) * 100})
+                         "5년 적중률": stt.get("hit"),
+                         "같은 기간 기준선": (tg.get("skill_experts", {}).get(nm) or {}).get("base_hit"), "채점 수": stt.get("n"), "지금 비중": tg["weights"].get(nm, 0) * 100})
     return pd.DataFrame(rows)
 
 
@@ -45,8 +46,9 @@ def _show_experts(names: list[str]):
     st.dataframe(tb, hide_index=True, use_container_width=True,
                  column_config={"지금 상승 확률": st.column_config.NumberColumn(format="%.0f%%"),
                                 "5년 적중률": st.column_config.NumberColumn(format="%.1f%%"),
+                                "같은 기간 기준선": st.column_config.NumberColumn(format="%.1f%%"),
                                 "지금 비중": st.column_config.NumberColumn(format="%.0f%%")})
-    st.caption("방향(오르면 좋은 신호인지)은 그 시점까지 결과가 나온 과거만으로 배우고, 성적이 나쁘면 비중이 저절로 줄어요. "
+    st.caption("'기준선'은 그냥 과거 상승 비율대로 찍은 성적이에요. 이보다 높지 않으면 예측에 도움이 된다고 볼 수 없어요. 방향(오르면 좋은 신호인지)은 그 시점까지 결과가 나온 과거만으로 배우고, 성적이 나쁘면 비중이 저절로 줄어요. "
                "한 신호의 비중은 최대 25%예요.")
 
 

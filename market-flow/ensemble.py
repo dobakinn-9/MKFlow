@@ -54,9 +54,10 @@ WINDOW = 120   # 최근 몇 거래일 성적으로 비중을 정할지
 SHARE = 0.2    # 늘 고르게 나눠 두는 몫
 CAP = 0.25     # 한 전문가가 가질 수 있는 최대 비중 (2026-12 검증: 최근 1년 브라이어가 4개 예측 모두 좋아짐, 5년은 비슷)
 BASE = "기본률"  # 기준선: 그때까지의 상승 비율만 보고 찍기
-# 기준선 관문: 그날까지 결과가 확정된 최근 GATE_WIN일 성적이 기준선보다 못한 전문가는 그날 종합에서 빼요.
-# GATE_MIN: 이만큼 채점이 쌓이기 전의 전문가는 실력을 알 수 없으니 넣지 않아요 (성적표에는 계속 보여줘요)
-GATE_WIN, GATE_MIN = 500, 60
+# 기준선 관문(꺼 둠): 최근 GATE_WIN일 성적이 기준선보다 못한 전문가를 날마다 빼는 기능.
+# 2026-12-26 검증: 켜면(250·500·1000일) 5년 전~1년 전 구간의 브라이어가 4개 예측 중 3개에서 나빠져서 쓰지 않아요.
+# 약한 의견들도 섞이면 확률이 50% 쪽으로 눌려서, 크게 틀리는 날의 손해를 줄여 주기 때문이에요.
+GATE_WIN, GATE_MIN = None, 60
 ETAS = [0.0, 2.0, 5.0, 10.0, 20.0]  # 몰아주는 세기 후보. 과거 5년(최근 1년 제외) 성적이 가장 좋은 값을 골라요
 LIVE_START = "2026-10-16"
 
@@ -402,7 +403,7 @@ def main():
                 "weights": {c: float(wl.get(c, 0)) for c in cols},
                 "stats": tbl, "yearly": yearly,
                 "skill": {pn: skill(ens[m], e[BASE][m], y[m], h) for pn, m in periods.items()},
-                "gated": [c for c in cols if c != BASE and pd.notna(e.loc[last, c]) and wl.get(c, 0) <= 0],
+                "skill_experts": {c: skill(e[c][periods["최근 5년"]], e[BASE][periods["최근 5년"]], y[periods["최근 5년"]], h) for c in cols if c != BASE},
                 "calendar": mcal.window_notes("KR" if t == "^KS11" else "US", last, h),
                 "weights_monthly": {"index": [d.strftime("%Y-%m") for d in hist_w.index],
                                     **{c: hist_w[c].fillna(0).tolist() for c in cols}},
