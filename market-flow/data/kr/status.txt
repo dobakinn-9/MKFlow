@@ -10,6 +10,7 @@
   ✓ valuation_KOSPI: PER 6.63 · PBR 1.43 · 추정PER 5.03 · 배당 2.60% · 159종목 · 43일치
   ✓ valuation_KOSDAQ: PER 20.84 · PBR 3.57 · 추정PER 20.33 · 배당 0.69% · 150종목 · 43일치
   ✓ deposit: 4002일 (2010-09-14 ~ 2026-12-22) · 예탁금 88.6조 · 신용잔고 25.5조
-  ✓ flows_FUT: 1469일 (2020-12-28 ~ 2026-12-24) · 이번에 1469일 받음 · 외국인 최근 +1,280
+  ✓ flows_FUT: 1469일 (2020-12-28 ~ 2026-12-24) · 이번에 5일 받음 · 외국인 최근 +1,280
+  ✗ 월간 수출 실패: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
   ✓ dram: 1일 · 2026-12-24 · DDR5_16Gb 49.167달러 · DDR4_16Gb 64.875달러 · DDR4_8Gb 38.1달러
   · VKOSPI: 네이버 증권에 해당 지수 없음 (시도: VKOSPI, VKOSPI200, KPI200VIX, KOSPI200VIX, KVIX, V-KOSPI200) → 앱은 코스피 실제 변동성으로 대신 보여줘요
