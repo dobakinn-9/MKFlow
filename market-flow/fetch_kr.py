@@ -461,12 +461,30 @@ def update_exports():
             time.sleep(3 * (k + 1))
         return None
 
-    # 예전에 숫자를 못 읽은 달은 다시 읽어요 (한 번에 최대 40개월)
+    # 예전에 숫자를 못 읽은 달은 저장해 둔 주소로 바로 다시 읽어요 (한 번에 10개월, 달마다 최대 3번 —
+    # 정부 사이트가 요청이 몰리면 한동안 접속을 막아서 조금씩만 해요)
     redo = set()
     if len(old) and "daily_yoy" in old:
-        miss = old[old["daily_yoy"].isna() | old["exports_yoy"].isna()]
-        redo = set(miss["month"].tail(40))
-    pages = 16 if (len(old) < 24 or redo) else 1
+        if "tries" not in old:
+            old["tries"] = 0
+        miss = old[(old["daily_yoy"].isna() | old["exports_yoy"].isna()) & (old["tries"].fillna(0) < 3)]
+        for dte, r0 in miss.tail(10).iterrows():
+            rv = fetch(r0["url"])
+            old.loc[dte, "tries"] = float(r0.get("tries") or 0) + 1
+            if rv is None:
+                break
+            v = _re.sub(r"<script.*?</script>|<style.*?</style>", " ", rv.text, flags=_re.S)
+            body = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", v)))
+            got = _parse_export(body)
+            if "exports_yoy" not in got or "daily_yoy" not in got:
+                pdf = _pdf_text(ses, rv.text)
+                if pdf:
+                    got = {**_parse_export(_re.sub(r"\s+", " ", pdf)), **got}
+            for k2, v2 in got.items():
+                if pd.isna(old.loc[dte].get(k2, float("nan"))):
+                    old.loc[dte, k2] = v2
+            time.sleep(2.0)
+    pages = 16 if len(old) < 24 else 1
     rows = []
     for pg in range(1, pages + 1):
         r = fetch(MOTIE, searchCondition="1", searchKeyword="수출입 동향", pageIndex=pg)
@@ -481,7 +499,7 @@ def update_exports():
         if not hits and pg > 1:
             break
         for aid, month in hits:
-            if month in have and month not in redo:
+            if month in have:
                 continue
             rv = fetch(f"{MOTIE}/{aid}/view")
             if rv is None:
