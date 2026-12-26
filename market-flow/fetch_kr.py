@@ -10,6 +10,7 @@ Streamlit Cloud(해외 서버)와 GitHub 서버에서는 한국거래소(pykrx) 
 - sectors.csv                        : 최근 거래일 업종별 등락률
 - stock_flows.csv / sector_flows.csv : 분야(반도체·2차전지 등) 대표 종목의 순매수와 분야 합계 — 최근 약 130거래일
 - flows_FUT.csv                      : 코스피200 선물 투자자별 순매수 (개인·외국인·기관) — 외국인은 선물로 먼저 움직일 때가 많아요
+- exports.csv                        : 산업통상부 월간 수출입 동향 — 수출액·전년 대비·일평균 수출 증감·반도체 수출 증감 (매달 1일 발표)
 - dram.csv                           : D램 현물가 (DRAMeXchange, 매일 한 줄씩 쌓임)
 - deposit.csv                        : 증시자금동향 — 고객예탁금·신용잔고(신용융자)·주식형 펀드 (억 원), 2010년대부터
                                        (금융투자협회 집계라 보통 1~2영업일 늦게 나와요)
@@ -349,6 +350,86 @@ def update_futures_flows():
         f"외국인 최근 {df['외국인'].iloc[-1]:+,.0f}")
 
 
+# ── 월간 수출 (산업통상부 '수출입 동향' 보도자료 본문) ─────────
+MOTIE = "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c"
+
+
+def _pct(sign_word: str, v: str) -> float:
+    x = float(v.replace("△", "").replace("+", "").replace("-", "").strip())
+    neg = "△" in v or "-" in v or sign_word in ("감소", "↓")
+    return -x if neg else x
+
+
+def _parse_export(body: str) -> dict:
+    import re as _re
+    b = _re.sub(r"(\d)\s+\.(\d)", r"\1.\2", body)
+    b = _re.sub(r"(\d)\s+%", r"\1%", b)
+    b = _re.sub(r"(\d)\s+,(\d)", r"\1,\2", b)
+    out = {}
+    m = _re.search(r"총괄\s*】.{0,40}?수출은\s*(?:전년\s*(?:동월\s*)?대비\s*)?([+△-]?\s*[\d.]+)%\s*(증가|감소)한\s*([\d,]+(?:\.\d+)?)\s*억", b)
+    if m:
+        out["exports_yoy"] = _pct(m.group(2), m.group(1))
+        out["exports_bn"] = float(m.group(3).replace(",", "")) / 10  # 억 달러 → 10억 달러
+    i = b.find("일평균 수출")
+    if i >= 0:
+        m = _re.search(r"([+△-]?[\d.]+)%\s*(증가|감소)", b[i:i + 160])
+        if m:
+            out["daily_yoy"] = _pct(m.group(2), m.group(1))
+    m = _re.search(r"반도체\s*수출[은이도]?\s*([+△-]?[\d.]+)%\s*(증가|감소)?", b)
+    if m and (m.group(2) or b[m.end():m.end() + 12].lstrip().startswith(("증가", "감소", ","))):
+        out["semi_yoy"] = _pct(m.group(2) or "증가", m.group(1))
+    else:
+        m = _re.search(r"반도체\s*\(\s*([+△-]?[\d.]+)%\s*\)", b)
+        if m:
+            out["semi_yoy"] = _pct("", m.group(1))
+    return out
+
+
+def update_exports():
+    import html as _html
+    import re as _re
+    old = read("exports")
+    have = set(old["month"]) if len(old) else set()
+    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36"}
+    pages = 16 if len(old) < 24 else 1
+    rows = []
+    for pg in range(1, pages + 1):
+        r = requests.get(MOTIE, params={"searchCondition": "1", "searchKeyword": "수출입 동향", "pageIndex": pg},
+                         headers=hdr, timeout=40)
+        if r.status_code != 200:
+            break
+        hits = []
+        for m in _re.finditer(r"article\.view\('(\d+)'\)(.{0,600}?)</a>", r.text, _re.S):
+            t = _re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", m.group(2).split(">", 1)[-1])).strip()
+            mm = _re.match(r"(20\d\d)년 (\d{1,2})월 수출입 동향", t)
+            if mm:
+                hits.append((m.group(1), f"{mm.group(1)}-{int(mm.group(2)):02d}"))
+        if not hits and pg > 1:
+            break
+        for aid, month in hits:
+            if month in have:
+                continue
+            v = requests.get(f"{MOTIE}/{aid}/view", headers=hdr, timeout=40).text
+            v = _re.sub(r"<script.*?</script>|<style.*?</style>", " ", v, flags=_re.S)
+            body = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", v)))
+            d = _re.search(r"등록일\s*(\d{4}-\d{2}-\d{2})", body)
+            rec = {"date": pd.Timestamp(d.group(1)) if d else pd.Timestamp(month + "-01") + pd.offsets.MonthBegin(1),
+                   "month": month, **_parse_export(body), "url": f"{MOTIE}/{aid}/view"}
+            rows.append(rec)
+            have.add(month)
+            time.sleep(0.3)
+    if not rows and old.empty:
+        raise RuntimeError("보도자료를 못 찾았어요")
+    df = pd.DataFrame(rows).set_index("date") if rows else pd.DataFrame()
+    if len(old):
+        df = pd.concat([old, df]) if len(df) else old
+    df = write(df, "exports")
+    last = df.iloc[-1]
+    say(f"  ✓ exports: {len(df)}개월 ({df['month'].min()} ~ {df['month'].max()}) · 이번에 {len(rows)}개월 · "
+        f"최근 수출 {last.get('exports_yoy', float('nan')):+.1f}% · 일평균 {last.get('daily_yoy', float('nan')):+.1f}% · "
+        f"반도체 {last.get('semi_yoy', float('nan')):+.1f}%")
+
+
 # ── D램 현물가 (DRAMeXchange 첫 화면 표) ─────────────────────
 DRAM_ITEMS = {"DDR5 16Gb (2Gx8) 4800/5600": "DDR5_16Gb", "DDR4 16Gb (2Gx8) 3200": "DDR4_16Gb",
               "DDR4 8Gb (1Gx8) 3200": "DDR4_8Gb"}
@@ -433,6 +514,10 @@ def main():
         update_futures_flows()
     except Exception as e:
         say(f"  ✗ 선물 투자자별 순매수 실패: {type(e).__name__}: {str(e)[:160]}")
+    try:
+        update_exports()
+    except Exception as e:
+        say(f"  ✗ 월간 수출 실패: {type(e).__name__}: {str(e)[:160]}")
     try:
         update_dram()
     except Exception as e:

@@ -19,6 +19,9 @@
  변동성 구조 : VIX ÷ VIX 3개월 (1보다 크면 단기 공포가 극단적)
  이익 전망   : 코스피 ÷ 추정PER = 시장 예상 이익의 변화 (2026-10-27 이후)
  이익 수정   : 대장주 증권사 예상 EPS를 최근 30일 올린 종목 비율 − 내린 비율 (2026-12-23 이후 쌓임)
+ 외국인 선물 : 코스피200 선물 외국인 순매수(5·20일 합). 방향은 그 시점까지의 결과로만 배워요
+ 수출        : 산업통상부 월간 수출 — 일평균 수출 증감률이 최근 3개월 평균보다 좋아지는지 (매달 1일 발표일부터 반영)
+ D램 가격    : D램 현물가 20일 변화 (2026-12-26부터 쌓임 — 오르면 반도체·코스피에 우호적으로 시작해요)
  신용 잔고   : 코스피 신용융자 잔고 20일 변화 (빚투 증감). 방향(오르면 좋은지 나쁜지)은 그 시점까지의 결과로만 배워요
  예탁금      : 고객예탁금 20일 변화 (주식 살 대기 자금 증감). 방향은 위와 같은 방식으로 배워요
  빚투 비율   : 신용잔고 ÷ 고객예탁금이 지난 몇 년 중 어느 위치인지 (높을수록 과열). 방향은 위와 같이 배워요
@@ -156,6 +159,38 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
                 e["빚투 비율"] = _learned((pct - 0.5) * 3.4, y, h, b0)
         except Exception as ex:
             print("신용·예탁금 전문가 건너뜀:", ex)
+    # 코스피200 선물 외국인 · 월간 수출 · D램 현물가 (코스피)
+    if t == "^KS11":
+        b0 = base.fillna(0.55)
+        kr = dt.DATA_DIR / "kr"
+        try:
+            fu = pd.read_csv(kr / "flows_FUT.csv", parse_dates=["date"]).set_index("date")["외국인"].sort_index()
+            if fu.notna().sum() > 600:
+                fs = fu.reindex(idx).fillna(0).rolling(min(h, 20)).sum()
+                z = fs / fs.rolling(500, min_periods=120).std()
+                e["외국인 선물"] = _learned(z, y, h, b0)
+        except Exception as ex:
+            print("외국인 선물 전문가 건너뜀:", ex)
+        try:
+            ex_ = pd.read_csv(kr / "exports.csv", parse_dates=["date"]).set_index("date").sort_index()
+            v = ex_["daily_yoy"].fillna(ex_["exports_yoy"]).dropna()
+            if len(v) >= 18:
+                acc = v - v.shift(1).rolling(3).mean()  # 이번 달이 최근 3개월보다 좋아졌나
+                z = (acc / acc.rolling(24, min_periods=8).std()).clip(-3, 3)
+                zd = z.reindex(idx.union(z.index)).ffill(limit=45).reindex(idx)  # 발표일부터 다음 발표까지
+                e["수출"] = _learned(zd, y, h, b0, min_n=300)
+        except Exception as ex:
+            print("수출 전문가 건너뜀:", ex)
+        try:
+            dr = pd.read_csv(kr / "dram.csv", parse_dates=["date"]).set_index("date").sort_index()
+            col = "DDR5_16Gb" if "DDR5_16Gb" in dr else dr.columns[0]
+            px = dr[col].reindex(idx.union(dr.index)).ffill().reindex(idx)
+            ch = px / px.shift(20) - 1
+            if ch.notna().sum() > 0:
+                # 기록이 쌓이기 전까지는 '오르면 우호'라는 상식에서 약하게 시작해요 (±10%면 ±5%p)
+                e["D램 가격"] = _clip(0.5 + 0.5 * ch.clip(-0.2, 0.2))
+        except Exception:
+            pass
     # 이익 수정 비율: 대장주 예상 EPS를 30일간 올린 종목 − 내린 종목
     try:
         rh = pd.read_csv(dt.DATA_DIR / "revisions_hist.csv", dtype={"code": str})
