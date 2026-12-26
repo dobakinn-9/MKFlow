@@ -123,6 +123,17 @@ def exports():
     else:
         st.info("아직 수출 자료가 없어요. GitHub '한국 시장 데이터 받기'가 한 번 돌면 채워져요.")
 
+    pre = _csv("exports_prelim")
+    if pre is not None and len(pre):
+        st.subheader("관세청 잠정치 (1~10일·1~20일) — 월간 발표보다 먼저 나와요")
+        tb = pre.reset_index().iloc[::-1].head(12)
+        st.dataframe(tb.rename(columns={"date": "발표일", "period": "기간", "exports_yoy": "수출(%)", "daily_yoy": "일평균(%)",
+                                        "semi_yoy": "반도체(%)", "url": "원문"}),
+                     hide_index=True, use_container_width=True,
+                     column_config={"발표일": st.column_config.DateColumn(format="YYYY-MM-DD"),
+                                    "원문": st.column_config.LinkColumn(display_text="기사")})
+        st.caption("매일 아침 Claude가 관세청 발표(보도)를 확인해 적어요. 조업일수 차이가 커서 '일평균'을 더 믿으세요.")
+
     dr = _csv("dram")
     st.subheader("D램 현물가 (DRAMeXchange, 세션 평균)")
     if dr is not None and len(dr):
