@@ -5,8 +5,10 @@ try:
     found=[]
     for pg in range(1,8):
         r=S.get(B,params={"searchCondition":"1","searchKeyword":"수출입 동향","pageIndex":pg},timeout=40)
-        for m in re.finditer(r"article\.view\('(\d+)'\); return false;\">\s*([^<]{3,80})",r.text):
-            t=re.sub(r"\s+"," ",m.group(2)).strip()
+        if pg==1:
+            k=r.text.find("수출입 동향"); print("### raw", repr(r.text[k-400:k+60]))
+        for m in re.finditer(r"article\.view\('(\d+)'\)(.{0,600}?)</a>",r.text,re.S):
+            t=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",m.group(2).split(">",1)[-1])).strip()
             if re.match(r"20\d\d년 \d{1,2}월 수출입 동향",t): found.append((m.group(1),t))
     print("### found",len(found),found[:3],found[-3:])
     for aid,t in found[:2]+found[-1:]:
