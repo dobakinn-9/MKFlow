@@ -49,6 +49,7 @@ TARGETS = {"^KS11": "코스피", "^GSPC": "S&P 500"}
 HORIZONS = [5, 20]
 WINDOW = 120   # 최근 몇 거래일 성적으로 비중을 정할지
 SHARE = 0.2    # 늘 고르게 나눠 두는 몫
+CAP = 0.25     # 한 전문가가 가질 수 있는 최대 비중 (2026-12 검증: 최근 1년 브라이어가 4개 예측 모두 좋아짐, 5년은 비슷)
 ETAS = [0.0, 2.0, 5.0, 10.0, 20.0]  # 몰아주는 세기 후보. 과거 5년(최근 1년 제외) 성적이 가장 좋은 값을 골라요
 LIVE_START = "2026-10-16"
 
@@ -215,6 +216,25 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
     return e
 
 
+def cap_weights(w: pd.DataFrame, cap: float) -> pd.DataFrame:
+    """한 전문가 몫이 cap을 넘으면 넘친 만큼을 나머지(비중이 있는) 전문가에게 비율대로 나눠요.
+
+    한 의견에 81%씩 몰리면 그 하나가 틀릴 때 종합 확률도 크게 틀려서(2026-10~12 S&P 20일), 상한을 둬요.
+    쓸 수 있는 전문가가 적어 상한을 다 지킬 수 없는 날은 고르게 나눠요.
+    """
+    w = w.fillna(0)
+    for _ in range(20):
+        over = (w - cap).clip(lower=0)
+        ex = over.sum(axis=1)
+        if (ex < 1e-9).all():
+            break
+        w = w - over
+        room = ((w > 0) & (w < cap)) * w
+        share = room.div(room.sum(axis=1).replace(0, np.nan), axis=0).fillna(0)
+        w = w + share.mul(ex, axis=0)
+    return w.div(w.sum(axis=1).replace(0, np.nan), axis=0)
+
+
 def hedge(e: pd.DataFrame, h: int, eta: float = 5.0) -> tuple[pd.Series, pd.DataFrame]:
     """날짜마다 '그날까지 결과가 확정된' 예측의 최근 오차로 비중을 정해 섞어요."""
     cols = [c for c in e.columns if not c.startswith("_")]
@@ -236,6 +256,7 @@ def hedge(e: pd.DataFrame, h: int, eta: float = 5.0) -> tuple[pd.Series, pd.Data
     uni = avail.div(avail.sum(axis=1).replace(0, np.nan), axis=0).fillna(0)
     w = (1 - SHARE) * w.fillna(0) + SHARE * uni
     w = w.div(w.sum(axis=1).replace(0, np.nan), axis=0)
+    w = cap_weights(w, CAP)
     ens = (P.fillna(0) * w).sum(axis=1).where(w.sum(axis=1) > 0)
     ens = ens.fillna(P["기본률"])
     return ens, w
