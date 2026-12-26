@@ -390,13 +390,26 @@ def update_exports():
     import re as _re
     old = read("exports")
     have = set(old["month"]) if len(old) else set()
-    hdr = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36"}
+    ses = requests.Session()
+    ses.headers.update({"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130 Safari/537.36",
+                        "Accept-Language": "ko-KR,ko;q=0.9"})
+
+    def fetch(url, **params):
+        for k in range(4):  # 정부 사이트가 연달아 요청하면 연결을 끊을 때가 있어 쉬었다가 다시 해요
+            try:
+                r = ses.get(url, params=params or None, timeout=40)
+                if r.status_code == 200:
+                    return r
+            except requests.RequestException:
+                pass
+            time.sleep(3 * (k + 1))
+        return None
+
     pages = 16 if len(old) < 24 else 1
     rows = []
     for pg in range(1, pages + 1):
-        r = requests.get(MOTIE, params={"searchCondition": "1", "searchKeyword": "수출입 동향", "pageIndex": pg},
-                         headers=hdr, timeout=40)
-        if r.status_code != 200:
+        r = fetch(MOTIE, searchCondition="1", searchKeyword="수출입 동향", pageIndex=pg)
+        if r is None:
             break
         hits = []
         for m in _re.finditer(r"article\.view\('(\d+)'\)(.{0,600}?)</a>", r.text, _re.S):
@@ -409,7 +422,10 @@ def update_exports():
         for aid, month in hits:
             if month in have:
                 continue
-            v = requests.get(f"{MOTIE}/{aid}/view", headers=hdr, timeout=40).text
+            rv = fetch(f"{MOTIE}/{aid}/view")
+            if rv is None:
+                continue
+            v = rv.text
             v = _re.sub(r"<script.*?</script>|<style.*?</style>", " ", v, flags=_re.S)
             body = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", v)))
             d = _re.search(r"등록일\s*(\d{4}-\d{2}-\d{2})", body)
@@ -417,7 +433,8 @@ def update_exports():
                    "month": month, **_parse_export(body), "url": f"{MOTIE}/{aid}/view"}
             rows.append(rec)
             have.add(month)
-            time.sleep(0.3)
+            time.sleep(1.2)
+        time.sleep(1.0)
     if not rows and old.empty:
         raise RuntimeError("보도자료를 못 찾았어요")
     df = pd.DataFrame(rows).set_index("date") if rows else pd.DataFrame()
