@@ -21,9 +21,11 @@ def capped(w, cap):
 def logit(p): p = p.clip(0.02, 0.98); return np.log(p / (1 - p))
 
 res = {}
-for t in ["^KS11", "^GSPC"]:
+for t in ["^GSPC"]:
     for h in [5, 20]:
         e = en.experts(prices, t, h); y = e["_y"]
+        print(t, h, len(e), prices[t].dropna().index[-1] if t in prices else "no price")
+        if len(e) == 0: continue
         cols = [c for c in e.columns if not c.startswith("_")]
         P = e[cols]
         tune = (e.index >= e.index[-1] - pd.DateOffset(years=5)) & (e.index < e.index[-1] - pd.DateOffset(years=1))
