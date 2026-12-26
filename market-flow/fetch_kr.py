@@ -25,6 +25,7 @@ import time
 from datetime import date
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -489,6 +490,7 @@ def fill_exports_oecd(df: pd.DataFrame) -> pd.DataFrame:
     err = (chk["daily_yoy"] - chk["daily_calc"]).abs()
     say(f"  · 수출 검증: 발표된 일평균 증감률과 직접 계산값 {len(chk)}개월 비교, 차이 중앙값 {err.median():.1f}%p · 큰 차이 "
         + (", ".join(f"{m}({chk.loc[m, 'daily_yoy']:+.0f}/{chk.loc[m, 'daily_calc']:+.0f})" for m in err[err > 4].index) or "없음"))
+    d.loc[err[err > 4].index, "daily_yoy"] = np.nan  # 원문에서 엉뚱한 숫자를 읽은 달 → 계산값을 써요
     return d.drop(columns=[c for c in ("tries",) if c in d]).set_index("date").round(2)
 
 
