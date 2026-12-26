@@ -35,7 +35,7 @@ jobs:
           cache-dependency-path: market-flow/requirements.txt
 
       - name: 패키지 설치
-        run: pip install pandas requests
+        run: pip install pandas requests holidays
 
       - name: 한국 데이터 받기
         working-directory: market-flow

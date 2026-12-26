@@ -24,14 +24,33 @@ def _label(p: float) -> str:
     return ("상승 우세" if p >= 0.58 else "약한 상승" if p > 0.52 else "하락 우세" if p <= 0.42 else "약한 하락" if p < 0.48 else "반반")
 
 
+PER = "최근 5년"
+
+
+def skill_of(v: dict) -> dict:
+    return (v.get("skill") or {}).get(PER) or {}
+
+
+def has_skill(v: dict) -> bool | None:
+    k = skill_of(v).get("verdict")
+    return None if k is None else k == "예측력 있음"
+
+
+def _name(v: dict) -> str:
+    """기준선을 못 넘은 예측에는 '상승/하락 우세' 같은 말을 붙이지 않아요."""
+    return "예측력 없음" if has_skill(v) is False else _label(v["prob"])
+
+
 def mini():
     """첫 화면용 한 줄."""
     d = load().get("targets", {})
     if not d:
         return
-    items = [(v["name"], v["horizon"], v["prob"]) for v in d.values()]
-    txt = " · ".join(f"{n} {h}일 **{p * 100:.0f}%**" for n, h, p in items)
+    txt = " · ".join(f"{v['name']} {v['horizon']}일 **{v['prob'] * 100:.0f}%**" + (" (예측력 없음)" if has_skill(v) is False else "")
+                     for v in d.values())
     st.markdown(f"🧮 **종합 상승 확률**: {txt}")
+    if any(has_skill(v) is False for v in d.values()):
+        st.caption("'예측력 없음'은 과거 5년 검증에서 '평소 상승 비율대로 찍기'보다 낫다는 증거가 없다는 뜻이에요. 방향 예측으로 쓰지 마세요.")
 
 
 def page():
@@ -40,6 +59,8 @@ def page():
 - 흐름 점수·추세·모멘텀·되돌림·계절성·위험선호·외국인 수급·신용 스프레드·변동성 구조·이익 전망·이익 수정·신용잔고·예탁금·빚투 비율·뉴스·AI 모델·Claude 전망을 각각 **'전문가'**로 두고, **최근 120거래일 동안 실제로 잘 맞힌 전문가에게 자동으로 비중을 몰아줘요**(온라인 전문가 가중 방식).
 - 그래서 하락이 이어지는 장에서는 '흐름 지속' 쪽이, 반등이 잦은 장에서는 '되돌림' 쪽이 저절로 커져요. 어느 한 방법만 고집하지 않아요.
 - 그날 이후 정보는 전혀 쓰지 않고 과거 5년 내내 똑같이 계산해 **정직하게 검증**한 성적을 함께 보여줘요. 몰아주는 세기도 '5년 전~1년 전' 구간으로만 골라서, 최근 1년은 순수 검증용이에요.
+- **기준선**: '그때까지의 상승 비율대로만 찍기'예요. 날마다 그날까지의 성적이 기준선보다 못한 전문가는 종합에서 빼고, 남은 몫은 기준선이 가져가요.
+- **예측력 없음**: 종합이 기준선보다 낫다고 말할 증거가 5년 검증에서 나오지 않았다는 표시예요. 이때는 확률을 방향 예측으로 보지 마세요.
 - **비중 상한**: 한 전문가가 아무리 잘 맞혀도 비중은 **최대 25%**예요. 하나에 81%씩 몰리면 그 하나가 틀릴 때 종합도 크게 틀렸어요(2026-12 검증).
 - **휴장·배당락**: 'n거래일 뒤'는 휴장일을 뺀 실제 거래일로 세요. 그 사이 연말 배당락일이 끼면 화면에 알려 줘요.
 - **확신 구간**: 확률이 58% 이상이거나 42% 이하일 때만 따로 맞힌 비율이에요. 애매한 날을 빼면 적중률이 올라가는지 볼 수 있어요.
@@ -52,7 +73,7 @@ def page():
     st.caption(f"계산 {d.get('updated_utc', '')[:16].replace('T', ' ')} (UTC)")
     cols = st.columns(len(tg))
     for col, (k, v) in zip(cols, tg.items()):
-        col.metric(f"{v['name']} {v['horizon']}거래일 뒤", f"{v['prob'] * 100:.0f}% · {_label(v['prob'])}",
+        col.metric(f"{v['name']} {v['horizon']}거래일 뒤", f"{v['prob'] * 100:.0f}% · {_name(v)}",
                    help=f"기준일 {v['asof']}")
     key = st.radio("자세히 볼 예측", list(tg), horizontal=True, key="ens_key",
                    format_func=lambda k: f"{tg[k]['name']} {tg[k]['horizon']}일")
@@ -61,6 +82,24 @@ def page():
     if cal.get("due"):
         st.caption(f"📅 {v['horizon']}거래일 뒤 = {cal['due']} (달력으로 {cal.get('calendar_days', '?')}일)"
                    + (" · " + " · ".join(cal["notes"]) if cal.get("notes") else ""))
+
+    st.subheader("기준선과 비교 — 믿어도 되나?")
+    rows = []
+    for pn, k in (v.get("skill") or {}).items():
+        if k.get("hit") is None:
+            continue
+        rows.append({"기간": pn, "종합 적중률(%)": k["hit"], "기준선 적중률(%)": k["base_hit"],
+                     "겹치지 않는 예측 수": k["indep"], "판정": k["verdict"]})
+    if rows:
+        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
+                     column_config={c: st.column_config.NumberColumn(format="%.1f") for c in ("종합 적중률(%)", "기준선 적중률(%)")})
+        k = skill_of(v)
+        if k.get("gain") is not None:
+            msg = (f"최근 5년: 기준선 대비 확률 오차 개선 {k['gain'] * 1000:+.1f} (90% 범위 {k['lo'] * 1000:+.1f} ~ {k['hi'] * 1000:+.1f}, "
+                   "0보다 확실히 커야 예측력이 있다고 봐요. 단위: 브라이어 × 1000)")
+            (st.success if has_skill(v) else st.warning)(f"**{k['verdict']}** — {msg}")
+    if v.get("gated"):
+        st.caption("지금 종합에서 빠진 전문가 (기준선보다 못하거나 채점 60건 미만): " + ", ".join(v["gated"]))
 
     st.subheader("지금 누구 말을 얼마나 듣고 있나")
     ex = pd.DataFrame({"전문가": list(v["weights"]), "비중(%)": [w * 100 for w in v["weights"].values()],

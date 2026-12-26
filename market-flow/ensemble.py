@@ -53,6 +53,10 @@ HORIZONS = [5, 20]
 WINDOW = 120   # 최근 몇 거래일 성적으로 비중을 정할지
 SHARE = 0.2    # 늘 고르게 나눠 두는 몫
 CAP = 0.25     # 한 전문가가 가질 수 있는 최대 비중 (2026-12 검증: 최근 1년 브라이어가 4개 예측 모두 좋아짐, 5년은 비슷)
+BASE = "기본률"  # 기준선: 그때까지의 상승 비율만 보고 찍기
+# 기준선 관문: 그날까지 결과가 확정된 최근 GATE_WIN일 성적이 기준선보다 못한 전문가는 그날 종합에서 빼요.
+# GATE_MIN: 이만큼 채점이 쌓이기 전의 전문가는 실력을 알 수 없으니 넣지 않아요 (성적표에는 계속 보여줘요)
+GATE_WIN, GATE_MIN = 500, 60
 ETAS = [0.0, 2.0, 5.0, 10.0, 20.0]  # 몰아주는 세기 후보. 과거 5년(최근 1년 제외) 성적이 가장 좋은 값을 골라요
 LIVE_START = "2026-10-16"
 
@@ -69,6 +73,20 @@ def _learned(z: pd.Series, y: pd.Series, h: int, base: pd.Series, min_n: int = 5
     b = (zy / zz).reindex(z.index).ffill().shift(h)  # t일엔 t-h일까지의 결과만 알아요
     b = b.clip(-0.12, 0.12)
     return _clip(base + b * z.clip(-2.5, 2.5))
+
+
+def export_accel(ex_: pd.DataFrame) -> pd.Series:
+    """이번 달 수출 증감률 − 바로 앞 3개월 평균 (발표일 기준). 달력으로 이어진 4개월이 모두 있을 때만 계산해요.
+
+    모든 달을 같은 방식으로 계산한 일평균 증감률(daily_calc)만 써요. 달마다 다른 지표를 섞으면 조업일수 차이가 '변화'로 보여요.
+    """
+    d = ex_.reset_index().drop_duplicates("month", keep="last")
+    d.index = pd.PeriodIndex(d["month"], freq="M")
+    d = d.reindex(pd.period_range(d.index.min(), d.index.max(), freq="M"))
+    v = pd.to_numeric(d["daily_calc"], errors="coerce")
+    acc = v - v.shift(1).rolling(3, min_periods=3).mean()
+    out = pd.Series(acc.values, index=pd.DatetimeIndex(d["date"]))
+    return out[out.index.notna()].sort_index()
 
 
 def _deposit(idx: pd.DatetimeIndex) -> pd.DataFrame | None:
@@ -173,11 +191,12 @@ def experts(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
             print("외국인 선물 전문가 건너뜀:", ex)
         try:
             ex_ = pd.read_csv(kr / "exports.csv", parse_dates=["date"]).set_index("date").sort_index()
-            v = ex_["daily_yoy"].fillna(ex_["exports_yoy"]).dropna()
-            if len(v) >= 18:
-                acc = v - v.shift(1).rolling(3).mean()  # 이번 달이 최근 3개월보다 좋아졌나
-                z = (acc / acc.rolling(24, min_periods=8).std()).clip(-3, 3)
-                zd = z.reindex(idx.union(z.index)).ffill(limit=45).reindex(idx)  # 발표일부터 다음 발표까지
+            v = export_accel(ex_)
+            if v.notna().sum() >= 18:
+                z = (v / v.rolling(24, min_periods=8).std()).clip(-3, 3).dropna()
+                zd = z.reindex(idx.union(z.index)).ffill().reindex(idx)
+                age = pd.Series(z.index, index=z.index).reindex(idx.union(z.index)).ffill().reindex(idx)
+                zd = zd.where((idx - pd.DatetimeIndex(age)).days <= 45)  # 다음 달 발표가 비면 옛 값을 쓰지 않아요
                 e["수출"] = _learned(zd, y, h, b0, min_n=300)
         except Exception as ex:
             print("수출 전문가 건너뜀:", ex)
@@ -270,7 +289,34 @@ def cap_weights(w: pd.DataFrame, cap: float) -> pd.DataFrame:
     return w.div(w.sum(axis=1).replace(0, np.nan), axis=0)
 
 
-def hedge(e: pd.DataFrame, h: int, eta: float = 5.0) -> tuple[pd.Series, pd.DataFrame]:
+def gate(P: pd.DataFrame, y: pd.Series, h: int, win: int, min_n: int) -> pd.DataFrame:
+    """날짜 × 전문가: 그날 종합에 넣어도 되는지. 같은 날들끼리 기준선과 브라이어 오차를 비교해요."""
+    loss = P.sub(y, axis=0) ** 2
+    gain = (-loss.sub(loss[BASE], axis=0)).shift(h)  # +면 기준선보다 나음, t일엔 t-h일 예측까지만 알아요
+    ok = (gain.rolling(win, min_periods=min_n).mean() > 0)
+    ok[BASE] = True
+    return ok
+
+
+def skill(p: pd.Series, b: pd.Series, y: pd.Series, h: int, n_boot: int = 2000) -> dict:
+    """종합이 기준선보다 정말 나은지: 브라이어 차이와 90% 범위(겹치는 기간을 덩어리째 다시 뽑는 부트스트랩)."""
+    d = pd.DataFrame({"p": p, "b": b, "y": y}).dropna()
+    if len(d) < 60:
+        return {"n": int(len(d)), "verdict": "표본 부족"}
+    g = ((d["b"] - d["y"]) ** 2 - (d["p"] - d["y"]) ** 2).values
+    n, L = len(g), max(2 * h, 10)
+    rng = np.random.default_rng(7)
+    k = int(np.ceil(n / L))
+    st = rng.integers(0, n, size=(n_boot, k))
+    m = g[(st[:, :, None] + np.arange(L)) % n].reshape(n_boot, -1)[:, :n].mean(axis=1)
+    lo, hi = np.percentile(m, [5, 95])
+    return {"n": int(n), "indep": int(n // h), "gain": float(g.mean()), "lo": float(lo), "hi": float(hi),
+            "hit": float(((d["p"] > 0.5) == (d["y"] == 1)).mean() * 100),
+            "base_hit": float(((d["b"] > 0.5) == (d["y"] == 1)).mean() * 100),
+            "verdict": "예측력 있음" if lo > 0 else "기준선보다 나쁨" if hi < 0 else "예측력 없음"}
+
+
+def hedge(e: pd.DataFrame, h: int, eta: float = 5.0, gate_win: int | None = -1) -> tuple[pd.Series, pd.DataFrame]:
     """날짜마다 '그날까지 결과가 확정된' 예측의 최근 오차로 비중을 정해 섞어요."""
     cols = [c for c in e.columns if not c.startswith("_")]
     P = e[cols]
@@ -282,6 +328,10 @@ def hedge(e: pd.DataFrame, h: int, eta: float = 5.0) -> tuple[pd.Series, pd.Data
     n_known = known.notna().rolling(WINDOW, min_periods=1).sum()
     # 기록이 짧은 전문가(AI·Claude)는 기록 길이만큼만 믿어요
     trust = (n_known / 40).clip(upper=1.0)
+    if gate_win == -1:
+        gate_win = GATE_WIN
+    if gate_win:
+        trust = trust.where(gate(P, y, h, gate_win, GATE_MIN), 0.0)
     score = -eta * roll * 100
     w = np.exp(score.sub(score.max(axis=1), axis=0)) * trust
     w = w.where(P.notna(), 0).fillna(0)
@@ -292,6 +342,11 @@ def hedge(e: pd.DataFrame, h: int, eta: float = 5.0) -> tuple[pd.Series, pd.Data
     w = (1 - SHARE) * w.fillna(0) + SHARE * uni
     w = w.div(w.sum(axis=1).replace(0, np.nan), axis=0)
     w = cap_weights(w, CAP)
+    if gate_win:
+        # 통과한 전문가가 적어 상한을 넘는 몫은 기준선이 가져가요 (증거가 없으면 기준선으로 돌아가기)
+        others = [c for c in cols if c != BASE]
+        w[others] = w[others].clip(upper=CAP)
+        w[BASE] = 1 - w[others].sum(axis=1)
     ens = (P.fillna(0) * w).sum(axis=1).where(w.sum(axis=1) > 0)
     ens = ens.fillna(P["기본률"])
     return ens, w
@@ -346,6 +401,8 @@ def main():
                 "experts": {c: (None if pd.isna(e.loc[last, c]) else float(e.loc[last, c])) for c in cols},
                 "weights": {c: float(wl.get(c, 0)) for c in cols},
                 "stats": tbl, "yearly": yearly,
+                "skill": {pn: skill(ens[m], e[BASE][m], y[m], h) for pn, m in periods.items()},
+                "gated": [c for c in cols if c != BASE and pd.notna(e.loc[last, c]) and wl.get(c, 0) <= 0],
                 "calendar": mcal.window_notes("KR" if t == "^KS11" else "US", last, h),
                 "weights_monthly": {"index": [d.strftime("%Y-%m") for d in hist_w.index],
                                     **{c: hist_w[c].fillna(0).tolist() for c in cols}},

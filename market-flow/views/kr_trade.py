@@ -94,6 +94,9 @@ def exports():
 """)
     ex = _csv("exports")
     if ex is not None and len(ex):
+        ex = ex[ex["month"] >= "2017-01"].copy() if "daily_calc" in ex else ex
+        if "daily_calc" in ex:
+            ex["daily_yoy"] = ex["daily_yoy"].fillna(ex["daily_calc"])  # 발표치가 없으면 조업일수로 직접 계산한 값
         last = ex.iloc[-1]
         c1, c2, c3 = st.columns(3)
         c1.metric(f"{last['month']} 수출", f"{last.get('exports_bn', float('nan')) * 10:,.0f}억 달러",
@@ -155,4 +158,4 @@ def exports():
     else:
         st.info("D램 가격 기록이 아직 없어요.")
     _show_experts(["수출", "D램 가격"])
-    cm.source("산업통상부 '수출입 동향' 보도자료 · DRAMeXchange")
+    cm.source("OECD 월간 무역 통계 · 산업통상부 '수출입 동향' 보도자료 · DRAMeXchange")

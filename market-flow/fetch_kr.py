@@ -441,6 +441,57 @@ def _pdf_text(ses, html_text: str) -> str:
     return ""
 
 
+OECD_EXP = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.TPS,DSD_IMTS@DF_IMTS/"
+            "KOR.W.X.C.M.USD_EXC.N.N?startPeriod=2013-01&format=csvfile")
+
+
+def _workdays(m: pd.Period, hol) -> float:
+    """조업일수: 평일 1일, 토요일 0.5일, 공휴일 제외 (산업통상부 방식)."""
+    n = 0.0
+    for d in pd.date_range(m.start_time.normalize(), m.end_time.normalize()):
+        if d.date() in hol or d.dayofweek == 6:
+            continue
+        n += 0.5 if d.dayofweek == 5 else 1.0
+    return n
+
+
+def fill_exports_oecd(df: pd.DataFrame) -> pd.DataFrame:
+    """OECD 월간 무역 통계(한국→세계 수출, 원계열)로 빠진 달을 모두 채우고, 일평균 증감률(daily_calc)을 한 가지 방식으로 계산해요."""
+    import io
+    import holidays
+    r = requests.get(OECD_EXP, timeout=90)
+    r.raise_for_status()
+    o = pd.read_csv(io.StringIO(r.text))
+    lv = pd.Series(o["OBS_VALUE"].values, index=pd.PeriodIndex(o["TIME_PERIOD"], freq="M")).sort_index().astype(float)
+    if len(lv) < 100 or not 20 < lv.iloc[-1] < 500:
+        raise RuntimeError(f"OECD 값이 이상해요: {len(lv)}개월, 마지막 {lv.iloc[-1] if len(lv) else None}")
+    d = df.reset_index()
+    d.index = pd.PeriodIndex(d["month"], freq="M")
+    d = d[~d.index.duplicated(keep="last")]
+    # OECD에 아직 없는 최신 달은 산업통상부 발표치를 이어 붙여요
+    mot = pd.to_numeric(d.get("exports_bn"), errors="coerce").dropna()
+    lv = pd.concat([lv, mot[mot.index > lv.index.max()]])
+    full = pd.period_range(lv.index.min(), lv.index.max(), freq="M")
+    hol = holidays.country_holidays("KR", years=range(full[0].year, full[-1].year + 1))
+    lv = lv.reindex(full)
+    wd = pd.Series([_workdays(m, hol) for m in full], index=full)
+    yoy = (lv / lv.shift(12) - 1) * 100
+    daily = ((lv / wd) / (lv / wd).shift(12) - 1) * 100
+    months = full[12:]
+    d = d.reindex(months.union(d.index[d.index >= months[0]]))
+    d["month"] = d.index.astype(str)
+    d["date"] = pd.to_datetime(d["date"]).fillna(pd.Series((d.index + 1).to_timestamp(), index=d.index))  # 발표는 다음 달 1일
+    d["exports_bn"] = pd.to_numeric(d["exports_bn"], errors="coerce").fillna(lv)
+    d["exports_yoy"] = pd.to_numeric(d["exports_yoy"], errors="coerce").fillna(yoy)
+    d["daily_calc"] = daily.reindex(d.index)
+    d["workdays"] = wd.reindex(d.index)
+    chk = d[["daily_yoy", "daily_calc"]].dropna()
+    err = (chk["daily_yoy"] - chk["daily_calc"]).abs()
+    say(f"  · 수출 검증: 발표된 일평균 증감률과 직접 계산값 {len(chk)}개월 비교, 차이 중앙값 {err.median():.1f}%p · 큰 차이 "
+        + (", ".join(f"{m}({chk.loc[m, 'daily_yoy']:+.0f}/{chk.loc[m, 'daily_calc']:+.0f})" for m in err[err > 4].index) or "없음"))
+    return d.drop(columns=[c for c in ("tries",) if c in d]).set_index("date").round(2)
+
+
 def update_exports():
     import html as _html
     import re as _re
@@ -451,9 +502,9 @@ def update_exports():
                         "Accept-Language": "ko-KR,ko;q=0.9"})
 
     def fetch(url, **params):
-        for k in range(4):  # 정부 사이트가 연달아 요청하면 연결을 끊을 때가 있어 쉬었다가 다시 해요
+        for k in range(2):  # 정부 사이트가 접속을 막으면 오래 매달리지 않아요
             try:
-                r = ses.get(url, params=params or None, timeout=40)
+                r = ses.get(url, params=params or None, timeout=25)
                 if r.status_code == 200:
                     return r
             except requests.RequestException:
@@ -461,30 +512,7 @@ def update_exports():
             time.sleep(3 * (k + 1))
         return None
 
-    # 예전에 숫자를 못 읽은 달은 저장해 둔 주소로 바로 다시 읽어요 (한 번에 10개월, 달마다 최대 3번 —
-    # 정부 사이트가 요청이 몰리면 한동안 접속을 막아서 조금씩만 해요)
-    redo = set()
-    if len(old) and "daily_yoy" in old:
-        if "tries" not in old:
-            old["tries"] = 0
-        miss = old[(old["daily_yoy"].isna() | old["exports_yoy"].isna()) & (old["tries"].fillna(0) < 3)]
-        for dte, r0 in miss.tail(10).iterrows():
-            rv = fetch(r0["url"])
-            old.loc[dte, "tries"] = float(r0.get("tries") or 0) + 1
-            if rv is None:
-                break
-            v = _re.sub(r"<script.*?</script>|<style.*?</style>", " ", rv.text, flags=_re.S)
-            body = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", v)))
-            got = _parse_export(body)
-            if "exports_yoy" not in got or "daily_yoy" not in got:
-                pdf = _pdf_text(ses, rv.text)
-                if pdf:
-                    got = {**_parse_export(_re.sub(r"\s+", " ", pdf)), **got}
-            for k2, v2 in got.items():
-                if pd.isna(old.loc[dte].get(k2, float("nan"))):
-                    old.loc[dte, k2] = v2
-            time.sleep(2.0)
-    pages = 16 if len(old) < 24 else 1
+    pages = 1  # 과거 달은 OECD 통계로 채워요. 여기서는 새 발표만 확인해요 (정부 사이트가 접속을 막을 때가 많아요)
     rows = []
     for pg in range(1, pages + 1):
         r = fetch(MOTIE, searchCondition="1", searchKeyword="수출입 동향", pageIndex=pg)
@@ -528,11 +556,16 @@ def update_exports():
             old = old[~old["month"].isin(df["month"])]
         df = pd.concat([old, df]) if len(df) else old
     df = df.sort_index()
-    df = write(df[~df["month"].duplicated(keep="last")], "exports")
+    df = df[~df["month"].duplicated(keep="last")]
+    try:
+        df = fill_exports_oecd(df)
+    except Exception as e:
+        say(f"  · OECD 수출 채우기 실패(기존 값 유지): {type(e).__name__}: {str(e)[:120]}")
+    df = write(df, "exports")
     last = df.iloc[-1]
     say(f"  ✓ exports: {len(df)}개월 ({df['month'].min()} ~ {df['month'].max()}) · 이번에 {len(rows)}개월 · "
         f"최근 수출 {last.get('exports_yoy', float('nan')):+.1f}% · 일평균 {last.get('daily_yoy', float('nan')):+.1f}% · "
-        f"반도체 {last.get('semi_yoy', float('nan')):+.1f}%")
+        f"일평균(계산) {last.get('daily_calc', float('nan')):+.1f}% · 반도체 {last.get('semi_yoy', float('nan')):+.1f}%")
 
 
 # ── D램 현물가 (DRAMeXchange 첫 화면 표) ─────────────────────
