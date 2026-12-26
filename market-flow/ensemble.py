@@ -314,7 +314,7 @@ def skill(p: pd.Series, b: pd.Series, y: pd.Series, h: int, n_boot: int = 2000) 
     return {"n": int(n), "indep": int(n // h), "gain": float(g.mean()), "lo": float(lo), "hi": float(hi),
             "hit": float(((d["p"] > 0.5) == (d["y"] == 1)).mean() * 100),
             "base_hit": float(((d["b"] > 0.5) == (d["y"] == 1)).mean() * 100),
-            "verdict": "예측력 있음" if lo > 0 else "기준선보다 나쁨" if hi < 0 else "예측력 없음"}
+            "verdict": "표본 부족" if n // h < 50 else "예측력 있음" if lo > 0 else "기준선보다 나쁨" if hi < 0 else "예측력 없음"}
 
 
 def hedge(e: pd.DataFrame, h: int, eta: float = 5.0, gate_win: int | None = -1) -> tuple[pd.Series, pd.DataFrame]:

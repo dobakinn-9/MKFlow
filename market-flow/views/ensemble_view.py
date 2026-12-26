@@ -93,6 +93,7 @@ def page():
     if rows:
         st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
                      column_config={c: st.column_config.NumberColumn(format="%.1f") for c in ("종합 적중률(%)", "기준선 적중률(%)")})
+        st.caption("겹치지 않는 예측이 50번이 안 되면 숫자가 좋아 보여도 '표본 부족'으로 둬요.")
         k = skill_of(v)
         if k.get("gain") is not None:
             msg = (f"최근 5년: 기준선 대비 확률 오차 개선 {k['gain'] * 1000:+.1f} (90% 범위 {k['lo'] * 1000:+.1f} ~ {k['hi'] * 1000:+.1f}, "
