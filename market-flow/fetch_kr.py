@@ -355,34 +355,90 @@ MOTIE = "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c"
 
 
 def _pct(sign_word: str, v: str) -> float:
-    x = float(v.replace("△", "").replace("+", "").replace("-", "").strip())
-    neg = "△" in v or "-" in v or sign_word in ("감소", "↓")
+    x = float(_re_mod().sub(r"[^\d.]", "", v))
+    neg = any(c in v for c in "△▵-") or sign_word in ("감소", "↓")
     return -x if neg else x
 
 
-def _parse_export(body: str) -> dict:
+def _re_mod():
     import re as _re
+    return _re
+
+
+def _chain_last(b: str, key: str):
+    """'수출 증감률 (%) : (’19.11) △ 14.5 → … → (11)+4.0' 같은 줄의 마지막 값(= 이번 달)."""
+    _re = _re_mod()
+    m = _re.search(key + r"\s*\(\s*%\s*\)\s*:(.{0,500}?)(?:□|ㅇ|\*|【|$)", b)
+    if not m:
+        return None
+    vals = _re.findall(r"\)\s*([+△▵-]?\s*[\d]+\.?\d*)", m.group(1))
+    return _pct("", vals[-1]) if vals else None
+
+
+def _parse_export(body: str) -> dict:
+    _re = _re_mod()
     b = _re.sub(r"(\d)\s+\.(\d)", r"\1.\2", body)
     b = _re.sub(r"(\d)\s+%", r"\1%", b)
     b = _re.sub(r"(\d)\s+,(\d)", r"\1,\2", b)
+    b = _re.sub(r"([+△▵-])\s+(\d)", r"\1\2", b)
     out = {}
-    m = _re.search(r"총괄\s*】.{0,40}?수출은\s*(?:전년\s*(?:동월\s*)?대비\s*)?([+△-]?\s*[\d.]+)%\s*(증가|감소)한\s*([\d,]+(?:\.\d+)?)\s*억", b)
+    # 1) 총괄 문장 (2021~)
+    m = _re.search(r"(?:총괄|실적|수출)\s*[】)]\s*.{0,40}?수출\s*은\s*(?:전년\s*(?:동월|동기)?\s*대비\s*)?([+△▵-]?[\d.]+)%\s*(증가|감소)한\s*([\d,]+(?:\.\d+)?)\s*억", b)
     if m:
         out["exports_yoy"] = _pct(m.group(2), m.group(1))
-        out["exports_bn"] = float(m.group(3).replace(",", "")) / 10  # 억 달러 → 10억 달러
-    i = b.find("일평균 수출")
-    if i >= 0:
-        m = _re.search(r"([+△-]?[\d.]+)%\s*(증가|감소)", b[i:i + 160])
+        out["exports_bn"] = float(m.group(3).replace(",", "")) / 10
+    # 2) 제목 줄 '2월 수출 432억 달러 (+20.2%)' (모든 해 공통)
+    if "exports_yoy" not in out:
+        m = _re.search(r"\d{1,2}\s*월\s*수출\s*([\d,]+(?:\.\d+)?)\s*억\s*(?:달러|불)\s*\(\s*(?:전년\s*동기\s*대비\s*)?([+△▵-]?[\d.]+)\s*%", b)
         if m:
-            out["daily_yoy"] = _pct(m.group(2), m.group(1))
-    m = _re.search(r"반도체\s*수출[은이도]?\s*([+△-]?[\d.]+)%\s*(증가|감소)?", b)
+            out["exports_bn"] = float(m.group(1).replace(",", "")) / 10
+            out["exports_yoy"] = _pct("", m.group(2))
+    if "exports_yoy" not in out:
+        v = _chain_last(b, r"(?<!일평균 )수출\s*증감률")
+        if v is not None:
+            out["exports_yoy"] = v
+    # 일평균: 증감률 줄의 마지막 값 → 문장 → 표
+    v = _chain_last(b, r"일평균\s*(?:수출\s*)?증감률")
+    if v is None:
+        i = b.find("일평균 수출")
+        if i >= 0:
+            m = _re.search(r"([+△▵-]?[\d.]+)%\s*(증가|감소)", b[i:i + 160])
+            if m:
+                v = _pct(m.group(2), m.group(1))
+    if v is None:
+        m = _re.search(r"\(\s*일평균\s*\)((?:\s*[\d,]+\s*\(\s*[+△▵-]?[\d.]+\s*\))+)", b)
+        if m:
+            vals = _re.findall(r"\(\s*([+△▵-]?[\d.]+)\s*\)", m.group(1))
+            v = _pct("", vals[-1]) if vals else None
+    if v is not None:
+        out["daily_yoy"] = v
+    m = _re.search(r"반도체\s*수출[은이도]?\s*([+△▵-]?[\d.]+)%\s*(증가|감소)?", b)
     if m and (m.group(2) or b[m.end():m.end() + 12].lstrip().startswith(("증가", "감소", ","))):
         out["semi_yoy"] = _pct(m.group(2) or "증가", m.group(1))
     else:
-        m = _re.search(r"반도체\s*\(\s*([+△-]?[\d.]+)%\s*\)", b)
+        m = _re.search(r"반도체\s*\(\s*([+△▵-]?[\d.]+)%\s*\)", b)
         if m:
             out["semi_yoy"] = _pct("", m.group(1))
     return out
+
+
+def _pdf_text(ses, html_text: str) -> str:
+    """본문이 비어 있으면 첨부 PDF 앞부분을 읽어요."""
+    _re = _re_mod()
+    for m in _re.finditer(r'href="(/attach/(?:down|view)/[^"]+)"[^>]*>(.{0,200}?)</a>', html_text, _re.S):
+        if ".pdf" not in m.group(2).lower() and "pdf" not in m.group(1).lower():
+            continue
+        try:
+            import io
+            from pypdf import PdfReader
+            r = ses.get("https://www.motir.go.kr" + m.group(1), timeout=60)
+            if r.status_code != 200 or not r.content.startswith(b"%PDF"):
+                continue
+            rd = PdfReader(io.BytesIO(r.content))
+            return " ".join((pg.extract_text() or "") for pg in rd.pages[:3])
+        except Exception:
+            continue
+    return ""
 
 
 def update_exports():
@@ -405,7 +461,12 @@ def update_exports():
             time.sleep(3 * (k + 1))
         return None
 
-    pages = 16 if len(old) < 24 else 1
+    # 예전에 숫자를 못 읽은 달은 다시 읽어요 (한 번에 최대 40개월)
+    redo = set()
+    if len(old) and "daily_yoy" in old:
+        miss = old[old["daily_yoy"].isna() | old["exports_yoy"].isna()]
+        redo = set(miss["month"].tail(40))
+    pages = 16 if (len(old) < 24 or redo) else 1
     rows = []
     for pg in range(1, pages + 1):
         r = fetch(MOTIE, searchCondition="1", searchKeyword="수출입 동향", pageIndex=pg)
@@ -420,7 +481,7 @@ def update_exports():
         if not hits and pg > 1:
             break
         for aid, month in hits:
-            if month in have:
+            if month in have and month not in redo:
                 continue
             rv = fetch(f"{MOTIE}/{aid}/view")
             if rv is None:
@@ -429,8 +490,14 @@ def update_exports():
             v = _re.sub(r"<script.*?</script>|<style.*?</style>", " ", v, flags=_re.S)
             body = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", v)))
             d = _re.search(r"등록일\s*(\d{4}-\d{2}-\d{2})", body)
+            got = _parse_export(body)
+            if "exports_yoy" not in got or "daily_yoy" not in got:
+                pdf = _pdf_text(ses, rv.text)
+                if pdf:
+                    more = _parse_export(_re.sub(r"\s+", " ", pdf))
+                    got = {**more, **got}
             rec = {"date": pd.Timestamp(d.group(1)) if d else pd.Timestamp(month + "-01") + pd.offsets.MonthBegin(1),
-                   "month": month, **_parse_export(body), "url": f"{MOTIE}/{aid}/view"}
+                   "month": month, **got, "url": f"{MOTIE}/{aid}/view"}
             rows.append(rec)
             have.add(month)
             time.sleep(1.2)
@@ -439,8 +506,11 @@ def update_exports():
         raise RuntimeError("보도자료를 못 찾았어요")
     df = pd.DataFrame(rows).set_index("date") if rows else pd.DataFrame()
     if len(old):
+        if len(df):
+            old = old[~old["month"].isin(df["month"])]
         df = pd.concat([old, df]) if len(df) else old
-    df = write(df, "exports")
+    df = df.sort_index()
+    df = write(df[~df["month"].duplicated(keep="last")], "exports")
     last = df.iloc[-1]
     say(f"  ✓ exports: {len(df)}개월 ({df['month'].min()} ~ {df['month'].max()}) · 이번에 {len(rows)}개월 · "
         f"최근 수출 {last.get('exports_yoy', float('nan')):+.1f}% · 일평균 {last.get('daily_yoy', float('nan')):+.1f}% · "
