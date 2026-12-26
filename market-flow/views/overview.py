@@ -45,6 +45,8 @@ def today():
     riskgauge.mini(p)
     from views import ensemble_view
     ensemble_view.mini()
+    from views import vol_view
+    vol_view.mini()
 
     # 흐름 점수 두 시장
     cols = st.columns(len(SCORE_TARGETS))
