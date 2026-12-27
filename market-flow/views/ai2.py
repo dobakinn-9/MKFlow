@@ -31,21 +31,30 @@ def _trust(auc: float, better: bool) -> str:
 
 
 # ═══ AI 예측 ═══════════════════════════════════════════════
-@st.cache_data(ttl=3600 * 6, show_spinner="급락 위험 모델을 학습하고 검증하는 중… (처음엔 30초 정도 걸려요)")
+@st.cache_data(ttl=1800, show_spinner=False)
+def _crash_file() -> dict:
+    """매일 GitHub 작업(crash_batch.py)이 미리 계산해 둔 결과."""
+    import json
+    try:
+        d = json.loads((dt.DATA_DIR / "crash.json").read_text(encoding="utf-8"))["targets"]
+    except Exception:
+        return {}
+    for r in d.values():
+        if r.get("ok"):
+            h = pd.DataFrame(r["hist"])
+            r["hist"] = h.set_index(pd.to_datetime(h.pop("date")))
+            r["contrib"] = pd.DataFrame(r["contrib"])
+    return d
+
+
+@st.cache_data(ttl=3600 * 6, show_spinner="급락 위험 모델을 학습하고 검증하는 중… (몇 분 걸릴 수 있어요)")
+def _crash_live(t: str, period: str):
+    import crash_batch
+    return crash_batch.compute(cm._prices(period)[0], t, _flows_for(t))
+
+
 def _crash(t: str, period: str):
-    sc, _ = cm.score_bundle(t, period)
-    r = ax.crash_risk(cm._prices(period)[0], t, sc, _flows_for(t))
-    if r.get("ok"):
-        # 합격 기준: 최근 5년 브라이어가 '그때까지의 급락 비율'보다 90% 신뢰로 좋을 것 (변동성 예측과 같은 기준)
-        import ensemble as en
-        h = r["hist"]
-        base = h["y"].expanding(min_periods=100).mean().shift(5)
-        m = h.index >= h.index[-1] - pd.DateOffset(years=5)
-        r["skill"] = en.skill(h["prob"][m], base[m], h["y"][m], 5)
-        r["passed"] = r["skill"].get("verdict") == "예측력 있음"
-        near = h[m & h["prob"].between(r["prob"] * 0.67, r["prob"] * 1.5)]
-        r["near_rate"], r["near_n"] = (float(near["y"].mean()), int(len(near))) if len(near) >= 50 else (None, 0)
-    return r
+    return _crash_file().get(t) or _crash_live(t, period)
 
 
 def crash():
@@ -79,6 +88,8 @@ def crash():
             st.caption(f"평소 확률 {r['base'] * 100:.1f}% · 검증 {r['n']:,}일 · AUC {r['auc']:.2f}")
     t = st.radio("자세히 볼 시장", ["^KS11", "^KQ11", "^GSPC"], horizontal=True, format_func=name, key="crash_t")
     r = _crash(t, "10y")
+    if r.get("asof"):
+        st.caption(f"계산 기준일 {str(r['asof'])[:10]} (매일 자동 계산)")
     if not r.get("ok"):
         return
     st.subheader("성적표: 경보가 실제로 맞았나")
