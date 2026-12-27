@@ -302,6 +302,23 @@ def _model_record(market: str):
                 st.caption(f"실전 기록: {len(log[log['market'] == market])}건 기록 중, 5거래일 뒤부터 채점이 시작돼요.")
 
 
+def _signal_record():
+    """전체 신호의 실전 성적: 그 뒤 20거래일 수익률 − 같은 날 대장주 평균."""
+    f = dt.DATA_DIR / "leader_signals.csv"
+    if not f.exists():
+        return
+    log = pd.read_csv(f, dtype={"code": str})
+    g = log[log["ex20"].notna()]
+    if g.empty:
+        st.caption(f"전체 신호 실전 기록: {log['asof'].nunique()}일치 쌓였어요 (첫 기록 {log['asof'].min()}). 20거래일 뒤부터 채점돼요.")
+        return
+    with st.expander(f"전체 신호 실전 성적 ({g['asof'].nunique()}일 채점)"):
+        tb = g.groupby(["market", "signal"]).agg(채점=("ex20", "size"), 초과=("ex20", "mean")).reset_index()
+        st.dataframe(tb.rename(columns={"market": "시장", "signal": "신호", "초과": "대장주 평균보다(%p)"}), hide_index=True, use_container_width=True,
+                     column_config={"대장주 평균보다(%p)": st.column_config.NumberColumn(format="%+.2f")})
+        st.caption("날마다 20일 구간이 겹쳐서, 채점 수가 많아 보여도 독립된 결과는 한 달에 한 번 정도예요. 1년 넘게 쌓여야 판단할 수 있어요.")
+
+
 def page():
     st.title("대장주 예측·신호")
     cm.explain(f"""
@@ -312,6 +329,10 @@ def page():
 - **배당락**: 시세는 배당을 반영한 수정주가로 계산해서, 배당락일에 배당만큼 내린 것을 '하락 추세'로 잘못 보지 않아요. 채점도 같은 기준으로 해요. 배당락이 가까운 종목은 이유 칸에 날짜와 예상 배당률을 적어 둬요.
 - ⚠️ **규칙과 모델이 계산한 참고 신호예요. 투자 권유가 아니고, 저는 금융 자문가가 아니에요.** 개별 종목은 지수보다 훨씬 예측하기 어렵고, 실적 발표·공시 하루에 크게 바뀔 수 있어요.
 """)
+    st.warning("**이 신호로 종목을 고르면 더 낫다는 증거가 없어요.** 5년치로 시험해 보니 추세·과열·상대강도 점수가 높은 종목이 낮은 종목보다 "
+               "그 뒤 20거래일 성과가 확실히 좋지 않았어요(한국 +0.3%p, 미국 −0.9%p, 둘 다 우연 범위). 뉴스·가치·이익 수정·수급 점수는 과거 기록이 없어 "
+               "아직 시험하지 못했고, 2026-12-27부터 전체 신호를 날마다 기록해 채점해요. 종목의 상태를 요약한 표로만 봐주세요.")
+    _signal_record()
     latest = load_latest()
     if latest is None or latest.empty:
         st.info("대장주 예측 파일이 아직 없어요. GitHub 자동 작업(매일 AI 예측 기록·채점)이 한 번 돌면 생겨요.")

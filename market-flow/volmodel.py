@@ -26,6 +26,9 @@ import mcal
 OUT = dt.DATA_DIR / "vol.json"
 TARGETS = {"^KS11": "코스피", "^GSPC": "S&P 500"}
 HORIZONS = [5, 20]
+# 최근 500거래일의 실제 예측 오차로 확률을 보정하는 예측. 2026-12-27 시험에서 코스피 5일만 합격(코스피 20일은 불합격, S&P는 오히려 나빠짐).
+# 예상 폭은 보정하면 나빠져서 그대로 둬요.
+RECAL = {("^KS11", 5): 500}
 ANN = np.sqrt(252) * 100
 
 
@@ -71,7 +74,6 @@ def build(prices: pd.DataFrame, t: str, h: int, recal: int | None = None) -> pd.
                 k = np.where(m & ~np.isnan(mu))[0][-recal:]
                 if len(k) >= 250:
                     res = np.sort(tgt.values[k] - mu[k])
-                    q = np.quantile(ret.values[k] / np.exp(mu[k]), [0.1, 0.9])
             q0 = np.quantile(ret.values[m], [0.1, 0.9])                # 늘 똑같은 80% 폭 (비교용)
         if beta is None or not okx[i] or np.isnan(thr.values[i]):
             continue
@@ -115,7 +117,7 @@ def main():
         if t not in prices or "^VIX" not in prices or prices[t].dropna().empty:
             continue
         for h in HORIZONS:
-            d = build(prices, t, h)
+            d = build(prices, t, h, RECAL.get((t, h)))
             last = d.index[-1]
             per = {k: score(d[d.index >= last - pd.DateOffset(years=n)], h) for k, n in (("최근 5년", 5), ("최근 1년", 1))}
             x = d.iloc[-1]

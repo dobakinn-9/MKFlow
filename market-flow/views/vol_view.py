@@ -73,8 +73,7 @@ def page():
                      "직전 흐름대로 찍기(%)": s["vs_persist"].get("base_hit"), "평소보다": s["vs_base"]["verdict"], "직전 흐름보다": s["vs_persist"]["verdict"]})
     st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True,
                  column_config={c: st.column_config.NumberColumn(format="%.1f") for c in rows[0] if "%" in c})
-    st.caption("'직전 흐름대로 찍기'는 최근에 크게 흔들렸으면 앞으로도 그럴 거라고 보는 단순한 방법이에요. 코스피는 이 방법보다 확실히 낫다는 증거는 아직 없어요. "
-               "그리고 코스피는 확률을 실제보다 낮게 말하는 버릇이 있으니, 위의 '실제로 크게 흔들린 비율'을 같이 보세요.")
+    st.caption("'직전 흐름대로 찍기'는 최근에 크게 흔들렸으면 앞으로도 그럴 거라고 보는 단순한 방법이에요. 코스피 20일은 확률을 실제보다 낮게 말하는 버릇이 있으니, 위의 '실제로 크게 흔들린 비율'을 같이 보세요.")
     k = st.radio("자세히 볼 예측", list(d), horizontal=True, key="vol_key", format_func=lambda x: f"{d[x]['name']} {d[x]['horizon']}일")
     v = d[k]
     h = pd.DataFrame(v["hist"])
