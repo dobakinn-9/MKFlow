@@ -29,7 +29,7 @@ HORIZONS = [5, 20]
 ANN = np.sqrt(252) * 100
 
 
-def build(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
+def build(prices: pd.DataFrame, t: str, h: int, recal: int | None = None) -> pd.DataFrame:
     p = prices[t].dropna()
     p = p[p.diff().fillna(1) != 0]
     idx = p.index
@@ -67,6 +67,11 @@ def build(prices: pd.DataFrame, t: str, h: int) -> pd.DataFrame:
             fit = A[m] @ beta
             res = np.sort(tgt.values[m] - fit)
             q = np.quantile(ret.values[m] / np.exp(fit), [0.1, 0.9])   # 변동성에 맞춰 늘었다 줄었다 하는 80% 폭
+            if recal:                                        # 실제로 미리 예측했던 최근 오차만으로 분포를 다시 잡기
+                k = np.where(m & ~np.isnan(mu))[0][-recal:]
+                if len(k) >= 250:
+                    res = np.sort(tgt.values[k] - mu[k])
+                    q = np.quantile(ret.values[k] / np.exp(mu[k]), [0.1, 0.9])
             q0 = np.quantile(ret.values[m], [0.1, 0.9])                # 늘 똑같은 80% 폭 (비교용)
         if beta is None or not okx[i] or np.isnan(thr.values[i]):
             continue
