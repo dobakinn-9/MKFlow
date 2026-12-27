@@ -31,6 +31,17 @@ def main():
     prices, _, note = dt.load_prices("10y", complete_only=True)
     if "샘플" in note and not dt.demo_mode():
         raise SystemExit(f"실제 시세를 불러오지 못해 건너뛰어요: {note}")
+    # 새 시세·수급이 없으면 다시 계산하지 않아요 (한 번에 7분쯤 걸려요)
+    stamp = str(prices.index[-1].date())
+    for mk in ("KOSPI", "KOSDAQ"):
+        f = dt.DATA_DIR / "kr" / f"flows_{mk}.csv"
+        stamp += "|" + (str(pd.read_csv(f)["date"].max()) if f.exists() else "-")
+    try:
+        if json.loads(OUT.read_text(encoding="utf-8")).get("stamp") == stamp:
+            print("CRASH 새 자료가 없어 건너뛰어요", stamp)
+            return
+    except Exception:
+        pass
     out = {}
     for t, mk in (("^KS11", "KOSPI"), ("^KQ11", "KOSDAQ"), ("^GSPC", None)):
         fl = None
@@ -47,8 +58,8 @@ def main():
         out[t] = r
         k = r["skill"]
         print("CRASH", t, r["asof"], f"{r['prob'] * 100:.1f}% {r['level']} {k['verdict']} {k['gain'] * 1000:+.1f} near {r['near_rate']} {r['near_n']}")
-    if out:
-        OUT.write_text(json.dumps({"updated_utc": datetime.now(timezone.utc).isoformat(timespec="minutes"), "targets": out},
+    if len(out) == 3:
+        OUT.write_text(json.dumps({"updated_utc": datetime.now(timezone.utc).isoformat(timespec="minutes"), "stamp": stamp, "targets": out},
                                   ensure_ascii=False, default=float), encoding="utf-8")
 
 

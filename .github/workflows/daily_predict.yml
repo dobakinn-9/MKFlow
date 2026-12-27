@@ -30,7 +30,7 @@ jobs:
     # 데이터 수집이 실패했을 때는 이어서 돌지 않아요(예약·수동 실행은 그대로).
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
