@@ -1,0 +1,48 @@
+# 대장주 점수 '새 방식' 시험 기록: 아침에 대장주 점수가 올라오면 바로 계산해 data/leader_shadow.csv 에 쌓아요.
+# 앱과 매매에는 쓰이지 않아요. 같은 날짜는 한 번만 기록되니 여러 번 돌아도 괜찮아요.
+name: 대장주 새 점수 시험 기록
+
+on:
+  push:
+    branches: [main]
+    paths: ["market-flow/data/leader_views.json"]
+  schedule:
+    - cron: "47 23 * * *"   # 한국 08:47 (예비)
+    - cron: "23 1 * * *"    # 한국 10:23 (예비)
+    - cron: "41 3 * * *"    # 한국 12:41 (예비)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shadow-score
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 새 방식 점수 기록
+        working-directory: market-flow
+        run: python shadow_score.py
+      - name: 결과를 저장소에 저장
+        run: |
+          git config user.name "mkflow-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add market-flow/data/leader_shadow.csv 2>/dev/null || true
+          if git diff --cached --quiet; then echo "바뀐 내용이 없어요."; exit 0; fi
+          git commit -m "대장주 새 점수 시험 기록 $(TZ=Asia/Seoul date +%Y-%m-%d)"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((i*10))
+          done
+          exit 1
