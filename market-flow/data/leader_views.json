@@ -1,12 +1,16 @@
 {
-  "asof": "2026-12-28",
-  "author": "Claude (12/17~12/27 뉴스·수급 기준)",
+  "asof": "2026-12-29",
+  "author": "Claude (12/17~12/28 뉴스·수급 기준)",
   "scale": "tone: -2 매우 부정 · -1 부정 · 0 중립 · +1 긍정 · +2 매우 긍정 (앞으로 1~4주 주가에 주는 영향 기준)",
   "kr_sectors": {
     "반도체": {
       "tone": -1,
-      "summary": "트럼프 대통령이 12/27 칩 수출통제법에 '서명하지 않겠다, 미·중 관계에 심각한 타격'이라면서도 거부권은 쓰지 않아 법은 서명 없이 발효될 전망이에요. 집행 완화 여지는 생겼지만 삼성 시안·SK하이닉스 우시·다롄 공장의 장비 반입 승인(12/31 만료) 2027년분이 미확인이고 지난주 외국인이 반도체를 −1조 1,625억 원 팔아 −1을 유지했어요.",
+      "summary": "칩 수출통제법이 1/1 서명 없이 발효될 전망이라 12/28 반도체 분야가 −3.53%(SK하이닉스 −3.74%, 삼성전자 −2.72%)로 가장 약했어요. 외국인은 반도체를 +5,802억 원 샀지만 삼성 시안·SK하이닉스 우시·다롄 공장 장비 반입 승인(12/31 만료)의 2027년분이 미확인이라 −1을 유지했어요.",
       "sources": [
+        {
+          "title": "코스피, 외국인 복귀에도 반도체 부진…2% 내린 5130선 마감 (글로벌이코노믹)",
+          "url": "https://www.g-enews.com/article/Economy/2026/12/202612281548455785923c501012_1"
+        },
         {
           "title": "트럼프 \"대중 반도체 수출통제법 서명 않겠다\"…발효는 허용 (한국경제TV)",
           "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612280009"
@@ -14,10 +18,6 @@
         {
           "title": "SK하이닉스 'D램·HBM' 2029년까지 사실상 완판…중국 공장 장비 승인은 31일 만료 (글로벌이코노믹)",
           "url": "https://www.g-enews.com/article/World/2026/12/202612261723476575fbbec65dfb_1"
-        },
-        {
-          "title": "트럼프 대중 반도체 수출통제법 서명하기로, \"세부 사항은 대통령에 달렸다\" 여지 남겨 (비즈니스포스트)",
-          "url": "https://www.businesspost.co.kr/BP?command=article_view&num=455338"
         }
       ]
     },
@@ -103,25 +103,25 @@
   "us_sectors": {
     "AI·반도체": {
       "tone": -1,
-      "summary": "트럼프 대통령이 12/27 칩 법에 서명하지 않되 거부권도 쓰지 않겠다고 해 법은 발효될 전망이에요. 대통령이 '불필요한 법'이라고 해 상무부 세부 규정(시행 270일 안)이 느슨해질 여지는 커졌지만, 중국의 희토류 보복 검토와 '대만 공격 불가피' 발언 보도가 남아 −1을 유지했어요.",
+      "summary": "칩 법이 1/1 서명 없이 발효될 전망이고 12/28 대중 반도체 장비 수출 규제 부담이 더해졌지만, 반도체지수는 장중 약세 뒤 +0.84%로 마감(브로드컴 +1.4%, 엔비디아 보합)했어요. 중국의 희토류 보복 검토가 남아 −1을 유지했어요.",
       "sources": [
+        {
+          "title": "Stocks close lower on Cuba and China curbs, but the chip index rose 0.8% (The Company Chronicle)",
+          "url": "https://thecompanychronicle.com/story/stocks-close-chip-index-rises-cuba-china-curbs-december-28-2026"
+        },
         {
           "title": "트럼프 \"對中 반도체 수출통제법 서명 않겠다\"…거부권 행사는 안할 듯 (전자신문)",
           "url": "https://www.etnews.com/20261228000015"
-        },
-        {
-          "title": "美 트럼프 대통령, 반도체 수출규제 강화 법안 서명 예고 (ZDNet Korea)",
-          "url": "https://zdnet.co.kr/view/?no=20261225114854"
         }
       ]
     },
     "빅테크": {
-      "tone": 1,
-      "summary": "S&P 500이 12/24 7,430.93(+0.71%)으로 11/13 이후 최고 마감했고 VIX 14.82로 불안이 줄었어요. 다만 10년물 5.03%는 성장주 밸류에이션에 부담이에요.",
+      "tone": 0,
+      "summary": "12/28 미국의 쿠바 공습 뒤 애플·마이크로소프트가 각각 약 −0.6%로 빅테크가 지수를 눌렀고 VIX도 15.4로 올랐어요. 10년물 5.04%가 남아 있어 +1에서 중립으로 낮췄어요.",
       "sources": [
         {
-          "title": "U.S. Stock Market Wrap 12/24/26 (베가스풍류객)",
-          "url": "https://www.vegastooza.com/post/us-stock-market-wrap-2026-12-24"
+          "title": "How major US stock indexes fared Monday 12/28/2026 (AP/Yahoo Finance)",
+          "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-214251417.html"
         }
       ]
     }
@@ -129,13 +129,13 @@
   "stocks": {
     "005930": {
       "tone": -1,
-      "note": "시안 낸드 공장(삼성 낸드 생산의 약 30~35% 추정) 장비 반입 승인 12/31 만료, 2027년분 미확인. 12/24 18만 3,700원(+1.60%), 외국인 −957억 원",
-      "url": "https://www.g-enews.com/article/World/2026/12/202612261723476575fbbec65dfb_1"
+      "note": "시안 낸드 공장(삼성 낸드의 약 30~35% 추정) 장비 반입 승인 12/31 만료, 2027년분 미확인. 12/28 17만 8,700원(−2.72%), 배당기준일 12/31이라 12/29 배당락 반영",
+      "url": "https://www.topstarnews.net/news/articleView.html?idxno=16312392"
     },
     "000660": {
       "tone": -1,
-      "note": "2029년까지 D램·HBM 사실상 완판이지만 우시·다롄 공장(낸드 생산의 약 40~45% 중국) 장비 승인 12/31 만료가 부담. 12/24 117만 8,000원, 외국인 −1,475억 원",
-      "url": "https://www.g-enews.com/article/World/2026/12/202612261723476575fbbec65dfb_1"
+      "note": "2029년까지 D램·HBM 사실상 완판이지만 우시·다롄 공장 장비 승인 12/31 만료가 부담. 12/28 113만 4,000원(−3.74%)",
+      "url": "https://www.g-enews.com/article/Economy/2026/12/202612281548455785923c501012_1"
     },
     "373220": {
       "tone": 0,
