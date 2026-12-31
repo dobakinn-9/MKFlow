@@ -10,7 +10,7 @@
    "pbr": 1.9,
    "fper": 3.91,
    "eps": 31809.0,
-   "feps": 45103.0,
+   "feps": 45093.0,
    "bps": 92903.0,
    "div_yield": 3.27,
    "mcap_text": "1,031조 8,682억",
@@ -97,17 +97,17 @@
    {
     "year": "2026.12",
     "estimate": true,
-    "revenue": 7180980.0,
-    "op_income": 3802605.0,
-    "net_income": 3040901.0,
+    "revenue": 7180107.0,
+    "op_income": 3801594.0,
+    "net_income": 3040256.0,
     "op_margin": 52.95,
-    "net_margin": 42.35,
-    "roe": 53.74,
+    "net_margin": 42.34,
+    "roe": 53.73,
     "debt_ratio": null,
-    "eps": 45103.0,
-    "per": 4.02,
-    "bps": 106789.0,
-    "pbr": 1.7,
+    "eps": 45093.0,
+    "per": 3.91,
+    "bps": 106778.0,
+    "pbr": 1.65,
     "dps": 10539.0
    }
   ],
@@ -143,7 +143,7 @@
    "pbr": 2.6,
    "fper": 3.19,
    "eps": 261625.0,
-   "feps": 354010.0,
+   "feps": 353934.0,
    "bps": 433826.0,
    "div_yield": 1.96,
    "mcap_text": "797조 9,762억",
@@ -230,17 +230,17 @@
    {
     "year": "2026.12",
     "estimate": true,
-    "revenue": 3640462.0,
-    "op_income": 2846147.0,
-    "net_income": 2548691.0,
+    "revenue": 3639396.0,
+    "op_income": 2845433.0,
+    "net_income": 2548143.0,
     "op_margin": 78.18,
-    "net_margin": 70.01,
-    "roe": 103.89,
+    "net_margin": 70.02,
+    "roe": 103.95,
     "debt_ratio": null,
-    "eps": 354010.0,
-    "per": 3.27,
-    "bps": 536349.0,
-    "pbr": 2.16,
+    "eps": 353934.0,
+    "per": 3.18,
+    "bps": 535766.0,
+    "pbr": 2.1,
     "dps": 33397.0
    }
   ],
@@ -371,9 +371,9 @@
     "roe": 33.3,
     "debt_ratio": null,
     "eps": 2761.0,
-    "per": 59.35,
-    "bps": 9390.0,
-    "pbr": 17.45,
+    "per": 58.66,
+    "bps": 9391.0,
+    "pbr": 17.25,
     "dps": 810.0
    }
   ],
@@ -481,9 +481,9 @@
     "roe": 33.0,
     "debt_ratio": null,
     "eps": 1396.0,
-    "per": 29.4,
+    "per": 29.86,
     "bps": 4934.0,
-    "pbr": 8.32,
+    "pbr": 8.45,
     "dps": 570.0
    }
   ],
@@ -591,9 +591,9 @@
     "roe": 17.25,
     "debt_ratio": null,
     "eps": 3714.0,
-    "per": 18.8,
+    "per": 18.69,
     "bps": 23486.0,
-    "pbr": 2.97,
+    "pbr": 2.95,
     "dps": 283.0
    }
   ],
@@ -724,9 +724,9 @@
     "roe": 16.4,
     "debt_ratio": null,
     "eps": 9846.0,
-    "per": 29.71,
+    "per": 29.91,
     "bps": 64211.0,
-    "pbr": 4.56,
+    "pbr": 4.59,
     "dps": 1750.0
    }
   ],
@@ -852,9 +852,9 @@
     "roe": -5.67,
     "debt_ratio": null,
     "eps": -4935.0,
-    "per": -71.83,
+    "per": -74.36,
     "bps": 87700.0,
-    "pbr": 4.04,
+    "pbr": 4.18,
     "dps": null
    }
   ],
@@ -982,9 +982,9 @@
     "roe": 3.87,
     "debt_ratio": null,
     "eps": 10586.0,
-    "per": 44.44,
+    "per": 44.73,
     "bps": 297705.0,
-    "pbr": 1.58,
+    "pbr": 1.59,
     "dps": null
    }
   ],
@@ -1115,9 +1115,9 @@
     "roe": 1.1,
     "debt_ratio": null,
     "eps": 504.0,
-    "per": 356.1,
+    "per": 368.4,
     "bps": 45866.0,
-    "pbr": 3.92,
+    "pbr": 4.05,
     "dps": 252.0
    }
   ],
@@ -1225,9 +1225,9 @@
     "roe": -0.63,
     "debt_ratio": null,
     "eps": -118.0,
-    "per": -888.45,
+    "per": -976.96,
     "bps": 18839.0,
-    "pbr": 5.54,
+    "pbr": 6.09,
     "dps": 100.0
    }
   ],
@@ -1487,9 +1487,9 @@
     "roe": -15.08,
     "debt_ratio": null,
     "eps": -2486.0,
-    "per": -29.68,
+    "per": -30.25,
     "bps": 16839.0,
-    "pbr": 4.38,
+    "pbr": 4.47,
     "dps": null
    }
   ],
@@ -1617,9 +1617,9 @@
     "roe": 17.6,
     "debt_ratio": null,
     "eps": 26213.0,
-    "per": 3.7,
+    "per": 3.8,
     "bps": 170014.0,
-    "pbr": 0.57,
+    "pbr": 0.59,
     "dps": 3000.0
    }
   ],
@@ -1750,9 +1750,9 @@
     "roe": 33.58,
     "debt_ratio": null,
     "eps": 30173.0,
-    "per": 3.26,
+    "per": 3.3,
     "bps": 103669.0,
-    "pbr": 0.95,
+    "pbr": 0.96,
     "dps": 5107.0
    }
   ],
@@ -1883,7 +1883,7 @@
     "roe": 5.77,
     "debt_ratio": null,
     "eps": 4425.0,
-    "per": 6.23,
+    "per": 6.15,
     "bps": 78403.0,
     "pbr": 0.35,
     "dps": 745.0
@@ -2013,9 +2013,9 @@
     "roe": 3.23,
     "debt_ratio": null,
     "eps": 400.0,
-    "per": 139.68,
+    "per": 139.43,
     "bps": 12621.0,
-    "pbr": 4.43,
+    "pbr": 4.42,
     "dps": null
    }
   ],
@@ -2146,9 +2146,9 @@
     "roe": 37.03,
     "debt_ratio": null,
     "eps": 23920.0,
-    "per": 24.16,
+    "per": 24.04,
     "bps": 73034.0,
-    "pbr": 7.91,
+    "pbr": 7.87,
     "dps": 8299.0
    }
   ],
@@ -2279,9 +2279,9 @@
     "roe": 24.57,
     "debt_ratio": null,
     "eps": 3729.0,
-    "per": 43.34,
+    "per": 42.0,
     "bps": 16683.0,
-    "pbr": 9.69,
+    "pbr": 9.39,
     "dps": 1130.0
    }
   ],
@@ -2412,7 +2412,7 @@
     "roe": 7.32,
     "debt_ratio": null,
     "eps": 32842.0,
-    "per": 9.68,
+    "per": 9.67,
     "bps": 464301.0,
     "pbr": 0.68,
     "dps": 10250.0
@@ -2545,7 +2545,7 @@
     "roe": 10.91,
     "debt_ratio": null,
     "eps": 17804.0,
-    "per": 6.13,
+    "per": 6.11,
     "bps": 169589.0,
     "pbr": 0.64,
     "dps": 6498.0
@@ -2678,9 +2678,9 @@
     "roe": 7.15,
     "debt_ratio": null,
     "eps": 40059.0,
-    "per": 11.56,
+    "per": 11.55,
     "bps": 589394.0,
-    "pbr": 0.79,
+    "pbr": 0.78,
     "dps": 6804.0
    }
   ],
@@ -2808,9 +2808,9 @@
     "roe": 20.48,
     "debt_ratio": null,
     "eps": 39168.0,
-    "per": 37.45,
+    "per": 40.62,
     "bps": 216339.0,
-    "pbr": 6.78,
+    "pbr": 7.35,
     "dps": null
    }
   ],
@@ -2941,9 +2941,9 @@
     "roe": 7.57,
     "debt_ratio": null,
     "eps": 5723.0,
-    "per": 39.23,
+    "per": 40.62,
     "bps": 80588.0,
-    "pbr": 2.79,
+    "pbr": 2.89,
     "dps": 724.0
    }
   ],
@@ -3074,9 +3074,9 @@
     "roe": 47.55,
     "debt_ratio": null,
     "eps": 3935.0,
-    "per": 47.93,
+    "per": 48.33,
     "bps": 10131.0,
-    "pbr": 18.62,
+    "pbr": 18.77,
     "dps": 337.0
    }
   ],
@@ -3207,9 +3207,9 @@
     "roe": 6.66,
     "debt_ratio": null,
     "eps": 2017.0,
-    "per": 37.63,
+    "per": 38.67,
     "bps": 32564.0,
-    "pbr": 2.33,
+    "pbr": 2.4,
     "dps": 600.0
    }
   ],
@@ -3340,9 +3340,9 @@
     "roe": 11.11,
     "debt_ratio": null,
     "eps": 18485.0,
-    "per": 7.83,
+    "per": 7.7,
     "bps": 180644.0,
-    "pbr": 0.8,
+    "pbr": 0.79,
     "dps": 5091.0
    }
   ],
@@ -3473,9 +3473,9 @@
     "roe": 9.84,
     "debt_ratio": null,
     "eps": 12289.0,
-    "per": 7.14,
+    "per": 7.04,
     "bps": 130309.0,
-    "pbr": 0.67,
+    "pbr": 0.66,
     "dps": 3029.0
    }
   ],
@@ -3606,9 +3606,9 @@
     "roe": 9.63,
     "debt_ratio": null,
     "eps": 16009.0,
-    "per": 7.19,
-    "bps": 176842.0,
-    "pbr": 0.65,
+    "per": 7.11,
+    "bps": 176862.0,
+    "pbr": 0.64,
     "dps": 4674.0
    }
   ],
@@ -3739,9 +3739,9 @@
     "roe": 8.64,
     "debt_ratio": null,
     "eps": 4444.0,
-    "per": 6.87,
+    "per": 6.75,
     "bps": 53920.0,
-    "pbr": 0.57,
+    "pbr": 0.56,
     "dps": 1519.0
    }
   ],
@@ -3872,7 +3872,7 @@
     "roe": 25.43,
     "debt_ratio": null,
     "eps": 52774.0,
-    "per": 5.17,
+    "per": 5.18,
     "bps": 227449.0,
     "pbr": 1.2,
     "dps": 18565.0
@@ -4002,9 +4002,9 @@
     "roe": 23.48,
     "debt_ratio": null,
     "eps": 5490.0,
-    "per": 9.58,
+    "per": 9.64,
     "bps": 26712.0,
-    "pbr": 1.97,
+    "pbr": 1.98,
     "dps": 700.0
    }
   ],
@@ -4132,9 +4132,9 @@
     "roe": 23.11,
     "debt_ratio": null,
     "eps": 1247.0,
-    "per": 12.72,
+    "per": 12.75,
     "bps": 6250.0,
-    "pbr": 2.54,
+    "pbr": 2.55,
     "dps": 300.0
    }
   ],
@@ -4265,9 +4265,9 @@
     "roe": 27.02,
     "debt_ratio": null,
     "eps": 26531.0,
-    "per": 10.67,
+    "per": 10.59,
     "bps": 107437.0,
-    "pbr": 2.63,
+    "pbr": 2.62,
     "dps": 10671.0
    }
   ],
@@ -4398,9 +4398,9 @@
     "roe": 14.78,
     "debt_ratio": null,
     "eps": 30866.0,
-    "per": 25.17,
+    "per": 24.36,
     "bps": 231284.0,
-    "pbr": 3.36,
+    "pbr": 3.25,
     "dps": 7675.0
    }
   ],
@@ -4531,9 +4531,9 @@
     "roe": 17.03,
     "debt_ratio": null,
     "eps": 12197.0,
-    "per": 37.35,
+    "per": 37.31,
     "bps": 78797.0,
-    "pbr": 5.78,
+    "pbr": 5.77,
     "dps": 3181.0
    }
   ],
@@ -4664,9 +4664,9 @@
     "roe": 23.01,
     "debt_ratio": null,
     "eps": 7247.0,
-    "per": 10.42,
+    "per": 10.22,
     "bps": 34845.0,
-    "pbr": 2.17,
+    "pbr": 2.13,
     "dps": 678.0
    }
   ],
@@ -4797,9 +4797,9 @@
     "roe": 10.51,
     "debt_ratio": null,
     "eps": 2069.0,
-    "per": 54.86,
+    "per": 53.8,
     "bps": 20578.0,
-    "pbr": 5.52,
+    "pbr": 5.41,
     "dps": 626.0
    }
   ],
@@ -4930,9 +4930,9 @@
     "roe": 6.26,
     "debt_ratio": null,
     "eps": 11527.0,
-    "per": 13.68,
+    "per": 13.46,
     "bps": 190901.0,
-    "pbr": 0.83,
+    "pbr": 0.81,
     "dps": 2624.0
    }
   ],
@@ -5063,9 +5063,9 @@
     "roe": 4.43,
     "debt_ratio": null,
     "eps": 1161.0,
-    "per": 27.0,
+    "per": 27.22,
     "bps": 27262.0,
-    "pbr": 1.15,
+    "pbr": 1.16,
     "dps": 79.0
    }
   ],
@@ -5196,9 +5196,9 @@
     "roe": 7.45,
     "debt_ratio": null,
     "eps": 11515.0,
-    "per": 17.93,
-    "bps": 173154.0,
-    "pbr": 1.19,
+    "per": 18.19,
+    "bps": 173286.0,
+    "pbr": 1.21,
     "dps": 2407.0
    }
   ],
@@ -5266,8 +5266,8 @@
    }
   },
   "dividend": {
-   "trailing": 11000.0,
-   "count": 5
+   "trailing": 8500.0,
+   "count": 4
   },
   "annual": [
    {
@@ -5329,9 +5329,9 @@
     "roe": 2.99,
     "debt_ratio": null,
     "eps": 21229.0,
-    "per": 13.31,
+    "per": 13.78,
     "bps": 767382.0,
-    "pbr": 0.37,
+    "pbr": 0.38,
     "dps": 9761.0
    }
   ],
@@ -5460,9 +5460,9 @@
     "roe": -2.04,
     "debt_ratio": null,
     "eps": -8561.0,
-    "per": -32.65,
-    "bps": 420356.0,
-    "pbr": 0.66,
+    "per": -33.64,
+    "bps": 420434.0,
+    "pbr": 0.69,
     "dps": 2142.0
    }
   ],
@@ -5589,9 +5589,9 @@
     "roe": -3.35,
     "debt_ratio": null,
     "eps": -9666.0,
-    "per": -6.25,
+    "per": -6.41,
     "bps": 286930.0,
-    "pbr": 0.21,
+    "pbr": 0.22,
     "dps": 846.0
    }
   ],
@@ -5623,9 +5623,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 14.64769,
-   "fper": 8.195002,
-   "pbr": 12.30554,
+   "per": 14.6799135,
+   "fper": 8.21303,
+   "pbr": 12.332611,
    "eps": 9.31,
    "feps": 16.64063,
    "bps": 11.082,
@@ -5633,7 +5633,7 @@
    "div_yield": 0.71,
    "op_margin": 66.082,
    "rev_growth": 103.2,
-   "mcap": 3272879898624,
+   "mcap": 3280079945728,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -5759,9 +5759,9 @@
    },
    {
     "year": 2026,
-    "price": 136.3249969482422,
-    "per": 27.82142794862085,
-    "pbr": 21.06414605754915
+    "price": 136.6699981689453,
+    "per": 27.891836361009247,
+    "pbr": 21.117453640645465
    }
   ]
  },
@@ -5772,9 +5772,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 42.343178,
-   "fper": 12.795636,
-   "pbr": 16.765831,
+   "per": 42.286785,
+   "fper": 12.778596,
+   "pbr": 16.743504,
    "eps": 9.31,
    "feps": 30.80855,
    "bps": 23.513,
@@ -5782,7 +5782,7 @@
    "div_yield": 0.72,
    "op_margin": 51.745,
    "rev_growth": 96.7,
-   "mcap": 1885915316224,
+   "mcap": 1883403714560,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -5908,8 +5908,8 @@
    },
    {
     "year": 2026,
-    "price": 394.07000732421875,
-    "per": 42.32760551280545,
+    "price": 393.69000244140625,
+    "per": 42.28678866180518,
     "pbr": null
    }
   ]
@@ -5921,9 +5921,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 101.23718,
-   "fper": 26.839247,
-   "pbr": 11.361598,
+   "per": 101.07906,
+   "fper": 26.797327,
+   "pbr": 11.343852,
    "eps": 4.68,
    "feps": 17.65288,
    "bps": 41.701,
@@ -5931,7 +5931,7 @@
    "div_yield": null,
    "op_margin": 17.820999,
    "rev_growth": 44.7,
-   "mcap": 784153575424,
+   "mcap": 782928773120,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -5961,19 +5961,6 @@
   },
   "dividend": null,
   "annual": [
-   {
-    "year": "2021",
-    "estimate": false,
-    "revenue": null,
-    "op_income": null,
-    "net_income": null,
-    "op_margin": null,
-    "net_margin": null,
-    "roe": null,
-    "debt_ratio": null,
-    "eps": null,
-    "bps": null
-   },
    {
     "year": "2022",
     "estimate": false,
@@ -6029,12 +6016,6 @@
   ],
   "bands": [
    {
-    "year": 2021,
-    "price": 143.89999389648438,
-    "per": null,
-    "pbr": null
-   },
-   {
     "year": 2022,
     "price": 64.7699966430664,
     "per": 77.10713886079334,
@@ -6067,9 +6048,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 22.147116,
-   "fper": 14.588553,
-   "pbr": 65.64006,
+   "per": 22.124434,
+   "fper": 14.573611,
+   "pbr": 65.57283,
    "eps": 15.43,
    "feps": 23.42453,
    "bps": 5.2061195,
@@ -6077,7 +6058,7 @@
    "div_yield": 1.18,
    "op_margin": 57.961,
    "rev_growth": 50.9,
-   "mcap": 1772373409792,
+   "mcap": 1770558193664,
    "currency": "USD",
    "fx_mismatch": true
   },
@@ -6109,24 +6090,11 @@
    "next_ex": "2027-03-11",
    "amount": 1.06,
    "basis": "회사 일정",
-   "yield": 0.310249952771266,
+   "yield": 0.30940775017684413,
    "trailing": 4.913,
    "count": 5
   },
   "annual": [
-   {
-    "year": "2021",
-    "estimate": false,
-    "revenue": null,
-    "op_income": null,
-    "net_income": null,
-    "op_margin": null,
-    "net_margin": null,
-    "roe": null,
-    "debt_ratio": null,
-    "eps": null,
-    "bps": null
-   },
    {
     "year": "2022",
     "estimate": false,
@@ -6182,12 +6150,6 @@
   ],
   "bands": [
    {
-    "year": 2021,
-    "price": 120.30999755859375,
-    "per": null,
-    "pbr": null
-   },
-   {
     "year": 2022,
     "price": 74.48999786376953,
     "per": 0.3890833004114366,
@@ -6220,9 +6182,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 24.096556,
-   "fper": 19.0562,
-   "pbr": 7.287809,
+   "per": 24.121609,
+   "fper": 19.076014,
+   "pbr": 7.295386,
    "eps": 19.16,
    "feps": 24.22781,
    "bps": 63.351,
@@ -6230,7 +6192,7 @@
    "div_yield": 0.85,
    "op_margin": 47.104,
    "rev_growth": 18.8,
-   "mcap": 3428599726080,
+   "mcap": 3432164360192,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -6262,7 +6224,7 @@
    "next_ex": "2027-02-18",
    "amount": 0.98,
    "basis": "회사 일정",
-   "yield": 0.2123142312294707,
+   "yield": 0.212194701145592,
    "trailing": 3.71,
    "count": 4
   },
@@ -6341,9 +6303,9 @@
    },
    {
     "year": 2026,
-    "price": 461.5400085449219,
-    "per": 25.71253529498172,
-    "pbr": 7.748549671358188
+    "price": 462.1700134277344,
+    "per": 25.747633060040915,
+    "pbr": 7.7591264881829325
    }
   ]
  },
@@ -6354,9 +6316,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 37.78742,
-   "fper": 32.094288,
-   "pbr": 43.994686,
+   "per": 37.85969,
+   "fper": 32.155674,
+   "pbr": 44.07883,
    "eps": 8.98,
    "feps": 10.57294,
    "bps": 7.713,
@@ -6364,7 +6326,7 @@
    "div_yield": 0.31,
    "op_margin": 33.009997,
    "rev_growth": 11.700000000000001,
-   "mcap": 4931219619840,
+   "mcap": 4940651560960,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -6490,9 +6452,9 @@
    },
    {
     "year": 2026,
-    "price": 339.2965087890625,
-    "per": 37.78357558898246,
-    "pbr": 43.98798090441359
+    "price": 339.9800109863281,
+    "per": 37.85968941941293,
+    "pbr": 44.07659331515943
    }
   ]
  },
@@ -6503,9 +6465,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 14.7154045,
-   "fper": 18.220154,
-   "pbr": 5.2529545,
+   "per": 14.728459,
+   "fper": 18.236317,
+   "pbr": 5.2576146,
    "eps": 19.15,
    "feps": 15.46639,
    "bps": 53.646,
@@ -6513,7 +6475,7 @@
    "div_yield": 0.31,
    "op_margin": 33.321,
    "rev_growth": 24.7,
-   "mcap": 3464448966656,
+   "mcap": 3467522342912,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -6633,9 +6595,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 21.955538,
-   "fper": 24.845057,
-   "pbr": 4.7851367,
+   "per": 21.975748,
+   "fper": 24.867926,
+   "pbr": 4.7895412,
    "eps": 12.37,
    "feps": 10.93135,
    "bps": 56.757,
@@ -6643,7 +6605,7 @@
    "div_yield": null,
    "op_margin": 13.086999999999998,
    "rev_growth": 12.1,
-   "mcap": 2936739987456,
+   "mcap": 2939443478528,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -6760,9 +6722,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 24.006824,
-   "fper": 19.78887,
-   "pbr": 6.6027946,
+   "per": 24.059708,
+   "fper": 19.832462,
+   "pbr": 6.617339,
    "eps": 29.31,
    "feps": 35.55736,
    "bps": 106.567,
@@ -6770,7 +6732,7 @@
    "div_yield": 28.999999999999996,
    "op_margin": 37.777,
    "rev_growth": 26.1,
-   "mcap": 1798673530880,
+   "mcap": 1802635706368,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -6803,19 +6765,6 @@
    "count": 5
   },
   "annual": [
-   {
-    "year": "2021",
-    "estimate": false,
-    "revenue": null,
-    "op_income": null,
-    "net_income": null,
-    "op_margin": null,
-    "net_margin": null,
-    "roe": null,
-    "debt_ratio": null,
-    "eps": null,
-    "bps": null
-   },
    {
     "year": "2022",
     "estimate": false,
@@ -6871,12 +6820,6 @@
   ],
   "bands": [
    {
-    "year": 2021,
-    "price": 336.3500061035156,
-    "per": null,
-    "pbr": null
-   },
-   {
     "year": 2022,
     "price": 120.33999633789062,
     "per": 14.009299681431104,
@@ -6909,9 +6852,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 424.61536,
-   "fper": 178.86322,
-   "pbr": 17.106428,
+   "per": 425.86813,
+   "fper": 179.39091,
+   "pbr": 17.156898,
    "eps": 0.91,
    "feps": 2.16031,
    "bps": 22.588,
@@ -6919,7 +6862,7 @@
    "div_yield": null,
    "op_margin": 3.4029999999999996,
    "rev_growth": -0.2,
-   "mcap": 1527345709056,
+   "mcap": 1531851833344,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -6949,19 +6892,6 @@
   },
   "dividend": null,
   "annual": [
-   {
-    "year": "2021",
-    "estimate": false,
-    "revenue": null,
-    "op_income": null,
-    "net_income": null,
-    "op_margin": null,
-    "net_margin": null,
-    "roe": null,
-    "debt_ratio": null,
-    "eps": null,
-    "bps": null
-   },
    {
     "year": "2022",
     "estimate": false,
@@ -7017,12 +6947,6 @@
   ],
   "bands": [
    {
-    "year": 2021,
-    "price": 352.260009765625,
-    "per": null,
-    "pbr": null
-   },
-   {
     "year": 2022,
     "price": 123.18000030517578,
     "per": 34.027624393694964,
@@ -7055,9 +6979,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 12.951761,
-   "fper": 12.060668,
-   "pbr": 2.3339152,
+   "per": 12.928691,
+   "fper": 12.039186,
+   "pbr": 2.3297582,
    "eps": 23.84,
    "feps": 25.6014,
    "bps": 132.297,
@@ -7065,7 +6989,7 @@
    "div_yield": 2.12,
    "op_margin": 44.787997000000004,
    "rev_growth": 10.2,
-   "mcap": 819972538368,
+   "mcap": 818512003072,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -7097,7 +7021,7 @@
    "next_ex": "2027-01-06",
    "amount": 1.65,
    "basis": "회사 일정",
-   "yield": 0.5345687748407655,
+   "yield": 0.5302226893714804,
    "trailing": 6.15,
    "count": 4
   },
@@ -7189,9 +7113,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 43.54917,
-   "fper": 26.365883,
-   "pbr": 29.693274,
+   "per": 43.46803,
+   "fper": 26.316757,
+   "pbr": 29.637949,
    "eps": 30.81,
    "feps": 50.88963,
    "bps": 45.187,
@@ -7199,7 +7123,7 @@
    "div_yield": 0.59,
    "op_margin": 51.254003999999995,
    "rev_growth": 38.6,
-   "mcap": 1195157094400,
+   "mcap": 1192930312192,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -7231,24 +7155,11 @@
    "next_ex": "2027-02-12",
    "amount": 1.73,
    "basis": "회사 일정",
-   "yield": 0.12895147131949475,
+   "yield": 0.1281111368740675,
    "trailing": 6.92,
    "count": 4
   },
   "annual": [
-   {
-    "year": "2021",
-    "estimate": false,
-    "revenue": null,
-    "op_income": null,
-    "net_income": null,
-    "op_margin": null,
-    "net_margin": null,
-    "roe": null,
-    "debt_ratio": null,
-    "eps": null,
-    "bps": null
-   },
    {
     "year": "2022",
     "estimate": false,
@@ -7304,12 +7215,6 @@
   ],
   "bands": [
    {
-    "year": 2021,
-    "price": 276.2200012207031,
-    "per": null,
-    "pbr": null
-   },
-   {
     "year": 2022,
     "price": 365.8399963378906,
     "per": 53.02028932433197,
@@ -7342,9 +7247,9 @@
   "source": "야후 파이낸스",
   "unit": "백만 달러",
   "now": {
-   "per": 16.656378,
-   "fper": 13.296146,
-   "pbr": 2.4847677,
+   "per": 16.64712,
+   "fper": 13.288755,
+   "pbr": 2.4833863,
    "eps": 9.72,
    "feps": 12.17646,
    "bps": 65.157,
@@ -7352,7 +7257,7 @@
    "div_yield": 2.63,
    "op_margin": 12.875,
    "rev_growth": 32.6,
-   "mcap": 660426129408,
+   "mcap": 660058996736,
    "currency": "USD",
    "fx_mismatch": false
   },
@@ -7385,19 +7290,6 @@
    "count": 4
   },
   "annual": [
-   {
-    "year": "2021",
-    "estimate": false,
-    "revenue": null,
-    "op_income": null,
-    "net_income": null,
-    "op_margin": null,
-    "net_margin": null,
-    "roe": null,
-    "debt_ratio": null,
-    "eps": null,
-    "bps": null
-   },
    {
     "year": "2022",
     "estimate": false,
@@ -7453,12 +7345,6 @@
   ],
   "bands": [
    {
-    "year": 2021,
-    "price": 61.189998626708984,
-    "per": null,
-    "pbr": null
-   },
-   {
     "year": 2022,
     "price": 110.30000305175781,
     "per": 8.318250607221554,
@@ -7485,10 +7371,10 @@
   ]
  },
  "_meta": {
-  "updated_utc": "2026-12-30T20:48+00:00",
+  "updated_utc": "2026-12-31T02:00+00:00",
   "count": 56,
   "log": [
-   "  네이버 연간 재무 예시 삼성전자: [{\"year\": \"2025.12\", \"estimate\": false, \"revenue\": 3336059.0, \"op_income\": 436011.0, \"net_income\": 452068.0, \"op_margin\": 13.07, \"net_margin\": 13.55, \"roe\": 10.85, \"debt_ratio\": 29.94, \"eps\": 6564.0, \"per\": 18.27, \"bps\": 63997.0, \"pbr\": 1.87, \"dps\": 1668.0}, {\"year\": \"2026.12\", \"estimate\": true, \"revenue\": 7180980.0, \"op_income\": 3802605.0, \"net_income\": 3040901.0, \"op_margin\": 52.95, \"net_margin\": 42.35, \"roe\": 53.74, \"debt_ratio\": null, \"eps\": 45103.0, \"per\": 4.02, \"bps\": 106789.0, \"pbr\": 1.7, \"dps\": 10539.0}]",
+   "  네이버 연간 재무 예시 삼성전자: [{\"year\": \"2025.12\", \"estimate\": false, \"revenue\": 3336059.0, \"op_income\": 436011.0, \"net_income\": 452068.0, \"op_margin\": 13.07, \"net_margin\": 13.55, \"roe\": 10.85, \"debt_ratio\": 29.94, \"eps\": 6564.0, \"per\": 18.27, \"bps\": 63997.0, \"pbr\": 1.87, \"dps\": 1668.0}, {\"year\": \"2026.12\", \"estimate\": true, \"revenue\": 7180107.0, \"op_income\": 3801594.0, \"net_income\": 3040256.0, \"op_margin\": 52.95, \"net_margin\": 42.34, \"roe\": 53.73, \"debt_ratio\": null, \"eps\": 45093.0, \"per\": 3.91, \"bps\": 106778.0, \"pbr\": 1.65, \"dps\": 10539.0}]",
    "  · 039030.KS 배당 정보 없음: AttributeError",
    "  · 086520.KS 배당 정보 없음: AttributeError",
    "  · 196170.KS 배당 정보 없음: AttributeError"
